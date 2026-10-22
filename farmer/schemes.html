@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Government Schemes | KisanSetu</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f4fbf6;
+            color: #173b2b;
+        }
+        /* =====================================================
+           SIDEBAR
+        ===================================================== */
+        
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.96);
+            border-right: 1px solid #dceee3;
+            padding: 22px 15px;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        /* Logo */
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 9px;
+            margin-bottom: 25px;
+        }
+        
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient( 135deg, #16a34a, #087443);
+            color: white;
+            font-size: 22px;
+        }
+        
+        .brand-text {
+            font-size: 21px;
+            font-weight: 800;
+            color: #123b2c;
+        }
+        
+        .brand-text span {
+            color: #159447;
+        }
+        
+        .brand small {
+            display: block;
+            font-size: 9px;
+            color: #718178;
+            margin-top: -2px;
+        }
+        /* Profile */
+        
+        .profile-mini {
+            text-align: center;
+            margin-bottom: 22px;
+        }
+        
+        .profile-mini img {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #d9f2e1;
+        }
+        
+        .profile-mini h6 {
+            margin-top: 8px;
+            margin-bottom: 2px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        
+        .profile-mini p {
+            margin: 0;
+            font-size: 12px;
+            color: #687a71;
+        }
+        
+        .online {
+            margin-top: 4px !important;
+            color: #159447 !important;
+            font-size: 11px !important;
+        }
+        /* Navigation */
+        
+        .nav-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: #395248;
+            padding: 11px 13px;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.25s;
+        }
+        
+        .nav-menu a i {
+            width: 20px;
+            font-size: 17px;
+        }
+        
+        .nav-menu a:hover {
+            background: #eaf8ef;
+            color: #118442;
+            transform: translateX(3px);
+        }
+        
+        .nav-menu a.active {
+            background: linear-gradient( 135deg, #16a34a, #07813e);
+            color: white;
+            box-shadow: 0 8px 20px rgba(20, 145, 70, 0.20);
+        }
+        
+        .logout {
+            margin-top: 15px;
+            background: #ffeaea !important;
+            color: #e53935 !important;
+        }
+        /* =====================================================
+           MAIN
+        ===================================================== */
+        
+        .main {
+            margin-left: 250px;
+            min-height: 100vh;
+            padding: 18px 25px 35px;
+        }
+        /* =====================================================
+           TOPBAR
+        ===================================================== */
+        
+        .topbar {
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 13px;
+        }
+        
+        .top-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+        
+        .search-box {
+            width: 450px;
+            height: 42px;
+            background: white;
+            border: 1px solid #dcece3;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+        }
+        
+        .search-box i {
+            color: #718078;
+            font-size: 17px;
+        }
+        
+        .search-box input {
+            width: 100%;
+            border: none;
+            outline: none;
+            padding-left: 10px;
+            font-size: 12px;
+        }
+        
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .language {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .notification {
+            position: relative;
+            font-size: 20px;
+        }
+        
+        .notification span {
+            position: absolute;
+            top: -5px;
+            right: -6px;
+            width: 16px;
+            height: 16px;
+            background: #ef3e3e;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+        }
+        
+        .top-profile {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        /* =====================================================
+           HERO
+        ===================================================== */
+        
+        .scheme-hero {
+            min-height: 190px;
+            border-radius: 18px;
+            padding: 27px 40px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #d6ece0;
+            background: linear-gradient( 90deg, rgba(231, 250, 238, 0.96), rgba(231, 250, 238, 0.78), rgba(231, 250, 238, 0.20)), url("../assets/images/government-schemes.png") center / cover no-repeat;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #d8f5e1;
+            color: #08743c;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        
+        .scheme-hero h1 {
+            font-size: 31px;
+            line-height: 1.15;
+            font-weight: 800;
+            margin-bottom: 8px;
+            max-width: 550px;
+        }
+        
+        .scheme-hero p {
+            max-width: 540px;
+            color: #466055;
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 0;
+        }
+        /* =====================================================
+           FILTER
+        ===================================================== */
+        
+        .filter-box {
+            margin-top: 14px;
+            padding: 12px;
+            background: white;
+            border: 1px solid #dcece3;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .scheme-search {
+            width: 270px;
+            height: 39px;
+            border: 1px solid #dce8e0;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            margin-right: 5px;
+        }
+        
+        .scheme-search i {
+            color: #718078;
+        }
+        
+        .scheme-search input {
+            width: 100%;
+            border: none;
+            outline: none;
+            padding-left: 8px;
+            font-size: 12px;
+        }
+        
+        .filter-title {
+            font-size: 11px;
+            font-weight: 700;
+            margin-right: 2px;
+        }
+        
+        .filter-btn {
+            border: 1px solid #dbe9e1;
+            background: white;
+            color: #375449;
+            border-radius: 18px;
+            padding: 7px 12px;
+            font-size: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #129447;
+            border-color: #129447;
+            color: white;
+        }
+        /* =====================================================
+           MAIN CONTENT
+        ===================================================== */
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 250px;
+            gap: 16px;
+            align-items: start;
+            margin-top: 15px;
+        }
+        /* =====================================================
+           SCHEME GRID
+        ===================================================== */
+        
+        .schemes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            width: 100%;
+        }
+        /* =====================================================
+           SCHEME CARD
+        ===================================================== */
+        
+        .scheme-card {
+            width: 100%;
+            min-width: 0;
+            background: white;
+            border: 1px solid #dcece3;
+            border-radius: 16px;
+            padding: 11px;
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s;
+        }
+        
+        .scheme-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(31, 100, 63, 0.10);
+        }
+        /* Image */
+        
+        .scheme-image {
+            width: 100%;
+            height: 125px;
+            border-radius: 11px;
+            overflow: hidden;
+            background: #eaf7ed;
+            margin-bottom: 10px;
+        }
+        
+        .scheme-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        /* Category */
+        
+        .category {
+            display: inline-block;
+            width: fit-content;
+            padding: 5px 9px;
+            border-radius: 15px;
+            background: #e9f8ee;
+            color: #0b8141;
+            font-size: 9px;
+            font-weight: 700;
+            margin-bottom: 7px;
+        }
+        
+        .category.insurance {
+            background: #fff0d7;
+            color: #b66c00;
+        }
+        
+        .category.irrigation {
+            background: #dff5ff;
+            color: #0075a8;
+        }
+        
+        .category.soil {
+            background: #f1eadf;
+            color: #76572e;
+        }
+        /* Heading */
+        
+        .scheme-card h3 {
+            font-size: 15px;
+            line-height: 1.3;
+            font-weight: 800;
+            min-height: 39px;
+            margin-bottom: 5px;
+        }
+        
+        .scheme-card p {
+            color: #687b71;
+            font-size: 11px;
+            line-height: 1.45;
+            min-height: 48px;
+            margin-bottom: 8px;
+        }
+        /* Info */
+        
+        .scheme-info {
+            background: #f6faf7;
+            border-radius: 9px;
+            padding: 7px 9px;
+            margin-top: auto;
+        }
+        
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            margin: 5px 0;
+        }
+        
+        .info-row i {
+            color: #159447;
+            font-size: 12px;
+        }
+        /* Button */
+        
+        .scheme-btn {
+            width: 100%;
+            margin-top: 9px;
+            border: none;
+            background: #079443;
+            color: white;
+            border-radius: 9px;
+            padding: 9px;
+            font-size: 11px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+        
+        .scheme-btn:hover {
+            background: #057536;
+        }
+        /* =====================================================
+           RIGHT COLUMN
+        ===================================================== */
+        
+        .right-column {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .side-card {
+            width: 100%;
+            background: white;
+            border: 1px solid #dcece3;
+            border-radius: 16px;
+            padding: 16px;
+        }
+        
+        .side-card h4 {
+            font-size: 14px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+        /* Notice */
+        
+        .notice {
+            display: flex;
+            gap: 9px;
+            margin-bottom: 13px;
+        }
+        
+        .notice-icon {
+            color: #ef9b00;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+        
+        .notice strong {
+            display: block;
+            font-size: 10px;
+            line-height: 1.4;
+        }
+        
+        .notice small {
+            color: #75857e;
+            font-size: 9px;
+        }
+        
+        .view-all {
+            color: #07833d;
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        /* Help */
+        
+        .help-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 11px;
+            background: #e3f7e9;
+            color: #07833d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 9px;
+        }
+        
+        .help-card p {
+            font-size: 10px;
+            color: #66776f;
+            line-height: 1.5;
+        }
+        
+        .help-btn {
+            width: 100%;
+            border: none;
+            background: #078e40;
+            color: white;
+            padding: 9px;
+            border-radius: 9px;
+            font-size: 10px;
+            font-weight: 700;
+            margin-top: 7px;
+        }
+        
+        .chat-btn {
+            background: white;
+            color: #173b2b;
+            border: 1px solid #b8d9c4;
+        }
+        /* =====================================================
+           RECOMMENDED
+        ===================================================== */
+        
+        .recommended {
+            width: 100%;
+            margin-top: 16px;
+            background: white;
+            border: 1px solid #dcece3;
+            border-radius: 16px;
+            padding: 16px;
+        }
+        
+        .recommended-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+        
+        .recommended-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .recommended-title i {
+            color: #f2b900;
+            font-size: 22px;
+        }
+        
+        .recommended-title h3 {
+            font-size: 16px;
+            font-weight: 800;
+            margin: 0;
+        }
+        
+        .recommended-subtitle {
+            color: #708078;
+            font-size: 10px;
+            margin-top: 3px;
+        }
+        
+        .recommended-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+        }
+        
+        .recommend-card {
+            width: 100%;
+            min-width: 0;
+            border: 1px solid #e0ece5;
+            border-radius: 12px;
+            padding: 9px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            background: white;
+        }
+        
+        .recommend-img {
+            width: 65px;
+            height: 65px;
+            flex-shrink: 0;
+            border-radius: 9px;
+            overflow: hidden;
+            background: #eaf7ed;
+        }
+        
+        .recommend-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .recommend-card h5 {
+            font-size: 11px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        
+        .recommend-card p {
+            font-size: 9px;
+            line-height: 1.4;
+            color: #718079;
+            margin: 4px 0 0;
+        }
+        
+        .recommend-tag {
+            display: inline-block;
+            font-size: 8px;
+            padding: 3px 6px;
+            border-radius: 10px;
+            background: #e9f8ee;
+            color: #07833d;
+        }
+        /* =====================================================
+           MOBILE MENU
+        ===================================================== */
+        
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+        
+        @media (max-width: 1200px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            .right-column {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        
+        @media (max-width: 1000px) {
+            .schemes-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .recommended-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+        
+        @media (max-width: 800px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: 0.3s;
+            }
+            .sidebar.show {
+                transform: translateX(0);
+            }
+            .main {
+                margin-left: 0;
+                padding: 15px;
+            }
+            .mobile-menu {
+                display: block;
+            }
+            .search-box {
+                width: 100%;
+            }
+            .top-actions {
+                display: none;
+            }
+            .scheme-hero {
+                padding: 24px;
+            }
+            .scheme-hero h1 {
+                font-size: 26px;
+            }
+            .schemes-grid {
+                grid-template-columns: 1fr;
+            }
+            .recommended-grid {
+                grid-template-columns: 1fr;
+            }
+            .right-column {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 500px) {
+            .filter-box {
+                align-items: stretch;
+            }
+            .scheme-search {
+                width: 100%;
+            }
+            .filter-btn {
+                flex: 1;
+            }
+            .recommended-header {
+                align-items: flex-start;
+                gap: 10px;
+                flex-direction: column;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+     SIDEBAR
+===================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+
+                <i class="bi bi-leaf-fill"></i>
+
+            </div>
+
+            <div>
+
+                <div class="brand-text">
+                    Kisan<span>Setu</span>
+                </div>
+
+                <small>
+                Plan Before You Plant
+            </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- Profile -->
+
+        <div class="profile-mini">
+
+            <img src="../assets/images/farmer-profile.jpg" alt="Farmer">
+
+            <h6 id="sidebarName">
+                Suresh Patil
+            </h6>
+
+            <p>
+                Farmer
+            </p>
+
+            <p class="online">
+                ● Online
+            </p>
+
+        </div>
+
+
+        <!-- Navigation -->
+
+        <nav class="nav-menu">
+
+            <a href="dashboard.html">
+                <i class="bi bi-house-door"></i> Dashboard
+            </a>
+
+            <a href="profile.html">
+                <i class="bi bi-person"></i> My Profile
+            </a>
+
+            <a href="farm.html">
+                <i class="bi bi-house-heart"></i> My Farm
+            </a>
+
+            <a href="prediction.html">
+                <i class="bi bi-graph-up-arrow"></i> Market Prediction
+            </a>
+
+            <a href="crop-prediction.html">
+                <i class="bi bi-stars"></i> Crop Prediction
+            </a>
+
+            <a href="supply-chain.html">
+                <i class="bi bi-diagram-3"></i> Supply Chain
+            </a>
+
+            <a href="schemes.html" class="active">
+                <i class="bi bi-bank"></i> Government Schemes
+            </a>
+
+            <a href="crop-loss.html">
+                <i class="bi bi-cloud-lightning"></i> Crop Loss
+            </a>
+
+            <a href="#">
+                <i class="bi bi-gear"></i> Settings
+            </a>
+
+            <a href="#" class="logout" onclick="logoutFarmer()">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+     MAIN
+===================================================== -->
+
+    <main class="main">
+
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div class="top-left">
+
+                <i class="bi bi-list mobile-menu" onclick="toggleSidebar()"></i>
+
+                <div class="search-box">
+
+                    <i class="bi bi-search"></i>
+
+                    <input type="text" placeholder="Search schemes, benefits, eligibility..." id="topSearch">
+
+                </div>
+
+            </div>
+
+
+            <div class="top-actions">
+
+                <div class="language">
+
+                    <i class="bi bi-globe"></i> English
+
+                    <i class="bi bi-chevron-down"></i>
+
+                </div>
+
+
+                <div class="notification">
+
+                    <i class="bi bi-bell"></i>
+
+                    <span>
+                    3
+                </span>
+
+                </div>
+
+
+                <img src="../assets/images/farmer-profile.jpg" class="top-profile" alt="Profile">
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+         HERO
+    ================================================= -->
+
+        <section class="scheme-hero">
+
+            <div class="hero-badge">
+
+                <i class="bi bi-bank"></i> Government Schemes
+
+            </div>
+
+
+            <h1>
+
+                Support for a Brighter Farming Future
+
+            </h1>
+
+
+            <p>
+
+                Explore government schemes and financial support available for farmers to improve productivity, reduce risk and increase income.
+
+            </p>
+
+        </section>
+
+
+
+        <!-- =================================================
+         FILTER
+    ================================================= -->
+
+        <section class="filter-box">
+
+
+            <div class="scheme-search">
+
+                <i class="bi bi-search"></i>
+
+                <input type="text" id="schemeSearch" placeholder="Search schemes...">
+
+            </div>
+
+
+            <span class="filter-title">
+            Category:
+        </span>
+
+
+            <button class="filter-btn active" data-category="all">
+            All
+        </button>
+
+
+            <button class="filter-btn" data-category="financial">
+            Financial Support
+        </button>
+
+
+            <button class="filter-btn" data-category="insurance">
+            Crop Insurance
+        </button>
+
+
+            <button class="filter-btn" data-category="irrigation">
+            Irrigation
+        </button>
+
+
+            <button class="filter-btn" data-category="soil">
+            Soil Health
+        </button>
+
+        </section>
+
+
+
+        <!-- =================================================
+         CONTENT
+    ================================================= -->
+
+        <div class="content-grid">
+
+
+            <!-- LEFT CONTENT -->
+
+            <div>
+
+
+                <!-- SCHEMES -->
+
+                <div class="schemes-grid" id="schemeContainer">
+
+
+                    <!-- ================= PM KISAN ================= -->
+
+                    <div class="scheme-card" data-name="PM KISAN Samman Nidhi" data-category="financial">
+
+                        <div class="scheme-image">
+
+                            <img src="../assets/images/pm-kisan.png" alt="PM Kisan" onerror="this.style.display='none'">
+
+                        </div>
+
+
+                        <span class="category">
+
+                        Financial Support
+
+                    </span>
+
+
+                        <h3>
+
+                            PM-KISAN Samman Nidhi
+
+                        </h3>
+
+
+                        <p>
+
+                            Income support for eligible farmer families to help meet agricultural needs.
+
+                        </p>
+
+
+                        <div class="scheme-info">
+
+                            <div class="info-row">
+
+                                <i class="bi bi-person-check"></i>
+
+                                <b>Eligibility:</b> Farmers
+
+                            </div>
+
+
+                            <div class="info-row">
+
+                                <i class="bi bi-cash"></i>
+
+                                <b>Benefit:</b> Financial Support
+
+                            </div>
+
+
+                            <div class="info-row">
+
+                                <i class="bi bi-bank"></i>
+
+                                <b>Mode:</b> Direct Transfer
+
+                            </div>
+
+                        </div>
+
+
+                        <button class="scheme-btn" onclick="showDetails('PM-KISAN Samman Nidhi')">
+
+                        View Details
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+                    </div>
+
+
+
+                    <!-- ================= CROP INSURANCE ================= -->
+
+                    <div class="scheme-card" data-name="Pradhan Mantri Fasal Bima Yojana" data-category="insurance">
+
+                        <div class="scheme-image">
+
+                            <img src="../assets/images/crop-insurance.png" alt="Crop Insurance" onerror="this.style.display='none'">
+
+                        </div>
+
+
+                        <span class="category insurance">
+
+                        Crop Insurance
+
+                    </span>
+
+
+                        <h3>
+
+                            Pradhan Mantri Fasal Bima Yojana
+
+                        </h3>
+
+
+                        <p>
+
+                            Crop insurance protection against eligible natural risks and crop losses.
+
+                        </p>
+
+
+                        <div class="scheme-info">
+
+                            <div class="info-row">
+
+                                <i class="bi bi-person-check"></i>
+
+                                <b>Eligibility:</b> Farmers
+
+                            </div>
+
+
+                            <div class="info-row">
+
+                                <i class="bi bi-shield-check"></i>
+
+                                <b>Coverage:</b> Crop Loss
+
+                            </div>
+
+
+                            <div class="info-row">
+
+                                <i class="bi bi-cash"></i>
+
+                                <b>Support:</b> Insurance
+
+                            </div>
+
+                        </div>
+
+
+                        <button class="scheme-btn" onclick="showDetails('Pradhan Mantri Fasal Bima Yojana')">
+
+                        View Details
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+                    </div>
+
+
+
+                    <!-- ================= IRRIGATION ================= -->
+
+                    <div class="scheme-card" data-name="PM Krishi Sinchayee Yojana" data-category="irrigation">
+
+                        <div class="scheme-image">
+
+                            <img src="../assets/images/irrigation.png" alt="Irrigation" onerror="this.style.display='none'">
+
+                        </div>
+
+
+                        <span class="category irrigation">
+
+                        Irrigation Support
+
+                    </span>
+
+
+                        <h3>
+
+                            PM Krishi Sinchayee Yojana
+
+                        </h3>
+
+
+                        <p>
+
+                            Improve irrigation coverage and promote efficient water use in agriculture.
+
+                        </p>
+
+
+                        <div class="scheme-info">
+
+                            <div class="info-row">
+
+                                <i class="bi bi-person-check"></i>
+
+                                <b>Eligibility:</b> Farmers
+
+                            </div>
+
+
+                            <div class="info-row">
+
+                                <i class="bi bi-droplet"></i>
+
+                                <b>Benefit:</b> Irrigation Support
+
+                            </div>
+
+
+                            <div class="info-row">
+
+                                <i class="bi bi-tree"></i>
+
+                                <b>Focus:</b> Water Saving
+
+                            </div>
+
+                        </div>
+
+
+                        <button class="scheme-btn" onclick="showDetails('PM Krishi Sinchayee Yojana')">
+
+                        View Details
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+                    </div>
+
+
+
+                    <!-- ================= SOIL HEALTH ================= -->
+
+                    <div class="scheme-card" data-name="Soil Health Card Scheme" data-category="soil">
+
+                        <div class="scheme-image">
+
+                            <img src="../assets/images/soil-health.png" alt="Soil Health" onerror="this.style.display='none'">
+
+                        </div>
+
+
+                        <span class="category soil">
+
+                        Soil Health
+
+                    </span>
+
+
+                        <h3>
+
+                            Soil Health Card Scheme
+
+                        </h3>
+
+
+                        <p>
+
+                            Soil testing information and recommendations for better crop productivity.
+
+                        </p>
+
+
+                        <div class="scheme-info">
+
+                            <div class="info-row">
+
+                                <i class="bi bi-person-check"></i>
+
+                                <b>Eligibility:</b> Farmers
+
+                            </div>
+
+
+                            <div class="info-row">
+
+                                <i class="bi bi-flask"></i>
+
+                                <b>Benefit:</b> Soil Testing
+
+                            </div>
+
+
+                            <div class="info-row">
+
+                                <i class="bi bi-graph-up"></i>
+
+                                <b>Focus:</b> Productivity
+
+                            </div>
+
+                        </div>
+
+
+                        <button class="scheme-btn" onclick="showDetails('Soil Health Card Scheme')">
+
+                        View Details
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+                    </div>
+
+
+
+                    <!-- ================= FARM EQUIPMENT ================= -->
+
+                    <div class="scheme-card" data-name="Farm Machinery Subsidy" data-category="financial">
+
+                        <div class="scheme-image">
+
+                            <img src="../assets/images/tractor.png" alt="Farm Machinery" onerror="this.style.display='none'">
+
+                        </div>
+
+
+                        <span class="category">
+
+                        Equipment
+
+                    </span>
+
+
+                        <h3>
+
+                            Farm Machinery Support
+
+                        </h3>
+
+
+                        <p>
+
+                            Support for agricultural machinery and equipment used by farmers.
+
+                        </p>
+
+
+                        <div class="scheme-info">
+
+                            <div class="info-row">
+
+                                <i class="bi bi-person-check"></i>
+
+                                <b>Eligibility:</b> Farmers
+
+                            </div>
+
+
+                            <div class="info-row">
+
+                                <i class="bi bi-tools"></i>
+
+                                <b>Benefit:</b> Machinery Support
+
+                            </div>
+
+
+                            <div class="info-row">
+
+                                <i class="bi bi-gear"></i>
+
+                                <b>Focus:</b> Farm Equipment
+
+                            </div>
+
+                        </div>
+
+
+                        <button class="scheme-btn" onclick="showDetails('Farm Machinery Support')">
+
+                        View Details
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+                    </div>
+
+
+
+                    <!-- ================= SEED SUPPORT ================= -->
+
+                    <div class="scheme-card" data-name="Seed Support Scheme" data-category="financial">
+
+                        <div class="scheme-image">
+
+                            <img src="../assets/images/seeds.png" alt="Seeds" onerror="this.style.display='none'">
+
+                        </div>
+
+
+                        <span class="category">
+
+                        Agriculture Input
+
+                    </span>
+
+
+                        <h3>
+
+                            Quality Seed Support Scheme
+
+                        </h3>
+
+
+                        <p>
+
+                            Support related to quality seeds and improved planting material.
+
+                        </p>
+
+
+                        <div class="scheme-info">
+
+                            <div class="info-row">
+
+                                <i class="bi bi-person-check"></i>
+
+                                <b>Eligibility:</b> Farmers
+
+                            </div>
+
+
+                            <div class="info-row">
+
+                                <i class="bi bi-flower1"></i>
+
+                                <b>Benefit:</b> Seed Support
+
+                            </div>
+
+
+                            <div class="info-row">
+
+                                <i class="bi bi-check-circle"></i>
+
+                                <b>Focus:</b> Better Yield
+
+                            </div>
+
+                        </div>
+
+
+                        <button class="scheme-btn" onclick="showDetails('Quality Seed Support Scheme')">
+
+                        View Details
+
+                        <i class="bi bi-arrow-right"></i>
+
+                    </button>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                 RECOMMENDED SCHEMES
+            ================================================= -->
+
+                <section class="recommended">
+
+
+                    <div class="recommended-header">
+
+                        <div>
+
+                            <div class="recommended-title">
+
+                                <i class="bi bi-star-fill"></i>
+
+                                <h3>
+                                    Recommended Schemes for You
+                                </h3>
+
+                            </div>
+
+
+                            <div class="recommended-subtitle">
+
+                                Based on your farm details (District: Pune, Crop: Onion)
+
+                            </div>
+
+                        </div>
+
+
+                        <a href="#" class="view-all">
+                        View All Schemes →
+                    </a>
+
+                    </div>
+
+
+
+                    <div class="recommended-grid">
+
+
+                        <!-- Recommendation 1 -->
+
+                        <div class="recommend-card">
+
+                            <div class="recommend-img">
+
+                                <img src="../assets/images/onion.png" alt="Onion" onerror="this.style.display='none'">
+
+                            </div>
+
+
+                            <div>
+
+                                <h5>
+                                    Onion Price Support
+                                </h5>
+
+                                <span class="recommend-tag">
+                                Market Support
+                            </span>
+
+                                <p>
+                                    Relevant support information for onion growers.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Recommendation 2 -->
+
+                        <div class="recommend-card">
+
+                            <div class="recommend-img">
+
+                                <img src="../assets/images/irrigation-img.png" alt="Irrigation" onerror="this.style.display='none'">
+
+                            </div>
+
+
+                            <div>
+
+                                <h5>
+                                    Micro Irrigation
+                                </h5>
+
+                                <span class="recommend-tag">
+                                Irrigation
+                            </span>
+
+                                <p>
+                                    Support related to drip and sprinkler systems.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- Recommendation 3 -->
+
+                        <div class="recommend-card">
+
+                            <div class="recommend-img">
+
+                                <img src="../assets/images/tractor.png" alt="Farm Machinery" onerror="this.style.display='none'">
+
+                            </div>
+
+
+                            <div>
+
+                                <h5>
+                                    Farm Machinery
+                                </h5>
+
+                                <span class="recommend-tag">
+                                Equipment
+                            </span>
+
+                                <p>
+                                    Support related to agricultural machinery.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                </section>
+
+
+            </div>
+
+
+
+            <!-- =================================================
+             RIGHT COLUMN
+        ================================================= -->
+
+            <aside class="right-column">
+
+
+                <!-- Notices -->
+
+                <div class="side-card">
+
+                    <h4>
+
+                        <i class="bi bi-megaphone-fill" style="color:#ef4a42;"></i> Important Notices
+
+                    </h4>
+
+
+                    <div class="notice">
+
+                        <div class="notice-icon">
+
+                            <i class="bi bi-calendar-event"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <strong>
+                            Check PM-KISAN updates
+                        </strong>
+
+                            <small>
+                            Latest information
+                        </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="notice">
+
+                        <div class="notice-icon">
+
+                            <i class="bi bi-calendar-event"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <strong>
+                            Crop insurance updates
+                        </strong>
+
+                            <small>
+                            Check official information
+                        </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="notice">
+
+                        <div class="notice-icon">
+
+                            <i class="bi bi-calendar-event"></i>
+
+                        </div>
+
+
+                        <div>
+
+                            <strong>
+                            Irrigation scheme updates
+                        </strong>
+
+                            <small>
+                            New information
+                        </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <a href="#" class="view-all">
+                    View All Notices →
+                </a>
+
+                </div>
+
+
+
+                <!-- Help -->
+
+                <div class="side-card">
+
+                    <div class="help-icon">
+
+                        <i class="bi bi-headset"></i>
+
+                    </div>
+
+
+                    <h4>
+                        Need Help?
+                    </h4>
+
+
+                    <p>
+
+                        Contact agriculture support for help related to government schemes and applications.
+
+                    </p>
+
+
+                    <button class="help-btn">
+
+                    <i class="bi bi-telephone"></i>
+
+                    Contact Support
+
+                </button>
+
+
+                    <button class="help-btn chat-btn">
+
+                    <i class="bi bi-chat"></i>
+
+                    Chat with Expert
+
+                </button>
+
+                </div>
+
+
+            </aside>
+
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+    <script>
+        /* =====================================================
+                               SIDEBAR
+                            ===================================================== */
+
+        function toggleSidebar() {
+
+            const sidebar =
+                document.getElementById("sidebar");
+
+            sidebar.classList.toggle("show");
+
+        }
+
+
+
+        /* =====================================================
+           SEARCH + FILTER
+        ===================================================== */
+
+        const searchInput =
+            document.getElementById("schemeSearch");
+
+        const filterButtons =
+            document.querySelectorAll(".filter-btn");
+
+        const schemeCards =
+            document.querySelectorAll(".scheme-card");
+
+
+        let selectedCategory = "all";
+
+
+        function filterSchemes() {
+
+            const searchText =
+                searchInput.value
+                .toLowerCase()
+                .trim();
+
+
+            schemeCards.forEach(function(card) {
+
+                const name =
+                    card.dataset.name
+                    .toLowerCase();
+
+
+                const category =
+                    card.dataset.category;
+
+
+                const matchesSearch =
+                    name.includes(searchText);
+
+
+                const matchesCategory =
+                    selectedCategory === "all" ||
+                    category === selectedCategory;
+
+
+                if (
+                    matchesSearch &&
+                    matchesCategory
+                ) {
+
+                    card.style.display = "flex";
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+        }
+
+
+        searchInput.addEventListener(
+            "input",
+            filterSchemes
+        );
+
+
+        filterButtons.forEach(function(button) {
+
+            button.addEventListener(
+                "click",
+                function() {
+
+
+                    filterButtons.forEach(
+                        function(btn) {
+
+                            btn.classList.remove(
+                                "active"
+                            );
+
+                        }
+                    );
+
+
+                    this.classList.add("active");
+
+
+                    selectedCategory =
+                        this.dataset.category;
+
+
+                    filterSchemes();
+
+                }
+            );
+
+        });
+
+
+
+        /* =====================================================
+           TOP SEARCH
+        ===================================================== */
+
+        const topSearch =
+            document.getElementById("topSearch");
+
+
+        topSearch.addEventListener(
+            "input",
+            function() {
+
+                searchInput.value =
+                    this.value;
+
+                filterSchemes();
+
+            }
+        );
+
+
+
+        /* =====================================================
+           VIEW DETAILS
+        ===================================================== */
+
+        function showDetails(schemeName) {
+
+            alert(
+                "Scheme Selected:\n\n" +
+                schemeName +
+                "\n\nDetailed eligibility, benefits and application information will be added here."
+            );
+
+        }
+
+
+
+        /* =====================================================
+           LOAD FARMER NAME
+        ===================================================== */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function() {
+
+                const farmerName =
+                    localStorage.getItem(
+                        "farmerName"
+                    );
+
+
+                if (farmerName) {
+
+                    document.getElementById(
+                            "sidebarName"
+                        ).textContent =
+                        farmerName;
+
+                }
+
+            }
+        );
+
+
+
+        /* =====================================================
+           LOGOUT
+        ===================================================== */
+
+        function logoutFarmer() {
+
+            localStorage.removeItem(
+                "farmerLoggedIn"
+            );
+
+            localStorage.removeItem(
+                "farmerName"
+            );
+
+            localStorage.removeItem(
+                "farmerMobile"
+            );
+
+            localStorage.removeItem(
+                "farmerAge"
+            );
+
+            localStorage.removeItem(
+                "farmerAadhaar"
+            );
+
+            localStorage.removeItem(
+                "farmerDistrict"
+            );
+
+            localStorage.removeItem(
+                "farmerTaluka"
+            );
+
+
+            window.location.href =
+                "../farmer-login.html";
+
+        }
+    </script>
+
+
+</body>
+
+</html>

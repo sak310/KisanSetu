@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Crop Loss Assistance | KisanSetu</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: "Inter", sans-serif;
+            background: #f4fbf6;
+            color: #173b2b;
+        }
+        /* =========================================
+           SIDEBAR
+        ========================================= */
+        
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: linear-gradient( rgba(247, 253, 249, 0.95), rgba(247, 253, 249, 0.98)), url("../assets/images/farm-navbar-bg.png") center / cover no-repeat;
+            border-right: 1px solid #dcebe2;
+            padding: 24px 16px;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        /* LOGO */
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 10px 22px;
+            border-bottom: 1px solid #dfece4;
+            text-decoration: none;
+        }
+        
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 13px;
+            background: linear-gradient( 135deg, #198754, #35b96d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            box-shadow: 0 7px 16px rgba(25, 135, 84, 0.20);
+        }
+        
+        .brand-text {
+            font-size: 22px;
+            font-weight: 800;
+            color: #173b2b;
+        }
+        
+        .brand-text span {
+            color: #f16b22;
+        }
+        
+        .brand-subtitle {
+            display: block;
+            font-size: 9px;
+            color: #7b8c83;
+            font-weight: 600;
+            margin-top: -2px;
+        }
+        /* PROFILE */
+        
+        .sidebar-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 18px 9px 15px;
+        }
+        
+        .profile-image {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #bce2c8;
+            background: #e9f7ed;
+        }
+        
+        .profile-info strong {
+            display: block;
+            font-size: 13px;
+            color: #173b2b;
+        }
+        
+        .profile-info small {
+            color: #7c8d84;
+            font-size: 10px;
+        }
+        /* MENU */
+        
+        .menu-title {
+            font-size: 10px;
+            font-weight: 800;
+            color: #93a29a;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 10px 12px;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            padding: 11px 13px;
+            border-radius: 11px;
+            color: #52675b;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+        
+        .sidebar-menu a i {
+            width: 20px;
+            text-align: center;
+            font-size: 17px;
+        }
+        
+        .sidebar-menu a:hover {
+            background: #eaf7ee;
+            color: #198754;
+            transform: translateX(2px);
+        }
+        
+        .sidebar-menu a.active {
+            background: linear-gradient( 135deg, #198754, #2ca966);
+            color: white;
+            box-shadow: 0 7px 16px rgba(25, 135, 84, 0.18);
+        }
+        
+        .sidebar-menu a.active i {
+            color: white;
+        }
+        /* SUPPORT */
+        
+        .support-box {
+            margin-top: 22px;
+            padding: 15px;
+            border-radius: 15px;
+            background: #e9f7ed;
+            border: 1px solid #d5eadb;
+        }
+        
+        .support-box i {
+            color: #198754;
+            font-size: 20px;
+        }
+        
+        .support-box strong {
+            display: block;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+        
+        .support-box small {
+            display: block;
+            color: #6e8176;
+            font-size: 10px;
+            line-height: 1.5;
+            margin-top: 3px;
+        }
+        /* =========================================
+           MAIN
+        ========================================= */
+        
+        .main {
+            margin-left: 250px;
+            min-height: 100vh;
+            padding: 25px 32px 40px;
+        }
+        /* TOPBAR */
+        
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .page-heading h2 {
+            font-size: 23px;
+            font-weight: 800;
+            margin: 0;
+            color: #173b2b;
+        }
+        
+        .page-heading p {
+            margin: 4px 0 0;
+            font-size: 12px;
+            color: #73837a;
+        }
+        
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .search-box {
+            width: 220px;
+            background: white;
+            border: 1px solid #dcebe2;
+            border-radius: 11px;
+            display: flex;
+            align-items: center;
+            padding: 9px 12px;
+        }
+        
+        .search-box i {
+            color: #91a198;
+        }
+        
+        .search-box input {
+            border: none;
+            outline: none;
+            width: 100%;
+            margin-left: 8px;
+            font-size: 12px;
+        }
+        
+        .notification {
+            width: 39px;
+            height: 39px;
+            border-radius: 11px;
+            background: white;
+            border: 1px solid #dcebe2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #557064;
+            position: relative;
+        }
+        
+        .notification span {
+            position: absolute;
+            width: 7px;
+            height: 7px;
+            background: #f16b22;
+            border-radius: 50%;
+            top: 8px;
+            right: 8px;
+        }
+        /* =========================================
+           HERO
+        ========================================= */
+        
+        .hero {
+            min-height: 370px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 22px;
+            background: linear-gradient( 90deg, rgba(242, 252, 245, 0.97) 0%, rgba(242, 252, 245, 0.90) 30%, rgba(242, 252, 245, 0.48) 58%, rgba(15, 75, 45, 0.08) 100%), url("../assets/images/crop-loss-hero.png") center / cover no-repeat;
+            border: 1px solid #dcebe1;
+            box-shadow: 0 12px 30px rgba(25, 80, 48, 0.08);
+        }
+        
+        .hero-content {
+            max-width: 610px;
+            padding: 45px 35px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 13px;
+            background: #e0f3d9;
+            color: #155b36;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 13px;
+        }
+        
+        .hero-title {
+            font-size: 49px;
+            line-height: 1.05;
+            font-weight: 800;
+            color: #103a29;
+            margin-bottom: 12px;
+        }
+        
+        .hero-title span {
+            color: #e96920;
+        }
+        
+        .hero-description {
+            max-width: 510px;
+            font-size: 15px;
+            line-height: 1.55;
+            color: #4d6157;
+            margin-bottom: 20px;
+        }
+        /* HERO FEATURES */
+        
+        .hero-features {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .hero-feature {
+            width: 100px;
+            text-align: center;
+            padding: 0 10px;
+            border-right: 1px solid rgba(25, 80, 50, 0.20);
+        }
+        
+        .hero-feature:first-child {
+            padding-left: 0;
+        }
+        
+        .hero-feature:last-child {
+            border-right: none;
+        }
+        
+        .feature-icon {
+            width: 37px;
+            height: 37px;
+            margin: 0 auto 6px;
+            border-radius: 50%;
+            background: #dff3e4;
+            color: #198754;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+        
+        .hero-feature strong {
+            font-size: 9px;
+            line-height: 1.3;
+            display: block;
+            color: #345345;
+        }
+        /* APPLY */
+        
+        .apply-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            text-decoration: none;
+            background: linear-gradient( 135deg, #087f46, #18a15e);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(25, 135, 84, 0.20);
+            transition: 0.3s;
+        }
+        
+        .apply-btn:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+        /* =========================================
+           DAMAGE CIRCLES
+        ========================================= */
+        
+        .damage-cards {
+            position: absolute;
+            right: 25px;
+            top: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 3;
+        }
+        
+        .damage-card {
+            width: 150px;
+            height: 75px;
+            background: rgba(255, 255, 255, 0.87);
+            backdrop-filter: blur(9px);
+            border: 3px solid white;
+            border-radius: 45px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px;
+            box-shadow: 0 9px 25px rgba(0, 0, 0, 0.13);
+        }
+        
+        .damage-card img {
+            width: 59px;
+            height: 59px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .damage-card strong {
+            font-size: 9px;
+            color: #173b2b;
+        }
+        /* =========================================
+           HOW IT WORKS
+        ========================================= */
+        
+        .content-card {
+            background: white;
+            border: 1px solid #dcebe2;
+            border-radius: 18px;
+            margin-top: 18px;
+            padding: 22px;
+            box-shadow: 0 8px 25px rgba(25, 80, 50, 0.05);
+        }
+        
+        .section-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #173b2b;
+            margin-bottom: 3px;
+        }
+        
+        .section-title span {
+            color: #e96920;
+        }
+        
+        .section-subtitle {
+            color: #74837b;
+            font-size: 11px;
+            margin-bottom: 18px;
+        }
+        
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+        
+        .process-card {
+            position: relative;
+            padding: 20px 15px;
+            min-height: 145px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid #e1eee5;
+        }
+        
+        .process-card:nth-child(1) {
+            background: #eff9ed;
+        }
+        
+        .process-card:nth-child(2) {
+            background: #fff8e9;
+        }
+        
+        .process-card:nth-child(3) {
+            background: #edf7ff;
+        }
+        
+        .process-card:nth-child(4) {
+            background: #f4edff;
+        }
+        
+        .step-number {
+            position: absolute;
+            top: 9px;
+            left: 10px;
+            width: 24px;
+            height: 24px;
+            background: #198754;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 800;
+        }
+        
+        .process-icon {
+            margin-top: 12px;
+            font-size: 30px;
+            color: #198754;
+            margin-bottom: 7px;
+        }
+        
+        .process-card:nth-child(2) .process-icon {
+            color: #ef8b18;
+        }
+        
+        .process-card:nth-child(3) .process-icon {
+            color: #1684e8;
+        }
+        
+        .process-card:nth-child(4) .process-icon {
+            color: #7438d4;
+        }
+        
+        .process-card h4 {
+            font-size: 13px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+        
+        .process-card p {
+            font-size: 10px;
+            color: #687970;
+            line-height: 1.5;
+            margin: 0;
+        }
+        /* =========================================
+           ELIGIBLE
+        ========================================= */
+        
+        .eligible-box {
+            margin-top: 18px;
+            padding: 18px;
+            border-radius: 15px;
+            background: linear-gradient( 135deg, #eff9e9, #f8fced);
+            border: 1px solid #dbead5;
+        }
+        
+        .eligible-heading {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        
+        .eligible-heading i {
+            color: #198754;
+        }
+        
+        .eligible-text {
+            color: #738078;
+            font-size: 10px;
+            margin-bottom: 13px;
+        }
+        
+        .situations {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 7px;
+        }
+        
+        .situation {
+            text-align: center;
+            padding: 8px 3px;
+        }
+        
+        .situation i {
+            display: block;
+            color: #198754;
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+        
+        .situation span {
+            display: block;
+            font-size: 9px;
+            font-weight: 600;
+            color: #40564b;
+        }
+        /* =========================================
+           MOBILE MENU
+        ========================================= */
+        
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 10px;
+            background: #198754;
+            color: white;
+            z-index: 2000;
+        }
+        /* =========================================
+           RESPONSIVE
+        ========================================= */
+        
+        @media(max-width: 1200px) {
+            .main {
+                padding: 22px;
+            }
+            .damage-cards {
+                right: 15px;
+            }
+            .situations {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+        
+        @media(max-width: 950px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: 0.3s;
+            }
+            .sidebar.show {
+                transform: translateX(0);
+            }
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+            .mobile-menu {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .topbar {
+                padding-left: 50px;
+            }
+            .search-box {
+                display: none;
+            }
+            .hero {
+                min-height: 530px;
+            }
+            .hero-title {
+                font-size: 40px;
+            }
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media(max-width: 650px) {
+            .main {
+                padding: 15px;
+            }
+            .topbar {
+                padding-left: 45px;
+            }
+            .page-heading h2 {
+                font-size: 19px;
+            }
+            .hero {
+                min-height: 650px;
+            }
+            .hero-content {
+                padding: 30px 22px;
+            }
+            .hero-title {
+                font-size: 34px;
+            }
+            .hero-description {
+                font-size: 13px;
+            }
+            .hero-features {
+                flex-wrap: wrap;
+                max-width: 330px;
+            }
+            .hero-feature {
+                width: 82px;
+                margin-bottom: 12px;
+            }
+            .damage-cards {
+                top: auto;
+                bottom: 20px;
+                left: 20px;
+                right: 20px;
+                flex-direction: row;
+                justify-content: center;
+            }
+            .damage-card {
+                width: 130px;
+                height: 68px;
+            }
+            .damage-card img {
+                width: 53px;
+                height: 53px;
+            }
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+            .situations {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .content-card {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+     MOBILE MENU
+========================================= -->
+
+    <button class="mobile-menu" id="mobileMenu">
+    <i class="bi bi-list"></i>
+</button>
+
+
+    <!-- =========================================
+     SIDEBAR
+========================================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+
+        <!-- LOGO -->
+
+        <a href="dashboard.html" class="brand">
+
+            <div class="brand-icon">
+                <i class="bi bi-flower1"></i>
+            </div>
+
+            <div>
+
+                <div class="brand-text">
+                    Kisan<span>Setu</span>
+                </div>
+
+                <small class="brand-subtitle">
+                Plan Before You Plant
+            </small>
+
+            </div>
+
+        </a>
+
+
+        <!-- PROFILE -->
+
+        <div class="sidebar-profile">
+
+            <img src="../assets/images/farmer-profile.jpg" class="profile-image" alt="Farmer">
+
+            <div class="profile-info">
+
+                <strong id="farmerName">
+                Farmer
+            </strong>
+
+                <small>
+                Farmer Account
+            </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- MENU -->
+
+        <div class="menu-title">
+            Main Menu
+        </div>
+
+
+        <ul class="sidebar-menu">
+
+
+            <li>
+
+                <a href="dashboard.html">
+
+                    <i class="bi bi-grid-1x2-fill"></i> Dashboard
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="profile.html">
+
+                    <i class="bi bi-person-fill"></i> My Profile
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="farm.html">
+
+                    <i class="bi bi-house-fill"></i> My Farm
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="prediction.html">
+
+                    <i class="bi bi-graph-up-arrow"></i> Market Prediction
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="recommendation.html">
+
+                    <i class="bi bi-leaf-fill"></i> Crop Recommendation
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="supply-chain.html">
+
+                    <i class="bi bi-diagram-3-fill"></i> Supply Chain
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="schemes.html">
+
+                    <i class="bi bi-bank2"></i> Government Schemes
+
+                </a>
+
+            </li>
+
+
+            <li>
+
+                <a href="crop-loss.html" class="active">
+
+                    <i class="bi bi-exclamation-triangle-fill"></i> Crop Loss Assistance
+
+                </a>
+
+            </li>
+
+        </ul>
+
+
+        <!-- SUPPORT -->
+
+        <div class="support-box">
+
+            <i class="bi bi-headset"></i>
+
+            <strong>
+            Need Help?
+        </strong>
+
+            <small>
+            Get assistance with your farming journey.
+        </small>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =========================================
+     MAIN
+========================================= -->
+
+    <main class="main">
+
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div class="page-heading">
+
+                <h2>
+                    Crop Loss Assistance
+                </h2>
+
+                <p>
+                    Report crop damage and get eligible support
+                </p>
+
+            </div>
+
+
+            <div class="top-actions">
+
+                <div class="search-box">
+
+                    <i class="bi bi-search"></i>
+
+                    <input type="text" placeholder="Search...">
+
+                </div>
+
+
+                <button class="notification">
+
+                <i class="bi bi-bell"></i>
+
+                <span></span>
+
+            </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =========================================
+         HERO
+    ========================================== -->
+
+        <section class="hero">
+
+
+            <div class="hero-content">
+
+
+                <div class="hero-badge">
+
+                    <i class="bi bi-bank2"></i> Government Support
+
+                </div>
+
+
+                <h1 class="hero-title">
+
+                    Crop Loss
+                    <span>Assistance</span>
+
+                </h1>
+
+
+                <p class="hero-description">
+
+                    Report crop damage and get government support for a secure farming future.
+
+                </p>
+
+
+                <!-- FEATURES -->
+
+                <div class="hero-features">
+
+
+                    <div class="hero-feature">
+
+                        <div class="feature-icon">
+
+                            <i class="bi bi-shield-check"></i>
+
+                        </div>
+
+                        <strong>
+                        Easy<br>
+                        Application
+                    </strong>
+
+                    </div>
+
+
+                    <div class="hero-feature">
+
+                        <div class="feature-icon">
+
+                            <i class="bi bi-file-earmark-text"></i>
+
+                        </div>
+
+                        <strong>
+                        Track<br>
+                        Status
+                    </strong>
+
+                    </div>
+
+
+                    <div class="hero-feature">
+
+                        <div class="feature-icon">
+
+                            <i class="bi bi-currency-rupee"></i>
+
+                        </div>
+
+                        <strong>
+                        Financial<br>
+                        Support
+                    </strong>
+
+                    </div>
+
+
+                    <div class="hero-feature">
+
+                        <div class="feature-icon">
+
+                            <i class="bi bi-headset"></i>
+
+                        </div>
+
+                        <strong>
+                        Expert<br>
+                        Guidance
+                    </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- APPLY -->
+
+                <a href="crop-loss-application.html" class="apply-btn">
+
+                    <i class="bi bi-file-earmark-text"></i> Apply for Crop Loss Assistance
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+
+            </div>
+
+
+
+            <!-- DAMAGE CARDS -->
+
+            <div class="damage-cards">
+
+
+                <div class="damage-card">
+
+                    <img src="../assets/images/hailstorm.png" alt="Hailstorm">
+
+                    <strong>
+                    Hailstorm<br>
+                    Damage
+                </strong>
+
+                </div>
+
+
+                <div class="damage-card">
+
+                    <img src="../assets/images/flood.png" alt="Flood">
+
+                    <strong>
+                    Flood<br>
+                    Damage
+                </strong>
+
+                </div>
+
+
+                <div class="damage-card">
+
+                    <img src="../assets/images/drought.png" alt="Drought">
+
+                    <strong>
+                    Drought<br>
+                    Damage
+                </strong>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =========================================
+         HOW IT WORKS
+    ========================================== -->
+
+        <section class="content-card">
+
+
+            <h2 class="section-title">
+
+                How It
+                <span>Works?</span>
+
+            </h2>
+
+
+            <p class="section-subtitle">
+
+                Simple steps to report crop loss and get assistance
+
+            </p>
+
+
+            <div class="process-grid">
+
+
+                <!-- 1 -->
+
+                <div class="process-card">
+
+                    <div class="step-number">
+                        1
+                    </div>
+
+                    <div class="process-icon">
+
+                        <i class="bi bi-file-earmark-plus"></i>
+
+                    </div>
+
+                    <h4>
+                        Apply Online
+                    </h4>
+
+                    <p>
+                        Fill in crop loss details and upload damage photos.
+                    </p>
+
+                </div>
+
+
+                <!-- 2 -->
+
+                <div class="process-card">
+
+                    <div class="step-number">
+                        2
+                    </div>
+
+                    <div class="process-icon">
+
+                        <i class="bi bi-search"></i>
+
+                    </div>
+
+                    <h4>
+                        Verification
+                    </h4>
+
+                    <p>
+                        Field inspection by government officials.
+                    </p>
+
+                </div>
+
+
+                <!-- 3 -->
+
+                <div class="process-card">
+
+                    <div class="step-number">
+                        3
+                    </div>
+
+                    <div class="process-icon">
+
+                        <i class="bi bi-gear-fill"></i>
+
+                    </div>
+
+                    <h4>
+                        Assessment
+                    </h4>
+
+                    <p>
+                        Damage assessment and approval process.
+                    </p>
+
+                </div>
+
+
+                <!-- 4 -->
+
+                <div class="process-card">
+
+                    <div class="step-number">
+                        4
+                    </div>
+
+                    <div class="process-icon">
+
+                        <i class="bi bi-cash-stack"></i>
+
+                    </div>
+
+                    <h4>
+                        Get Support
+                    </h4>
+
+                    <p>
+                        Receive compensation and eligible benefits.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =========================================
+             ELIGIBLE SITUATIONS
+        ========================================== -->
+
+            <div class="eligible-box">
+
+
+                <div class="eligible-heading">
+
+                    <i class="bi bi-flower1"></i> Eligible Situations
+
+                </div>
+
+
+                <p class="eligible-text">
+
+                    You can report crop loss in situations such as:
+
+                </p>
+
+
+                <div class="situations">
+
+
+                    <div class="situation">
+
+                        <i class="bi bi-cloud-rain-fill"></i>
+
+                        <span>
+                        Heavy Rain
+                    </span>
+
+                    </div>
+
+
+                    <div class="situation">
+
+                        <i class="bi bi-wind"></i>
+
+                        <span>
+                        Cyclone
+                    </span>
+
+                    </div>
+
+
+                    <div class="situation">
+
+                        <i class="bi bi-cloud-hail"></i>
+
+                        <span>
+                        Hailstorm
+                    </span>
+
+                    </div>
+
+
+                    <div class="situation">
+
+                        <i class="bi bi-sun-fill"></i>
+
+                        <span>
+                        Drought
+                    </span>
+
+                    </div>
+
+
+                    <div class="situation">
+
+                        <i class="bi bi-water"></i>
+
+                        <span>
+                        Flood
+                    </span>
+
+                    </div>
+
+
+                    <div class="situation">
+
+                        <i class="bi bi-bug-fill"></i>
+
+                        <span>
+                        Pest Attack
+                    </span>
+
+                    </div>
+
+
+                    <div class="situation">
+
+                        <i class="bi bi-snow"></i>
+
+                        <span>
+                        Unseasonal Weather
+                    </span>
+
+                    </div>
+
+
+                    <div class="situation">
+
+                        <i class="bi bi-fire"></i>
+
+                        <span>
+                        Fire Damage
+                    </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+
+    <script>
+        /* ===============================
+                       MOBILE SIDEBAR
+                    =============================== */
+
+        const mobileMenu =
+            document.getElementById("mobileMenu");
+
+        const sidebar =
+            document.getElementById("sidebar");
+
+
+        mobileMenu.addEventListener("click", function() {
+
+            sidebar.classList.toggle("show");
+
+        });
+
+
+        /* ===============================
+           FARMER NAME
+        =============================== */
+
+        const farmerName =
+            localStorage.getItem("farmerName");
+
+
+        if (farmerName) {
+
+            document.getElementById("farmerName")
+                .textContent = farmerName;
+
+        }
+    </script>
+
+
+</body>
+
+</html>

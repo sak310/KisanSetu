@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KisanSetu Farmer Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            background: #f4fbf6;
+            color: #173b2b;
+            font-family: Inter, Arial, sans-serif;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        /* ================= SIDEBAR ================= */
+        
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.96);
+            border-right: 1px solid #e1eee7;
+            padding: 24px 16px;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+        /* LOGO */
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 10px 28px;
+            font-size: 26px;
+            font-weight: 800;
+        }
+        
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient( 135deg, #20cf79, #079150);
+            color: white;
+            font-size: 25px;
+        }
+        
+        .brand span span {
+            color: #19a463;
+        }
+        /* MENU */
+        
+        .menu-title {
+            padding: 0 12px 10px;
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #9aa9a2;
+            letter-spacing: 1.2px;
+        }
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 13px 15px;
+            margin-bottom: 5px;
+            border-radius: 14px;
+            color: #315347;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+        
+        .nav-link i {
+            width: 24px;
+            text-align: center;
+            font-size: 19px;
+            flex-shrink: 0;
+        }
+        
+        .nav-link:hover {
+            background: #eaf8ef;
+            color: #087b4d;
+            transform: translateX(3px);
+        }
+        
+        .nav-link.active {
+            background: linear-gradient( 135deg, #20bd74, #25ad6d);
+            color: white;
+            box-shadow: 0 9px 22px rgba(25, 164, 99, 0.22);
+        }
+        /* SUPPORT */
+        
+        .support-box {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 18px;
+            background: linear-gradient( 145deg, #e8f8ed, #d9f3e3);
+        }
+        
+        .support-box i {
+            font-size: 27px;
+            color: #19a463;
+        }
+        
+        .support-box strong {
+            display: block;
+            margin-top: 7px;
+        }
+        
+        .support-box p {
+            font-size: 12px;
+            color: #6e8178;
+            margin: 4px 0 12px;
+        }
+        
+        .support-btn {
+            width: 100%;
+            border: 0;
+            border-radius: 10px;
+            padding: 10px;
+            color: white;
+            background: #07995a;
+            font-weight: 700;
+        }
+        /* ================= MAIN ================= */
+        
+        .main {
+            margin-left: 250px;
+            padding: 18px 28px 35px;
+        }
+        /* TOPBAR */
+        
+        .topbar {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+        
+        .menu-btn {
+            width: 48px;
+            height: 48px;
+            border: 0;
+            border-radius: 14px;
+            background: white;
+            color: #426359;
+            font-size: 22px;
+            box-shadow: 0 5px 20px rgba(40, 80, 60, 0.07);
+        }
+        /* SEARCH */
+        
+        .search {
+            height: 48px;
+            max-width: 445px;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 18px;
+            background: white;
+            border: 1px solid #e4eee9;
+            border-radius: 15px;
+            color: #8b9b94;
+        }
+        
+        .search input {
+            border: 0;
+            outline: 0;
+            width: 100%;
+            font-size: 14px;
+        }
+        /* TOP ACTIONS */
+        
+        .top-actions {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .icon-btn {
+            width: 46px;
+            height: 46px;
+            border: 1px solid #e4eee9;
+            border-radius: 14px;
+            background: white;
+            font-size: 20px;
+            color: #527068;
+        }
+        /* PROFILE */
+        
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 6px 11px 6px 6px;
+            background: white;
+            border: 1px solid #e4eee9;
+            border-radius: 17px;
+        }
+        
+        .profile img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .profile strong {
+            display: block;
+            font-size: 13px;
+        }
+        
+        .profile small {
+            color: #7b8d85;
+            font-size: 11px;
+        }
+        /* ================= HERO ================= */
+        
+        .hero {
+            position: relative;
+            min-height: 225px;
+            overflow: hidden;
+            border-radius: 25px;
+            padding: 30px 35px;
+            color: white;
+            background: linear-gradient( 90deg, rgba(7, 110, 66, 0.92) 0%, rgba(14, 139, 78, 0.70) 45%, rgba(20, 100, 60, 0.15) 100%), url("../assets/images/dashboard-hero.png") center / cover no-repeat;
+            box-shadow: 0 15px 35px rgba(17, 103, 64, 0.13);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 650px;
+        }
+        
+        .hero-welcome {
+            margin: 0;
+            font-size: 14px;
+        }
+        
+        .hero h1 {
+            margin: 4px 0 8px;
+            font-size: 36px;
+            line-height: 1.1;
+            font-weight: 800;
+        }
+        
+        .hero h1 span {
+            color: #a8ef79;
+        }
+        
+        .hero p {
+            max-width: 600px;
+            margin-bottom: 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        /* ================= STAT CARDS ================= */
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin: 15px 0;
+        }
+        
+        .stat-card {
+            min-height: 120px;
+            background: white;
+            border: 1px solid #e4eee9;
+            border-radius: 20px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            box-shadow: 0 7px 25px rgba(40, 80, 60, 0.05);
+        }
+        /* ICON BOX */
+        
+        .stat-icon {
+            flex: 0 0 52px;
+            width: 52px;
+            height: 52px;
+            border-radius: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        /* IMPORTANT ICON FIX */
+        
+        .stat-icon i {
+            display: inline-block;
+            font-family: "bootstrap-icons" !important;
+            font-size: 24px !important;
+            line-height: 1 !important;
+            font-style: normal !important;
+        }
+        
+        .green {
+            background: #e4f8e9;
+            color: #18a35d;
+        }
+        
+        .blue {
+            background: #e8f4ff;
+            color: #2b84d8;
+        }
+        
+        .yellow {
+            background: #fff6d9;
+            color: #e5a600;
+        }
+        
+        .purple {
+            background: #f1e9ff;
+            color: #8750d9;
+        }
+        
+        .stat-card small {
+            color: #7c8c85;
+            font-size: 11px;
+        }
+        
+        .stat-card h3 {
+            margin: 2px 0;
+            font-size: 21px;
+            color: #122c20;
+        }
+        
+        .stat-card p {
+            margin: 0;
+            font-size: 11px;
+            color: #3aa366;
+            font-weight: 600;
+        }
+        /* ================= GRID ================= */
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+        }
+        
+        .panel {
+            background: white;
+            border: 1px solid #e4eee9;
+            border-radius: 21px;
+            padding: 18px;
+            box-shadow: 0 7px 25px rgba(40, 80, 60, 0.045);
+        }
+        
+        .panel-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .panel-title h3 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: 800;
+        }
+        
+        .panel-title i {
+            color: #17a25d;
+            margin-right: 6px;
+        }
+        
+        .select {
+            border: 1px solid #e0eae5;
+            border-radius: 10px;
+            padding: 7px 12px;
+            color: #50675e;
+            background: white;
+            outline: 0;
+        }
+        /* ================= WEATHER ================= */
+        
+        .weather-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #657971;
+            font-size: 12px;
+        }
+        
+        .weather-main {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 17px;
+        }
+        
+        .weather-main>i {
+            font-size: 55px;
+            color: #2d91e9;
+        }
+        
+        .weather-main strong {
+            font-size: 42px;
+            line-height: 1;
+            color: #162d23;
+        }
+        
+        .weather-main span {
+            display: block;
+            margin-top: 5px;
+            color: #61756c;
+            font-size: 13px;
+        }
+        
+        .weather-info {
+            margin-left: auto;
+            background: #f8fbfa;
+            border: 1px solid #edf3f0;
+            border-radius: 14px;
+            padding: 11px 13px;
+            min-width: 145px;
+        }
+        
+        .weather-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            padding: 5px 0;
+            color: #64766e;
+        }
+        
+        .weather-row strong {
+            color: #263f34;
+        }
+        /* ================= BOTTOM ================= */
+        
+        .bottom {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        /* CROP */
+        
+        .crop-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+        
+        .crop-card {
+            border: 1px solid #e7eee9;
+            border-radius: 15px;
+            padding: 10px;
+            background: #fbfefc;
+        }
+        
+        .crop-img {
+            height: 90px;
+            border-radius: 12px;
+            background: #eaf7ed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        
+        .crop-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .crop-card strong {
+            font-size: 13px;
+        }
+        
+        .badge-green {
+            display: inline-block;
+            margin-top: 4px;
+            padding: 4px 7px;
+            border-radius: 20px;
+            background: #dcf6e4;
+            color: #179554;
+            font-size: 9px;
+            font-weight: 700;
+        }
+        
+        .crop-price {
+            font-size: 11px;
+            color: #65786f;
+            margin: 6px 0;
+        }
+        
+        .details-btn {
+            border: 0;
+            border-radius: 8px;
+            padding: 6px 9px;
+            background: #0ca061;
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        /* ================= PREDICTION ================= */
+        
+        .prediction {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-height: 140px;
+        }
+        
+        .price-circle {
+            width: 125px;
+            height: 125px;
+            flex: 0 0 125px;
+            border: 5px solid #b56be7;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: inset 0 0 0 6px #f7eaff;
+        }
+        
+        .price-circle strong {
+            display: block;
+            font-size: 21px;
+            color: #6b27a0;
+        }
+        
+        .price-circle small {
+            color: #6f6d75;
+        }
+        
+        .prediction-text span {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            background: #fff1d5;
+            color: #e39113;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        
+        .prediction-text p {
+            color: #6c7d75;
+            font-size: 12px;
+            line-height: 1.5;
+            margin-top: 10px;
+        }
+        /* ================= RESPONSIVE ================= */
+        
+        @media (max-width: 1100px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .crop-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: 0.3s;
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main {
+                margin-left: 0;
+                padding: 15px;
+            }
+            .grid,
+            .bottom {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 30px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .topbar {
+                flex-wrap: wrap;
+            }
+            .search {
+                order: 3;
+                max-width: 100%;
+                flex-basis: 100%;
+            }
+            .profile div {
+                display: none;
+            }
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            .crop-list {
+                grid-template-columns: 1fr 1fr;
+            }
+            .hero {
+                padding: 25px 22px;
+            }
+            .hero h1 {
+                font-size: 26px;
+            }
+            .weather-main {
+                flex-wrap: wrap;
+            }
+            .weather-info {
+                margin-left: 0;
+                width: 100%;
+            }
+            .prediction {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <!-- LOGO -->
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <i class="bi bi-leaf-fill"></i>
+            </div>
+
+            <span>
+                Kisan<span>Setu</span>
+            </span>
+
+        </div>
+
+
+        <div class="menu-title">
+            Farmer Menu
+        </div>
+
+
+        <a class="nav-link active" href="#">
+            <i class="bi bi-house-door-fill"></i> Dashboard
+        </a>
+
+
+        <a class="nav-link" href="profile.html">
+            <i class="bi bi-person-fill"></i> My Profile
+        </a>
+
+
+        <a class="nav-link" href="farm.html">
+            <i class="bi bi-tree-fill"></i> My Farm
+        </a>
+
+
+        <a class="nav-link" href="prediction.html">
+            <i class="bi bi-graph-up-arrow"></i> Market Prediction
+        </a>
+
+
+        <a class="nav-link" href="recommendation.html">
+            <i class="bi bi-flower1"></i> Crop Recommendation
+        </a>
+
+
+        <a class="nav-link" href="supply-chain.html">
+            <i class="bi bi-truck"></i> Supply Chain
+        </a>
+
+
+        <a class="nav-link" href="schemes.html">
+            <i class="bi bi-bank"></i> Government Schemes
+        </a>
+
+
+        <a class="nav-link" href="crop-loss.html">
+            <i class="bi bi-shield-exclamation"></i> Crop Loss
+        </a>
+
+
+        <!-- SUPPORT -->
+
+        <div class="support-box">
+
+            <i class="bi bi-headset"></i>
+
+            <strong>
+                Need Help?
+            </strong>
+
+            <p>
+                Contact our support team for any assistance.
+            </p>
+
+            <button class="support-btn">
+                Get Support
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <button class="menu-btn" id="menuBtn">
+                <i class="bi bi-list"></i>
+            </button>
+
+
+            <div class="search">
+
+                <i class="bi bi-search"></i>
+
+                <input type="text" placeholder="Search anything...">
+
+            </div>
+
+
+            <div class="top-actions">
+
+                <button class="icon-btn">
+                    <i class="bi bi-bell"></i>
+                </button>
+
+
+                <div class="profile">
+
+                    <img src="https://i.pravatar.cc/100?img=47" alt="Farmer">
+
+                    <div>
+
+                        <strong id="profileName">
+                            Farmer
+                        </strong>
+
+                        <small>
+                            Farmer
+                        </small>
+
+                    </div>
+
+                    <i class="bi bi-chevron-down"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ================= HERO ================= -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="hero-welcome">
+                    Welcome back,
+                </p>
+
+
+                <h1>
+                    <span id="farmerNameDisplay">
+                        Farmer
+                    </span>! 👋
+                </h1>
+
+
+                <p style="margin-bottom:8px;">
+                    Smart Farming • Better Decisions • Better Future
+                </p>
+
+
+                <h1 style="margin-top:10px;">
+                    Plan Before
+                    <span>You Plant.</span> 🌿
+                </h1>
+
+
+                <p>
+                    Get market insights, crop recommendations and weather updates to make smarter farming decisions.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= STAT CARDS ================= -->
+
+        <section class="stats">
+
+
+            <!-- FARM AREA -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+
+                    <i class="bi bi-tree-fill"></i>
+
+                </div>
+
+
+                <div>
+
+                    <small>
+                        My Farm Area
+                    </small>
+
+                    <h3>
+                        5 Acres
+                    </h3>
+
+                    <p>
+                        ↗ +12% from last season
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CURRENT CROP -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+
+                    <i class="bi bi-basket-fill"></i>
+
+                </div>
+
+
+                <div>
+
+                    <small>
+                        Current Crop
+                    </small>
+
+                    <h3>
+                        Onion
+                    </h3>
+
+                    <p style="color:#6e7e77;">
+                        Harvest in 45 days
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- EXPECTED PRICE -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon yellow">
+
+                    <i class="bi bi-currency-rupee"></i>
+
+                </div>
+
+
+                <div>
+
+                    <small>
+                        Expected Price
+                    </small>
+
+                    <h3>
+                        ₹2,400
+                    </h3>
+
+                    <p>
+                        ↗ +18% from last month
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MARKET OPPORTUNITY -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+
+                    <i class="bi bi-bar-chart-fill"></i>
+
+                </div>
+
+
+                <div>
+
+                    <small>
+                        Market Opportunity
+                    </small>
+
+                    <h3>
+                        High
+                    </h3>
+
+                    <p style="color:#7951bd;">
+                        Good demand expected
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ================= MARKET + WEATHER ================= -->
+
+        <section class="grid">
+
+
+            <!-- MARKET PRICE -->
+
+            <div class="panel">
+
+                <div class="panel-title">
+
+                    <h3>
+
+                        <i class="bi bi-bar-chart-fill"></i> Market Price Trend
+
+                    </h3>
+
+
+                    <select class="select">
+
+                        <option>
+                            Onion
+                        </option>
+
+                        <option>
+                            Tomato
+                        </option>
+
+                        <option>
+                            Wheat
+                        </option>
+
+                        <option>
+                            Soybean
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <canvas id="priceChart" height="105">
+                </canvas>
+
+            </div>
+
+
+
+            <!-- WEATHER -->
+
+            <div class="panel">
+
+                <div class="weather-top">
+
+                    <h3 style="
+                        margin:0;
+                        font-size:16px;
+                        color:#172d23;
+                        ">
+                        ☀️ Weather Today
+                    </h3>
+
+
+                    <span>
+
+                        <i class="bi bi-geo-alt-fill"></i>
+
+                        Pune, Maharashtra
+
+                    </span>
+
+                </div>
+
+
+                <div class="weather-main">
+
+
+                    <i class="bi bi-cloud-sun-fill"></i>
+
+
+                    <div>
+
+                        <strong>
+                            28°C
+                        </strong>
+
+                        <span>
+                            Partly Cloudy
+                        </span>
+
+                    </div>
+
+
+                    <div class="weather-info">
+
+
+                        <div class="weather-row">
+
+                            <span>
+                                💧 Humidity
+                            </span>
+
+                            <strong>
+                                65%
+                            </strong>
+
+                        </div>
+
+
+                        <div class="weather-row">
+
+                            <span>
+                                💨 Wind
+                            </span>
+
+                            <strong>
+                                12 km/h
+                            </strong>
+
+                        </div>
+
+
+                        <div class="weather-row">
+
+                            <span>
+                                🌧 Rain Chance
+                            </span>
+
+                            <strong>
+                                20%
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ================= BOTTOM ================= -->
+
+        <section class="bottom">
+
+
+            <!-- CROP RECOMMENDATION -->
+
+            <div class="panel">
+
+
+                <div class="panel-title">
+
+                    <h3>
+
+                        <i class="bi bi-flower1"></i> Recommended Crop Opportunities
+
+                    </h3>
+
+
+                    <a href="recommendation.html" style="
+                        font-size:12px;
+                        color:#098b53;
+                        font-weight:700;
+                        ">
+                        View All →
+                    </a>
+
+                </div>
+
+
+
+                <div class="crop-list">
+
+
+                    <!-- TOMATO -->
+
+                    <div class="crop-card">
+
+                        <div class="crop-img">
+                            <img src="../assets/images/tomato.png" alt="Tomato">
+                        </div>
+
+                        <strong>
+                            Tomato
+                        </strong>
+
+                        <br>
+
+                        <span class="badge-green">
+                            High Demand
+                        </span>
+
+                        <div class="crop-price">
+                            ₹2,500 - ₹3,500
+                        </div>
+
+                        <button class="details-btn">
+                            View Details
+                        </button>
+
+                    </div>
+
+
+
+                    <!-- CHILI -->
+
+                    <div class="crop-card">
+
+                        <div class="crop-img">
+                            <img src="../assets/images/chili.png" alt="Chili">
+                        </div>
+                        <strong>
+                            Chili
+                        </strong>
+
+                        <br>
+
+                        <span class="badge-green">
+                            Good Profit
+                        </span>
+
+                        <div class="crop-price">
+                            ₹1,800 - ₹2,400
+                        </div>
+
+                        <button class="details-btn">
+                            View Details
+                        </button>
+
+                    </div>
+
+
+
+                    <!-- WHEAT -->
+
+                    <div class="crop-card">
+
+                        <div class="crop-img">
+                            <img src="../assets/images/wheat.png" alt="Wheat">
+                        </div>
+                        <strong>
+                            Wheat
+                        </strong>
+
+                        <br>
+
+                        <span class="badge-green">
+                            Stable
+                        </span>
+
+                        <div class="crop-price">
+                            ₹2,000 - ₹2,200
+                        </div>
+
+                        <button class="details-btn">
+                            View Details
+                        </button>
+
+                    </div>
+
+
+
+                    <!-- SOYBEAN -->
+
+                    <div class="crop-card">
+
+                        <div class="crop-img">
+                            <img src="../assets/images/soybean.png" alt="Soybean">
+                        </div>
+
+                        <strong>
+                            Soyabean
+                        </strong>
+
+                        <br>
+
+                        <span class="badge-green">
+                            Growing
+                        </span>
+
+                        <div class="crop-price">
+                            ₹3,500 - ₹4,200
+                        </div>
+
+                        <button class="details-btn">
+                            View Details
+                        </button>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- ONION PREDICTION -->
+
+            <div class="panel">
+
+
+                <div class="panel-title">
+
+                    <h3>
+
+                        <i class="bi bi-droplet-fill" style="color:#a93a8c;"></i> Onion Price Prediction
+
+                    </h3>
+
+                </div>
+
+
+
+                <div class="prediction">
+
+
+                    <div class="price-circle">
+
+                        <div>
+
+                            <strong>
+                                ₹2,400
+                            </strong>
+
+                            <small>
+                                /Quintal
+                            </small>
+
+
+                            <div style="
+                                color:#159753;
+                                font-weight:800;
+                                font-size:11px;
+                                margin-top:4px;
+                                ">
+                                ↗ +18%
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="prediction-text">
+
+                        <span>
+                            Price likely to increase ↗
+                        </span>
+
+
+                        <p>
+                            Based on market trends, the onion price is expected to increase in the next 2–3 months.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+        /* ================= FARMER NAME ================= */
+
+        const farmerName =
+            localStorage.getItem("farmerName") || "Farmer";
+
+
+        document.getElementById(
+            "farmerNameDisplay"
+        ).textContent = farmerName;
+
+
+        document.getElementById(
+            "profileName"
+        ).textContent = farmerName;
+
+
+
+        /* ================= MOBILE SIDEBAR ================= */
+
+        document.getElementById(
+            "menuBtn"
+        ).onclick = function() {
+
+            document
+                .getElementById("sidebar")
+                .classList.toggle("open");
+
+        };
+
+
+
+        /* ================= MARKET CHART ================= */
+
+        new Chart(
+            document.getElementById("priceChart"), {
+
+                type: "line",
+
+                data: {
+
+                    labels: [
+                        "Jan",
+                        "Feb",
+                        "Mar",
+                        "Apr",
+                        "May",
+                        "Jun"
+                    ],
+
+                    datasets: [
+
+                        {
+
+                            data: [
+                                1500,
+                                1750,
+                                2000,
+                                1800,
+                                2150,
+                                2400
+                            ],
+
+                            borderColor: "#159447",
+
+                            backgroundColor: "rgba(21,148,71,.12)",
+
+                            borderWidth: 3,
+
+                            tension: 0.4,
+
+                            fill: true,
+
+                            pointRadius: 4,
+
+                            pointBackgroundColor: "#159447"
+
+                        }
+
+                    ]
+
+                },
+
+
+                options: {
+
+                    responsive: true,
+
+                    plugins: {
+
+                        legend: {
+                            display: false
+                        }
+
+                    },
+
+
+                    scales: {
+
+                        y: {
+
+                            grid: {
+                                color: "#edf3ef"
+                            },
+
+                            ticks: {
+
+                                callback: function(value) {
+
+                                    return "₹" + value;
+
+                                }
+
+                            }
+
+                        },
+
+
+                        x: {
+
+                            grid: {
+                                display: false
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+        );
+    </script>
+
+
+</body>
+
+</html>

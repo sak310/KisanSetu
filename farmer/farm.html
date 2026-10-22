@@ -1,0 +1,2490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Farm | KisanSetu</title>
+
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            background: radial-gradient( circle at 90% 10%, rgba(36, 190, 110, 0.08), transparent 25%), #f4fbf6;
+            color: #173b2b;
+            font-family: Inter, Arial, sans-serif;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        /* =====================================================
+           SIDEBAR
+        ===================================================== */
+        
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 270px;
+            height: 100vh;
+            padding: 18px 15px;
+            background: linear-gradient( 180deg, rgba(255, 255, 255, 0.98), rgba(247, 253, 249, 0.96));
+            border-right: 1px solid #dcebe3;
+            box-shadow: 8px 0 35px rgba(30, 90, 60, 0.06);
+            z-index: 1000;
+            overflow-y: auto;
+            transition: 0.35s ease;
+        }
+        /* LOGO */
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 4px 9px 20px;
+            border-bottom: 1px solid #edf3ef;
+            margin-bottom: 18px;
+        }
+        
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: linear-gradient( 135deg, #22cf7a, #078d50);
+            color: white;
+            font-size: 23px;
+            box-shadow: 0 8px 20px rgba(19, 160, 91, 0.22);
+        }
+        
+        .brand-name {
+            font-size: 24px;
+            font-weight: 850;
+            letter-spacing: -0.5px;
+            color: #173b2b;
+        }
+        
+        .brand-name span {
+            color: #19a463;
+        }
+        
+        .brand-tagline {
+            display: block;
+            margin-top: -3px;
+            font-size: 9px;
+            color: #8a9c94;
+            letter-spacing: 0.7px;
+        }
+        /* PROFILE MINI CARD */
+        
+        .sidebar-profile {
+            position: relative;
+            padding: 13px;
+            border-radius: 18px;
+            background: linear-gradient( 135deg, #eaf9ef, #f7fcf8);
+            border: 1px solid #dceee3;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .sidebar-profile-content {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+        
+        .sidebar-photo {
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
+            object-fit: cover;
+            border: 2px solid white;
+            box-shadow: 0 4px 12px rgba(30, 90, 60, 0.12);
+        }
+        
+        .sidebar-profile-info {
+            min-width: 0;
+        }
+        
+        .sidebar-profile-info strong {
+            display: block;
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .sidebar-profile-info small {
+            display: block;
+            margin-top: 3px;
+            color: #789087;
+            font-size: 10px;
+        }
+        
+        .profile-status {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 4px;
+            font-size: 9px;
+            color: #159653;
+        }
+        
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #1fbd6e;
+        }
+        /* MENU */
+        
+        .menu-title {
+            padding: 0 11px 9px;
+            font-size: 10px;
+            text-transform: uppercase;
+            color: #9aa9a2;
+            letter-spacing: 1.3px;
+            font-weight: 700;
+        }
+        
+        .nav-link {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 14px;
+            margin-bottom: 5px;
+            border-radius: 13px;
+            color: #36574b;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.25s;
+        }
+        
+        .nav-link i {
+            width: 23px;
+            text-align: center;
+            font-size: 18px;
+        }
+        
+        .nav-link:hover {
+            background: #eaf8ef;
+            color: #078b50;
+            transform: translateX(4px);
+        }
+        
+        .nav-link.active {
+            background: linear-gradient( 135deg, #1fc375, #0a9959);
+            color: white;
+            box-shadow: 0 9px 22px rgba(25, 164, 99, 0.22);
+        }
+        
+        .nav-link.active::before {
+            content: "";
+            position: absolute;
+            left: -15px;
+            top: 10px;
+            width: 4px;
+            height: 28px;
+            border-radius: 0 5px 5px 0;
+            background: #20c978;
+        }
+        /* SUPPORT */
+        
+        .support-box {
+            margin-top: 20px;
+            padding: 17px;
+            border-radius: 18px;
+            background: linear-gradient( 145deg, #e8f8ed, #d9f3e3);
+            border: 1px solid #d7eee0;
+        }
+        
+        .support-box i {
+            font-size: 25px;
+            color: #19a463;
+        }
+        
+        .support-box strong {
+            display: block;
+            margin-top: 6px;
+            font-size: 13px;
+        }
+        
+        .support-box p {
+            font-size: 10px;
+            color: #6e8178;
+            margin: 4px 0 10px;
+            line-height: 1.5;
+        }
+        
+        .support-btn {
+            width: 100%;
+            border: 0;
+            border-radius: 10px;
+            padding: 9px;
+            color: white;
+            background: #07995a;
+            font-size: 11px;
+            font-weight: 700;
+        }
+        /* =====================================================
+           MAIN
+        ===================================================== */
+        
+        .main {
+            margin-left: 270px;
+            padding: 24px 30px 40px;
+        }
+        /* TOPBAR */
+        
+        .topbar {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .menu-btn {
+            width: 46px;
+            height: 46px;
+            border: 1px solid #e0ece5;
+            border-radius: 14px;
+            background: white;
+            color: #426359;
+            font-size: 21px;
+            cursor: pointer;
+        }
+        
+        .page-title h2 {
+            margin: 0;
+            font-size: 25px;
+            font-weight: 850;
+        }
+        
+        .page-title p {
+            margin: 3px 0 0;
+            font-size: 12px;
+            color: #7d9087;
+        }
+        /* =====================================================
+           FARM HERO
+        ===================================================== */
+        
+        .farm-hero {
+            position: relative;
+            overflow: hidden;
+            min-height: 225px;
+            padding: 28px 32px;
+            border-radius: 25px;
+            /* Background Image */
+            background: linear-gradient( 90deg, rgba(5, 116, 67, 0.94) 0%, rgba(15, 145, 82, 0.78) 45%, rgba(20, 155, 88, 0.35) 75%, rgba(20, 155, 88, 0.12) 100%), url("../assets/images/farm-hero-bg.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: white;
+            box-shadow: 0 15px 35px rgba(17, 103, 64, 0.13);
+            margin-bottom: 18px;
+        }
+        
+        .farm-hero::before {
+            content: "";
+            position: absolute;
+            width: 330px;
+            height: 330px;
+            border-radius: 50%;
+            right: -90px;
+            top: -150px;
+            border: 55px solid rgba(255, 255, 255, 0.06);
+        }
+        
+        .farm-hero::after {
+            content: "";
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            right: 220px;
+            bottom: -120px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 650px;
+        }
+        
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 12px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            font-size: 10px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+        
+        .hero-content h1 {
+            margin: 0;
+            font-size: 30px;
+            font-weight: 850;
+        }
+        
+        .hero-content p {
+            margin: 9px 0 18px;
+            max-width: 580px;
+            font-size: 12px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.88);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 9px;
+        }
+        
+        .hero-btn {
+            border: 0;
+            padding: 10px 16px;
+            border-radius: 11px;
+            font-size: 11px;
+            font-weight: 750;
+            cursor: pointer;
+        }
+        
+        .hero-btn.primary {
+            background: white;
+            color: #07894f;
+        }
+        
+        .hero-btn.secondary {
+            background: rgba(255, 255, 255, 0.13);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: white;
+        }
+        /* =====================================================
+           FARM STATS
+        ===================================================== */
+        
+        .farm-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+        
+        .stat-card {
+            background: white;
+            border: 1px solid #e4eee9;
+            border-radius: 18px;
+            padding: 17px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: 0.25s;
+            box-shadow: 0 6px 22px rgba(40, 80, 60, 0.04);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(40, 80, 60, 0.08);
+        }
+        
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+        
+        .stat-icon.green {
+            background: #e2f7e9;
+            color: #149756;
+        }
+        
+        .stat-icon.blue {
+            background: #e5f2ff;
+            color: #347fc0;
+        }
+        
+        .stat-icon.yellow {
+            background: #fff6dc;
+            color: #d69b0b;
+        }
+        
+        .stat-icon.purple {
+            background: #f0e9ff;
+            color: #7956bd;
+        }
+        
+        .stat-info small {
+            display: block;
+            font-size: 9px;
+            color: #8a9992;
+            margin-bottom: 4px;
+        }
+        
+        .stat-info strong {
+            display: block;
+            font-size: 15px;
+            color: #203f31;
+        }
+        /* =====================================================
+           GRID
+        ===================================================== */
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+        
+        .farm-card {
+            background: white;
+            border: 1px solid #e4eee9;
+            border-radius: 21px;
+            padding: 21px;
+            box-shadow: 0 7px 25px rgba(40, 80, 60, 0.045);
+        }
+        
+        .card-title {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+        
+        .card-title-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+        
+        .card-title-left i {
+            color: #159753;
+            font-size: 19px;
+        }
+        
+        .card-title h3 {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 800;
+        }
+        
+        .card-link {
+            color: #07995a;
+            font-size: 10px;
+            font-weight: 700;
+        }
+        /* =====================================================
+           FARM DETAILS
+        ===================================================== */
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 11px;
+        }
+        
+        .detail-item {
+            padding: 13px;
+            border-radius: 13px;
+            background: #f8fcf9;
+            border: 1px solid #edf3ef;
+        }
+        
+        .detail-item small {
+            display: block;
+            font-size: 9px;
+            color: #8a9992;
+            margin-bottom: 5px;
+        }
+        
+        .detail-item strong {
+            font-size: 12px;
+            color: #244335;
+        }
+        /* =====================================================
+           CURRENT CROP
+        ===================================================== */
+        
+        .crop-box {
+            padding: 17px;
+            border-radius: 17px;
+            background: linear-gradient( 135deg, #eaf8ee, #f7fcf8);
+            border: 1px solid #dceee3;
+        }
+        
+        .crop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .crop-name {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+        
+        .crop-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #d9f2e1;
+            color: #139555;
+            font-size: 23px;
+        }
+        
+        .crop-name strong {
+            display: block;
+            font-size: 16px;
+        }
+        
+        .crop-name small {
+            color: #82928a;
+            font-size: 9px;
+        }
+        
+        .crop-status {
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #d8f6e3;
+            color: #11864d;
+            font-size: 9px;
+            font-weight: 750;
+        }
+        
+        .progress-title {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 9px;
+            color: #6f8278;
+        }
+        
+        .progress {
+            height: 8px;
+            background: #dcebe2;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            background: linear-gradient( 90deg, #1fc375, #078f50);
+            border-radius: 20px;
+        }
+        
+        .crop-info-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+            margin-top: 14px;
+        }
+        
+        .crop-info {
+            background: white;
+            padding: 10px;
+            border-radius: 11px;
+            border: 1px solid #e5eee8;
+        }
+        
+        .crop-info small {
+            display: block;
+            color: #8b9992;
+            font-size: 8px;
+        }
+        
+        .crop-info strong {
+            font-size: 11px;
+        }
+        /* =====================================================
+           IRRIGATION
+        ===================================================== */
+        
+        .irrigation-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        
+        .irrigation-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 11px 13px;
+            border-radius: 12px;
+            background: #f8fcf9;
+            border: 1px solid #edf3ef;
+        }
+        
+        .irrigation-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .irrigation-icon {
+            width: 35px;
+            height: 35px;
+            border-radius: 10px;
+            background: #e4f3ff;
+            color: #3787c4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .irrigation-left strong {
+            display: block;
+            font-size: 11px;
+        }
+        
+        .irrigation-left small {
+            color: #8b9992;
+            font-size: 8px;
+        }
+        
+        .irrigation-value {
+            font-size: 10px;
+            font-weight: 750;
+            color: #168c51;
+        }
+        /* =====================================================
+           SOIL
+        ===================================================== */
+        
+        .soil-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        
+        .soil-item {
+            padding: 13px;
+            text-align: center;
+            border-radius: 13px;
+            background: #fbfdfb;
+            border: 1px solid #edf2ef;
+        }
+        
+        .soil-item i {
+            font-size: 20px;
+            color: #9c6d42;
+        }
+        
+        .soil-item small {
+            display: block;
+            color: #8a9992;
+            font-size: 8px;
+            margin-top: 5px;
+        }
+        
+        .soil-item strong {
+            display: block;
+            margin-top: 3px;
+            font-size: 12px;
+        }
+        /* =====================================================
+           FARM RESOURCES
+        ===================================================== */
+        
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        
+        .resource {
+            padding: 13px;
+            border-radius: 13px;
+            text-align: center;
+            background: #f8fcf9;
+            border: 1px solid #edf3ef;
+        }
+        
+        .resource i {
+            font-size: 21px;
+            color: #159753;
+        }
+        
+        .resource span {
+            display: block;
+            margin-top: 6px;
+            font-size: 9px;
+            color: #536a5f;
+            font-weight: 650;
+        }
+        
+        .resource-status {
+            display: inline-block;
+            margin-top: 5px;
+            font-size: 8px;
+            padding: 3px 7px;
+            border-radius: 10px;
+            background: #def5e6;
+            color: #14894e;
+        }
+        /* =====================================================
+           PREVIOUS CROPS
+        ===================================================== */
+        
+        .crop-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .crop-table th {
+            padding: 10px;
+            text-align: left;
+            font-size: 9px;
+            color: #89978f;
+            background: #f7faf8;
+        }
+        
+        .crop-table td {
+            padding: 11px 10px;
+            border-top: 1px solid #edf2ef;
+            font-size: 10px;
+            color: #3d584b;
+        }
+        
+        .crop-table td strong {
+            color: #1d4232;
+        }
+        /* =====================================================
+           PERFORMANCE
+        ===================================================== */
+        
+        .performance-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        
+        .performance {
+            padding: 14px;
+            border-radius: 14px;
+            background: #f8fcf9;
+            border: 1px solid #edf3ef;
+        }
+        
+        .performance small {
+            display: block;
+            font-size: 9px;
+            color: #8a9992;
+        }
+        
+        .performance strong {
+            display: block;
+            margin-top: 5px;
+            font-size: 16px;
+            color: #183e2d;
+        }
+        
+        .performance span {
+            display: block;
+            margin-top: 3px;
+            font-size: 8px;
+            color: #159653;
+        }
+        /* =====================================================
+           EDIT FARM
+        ===================================================== */
+        
+        .edit-panel {
+            display: none;
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid #e7eee9;
+        }
+        
+        .edit-panel.show {
+            display: block;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 9px;
+            font-weight: 700;
+            color: #566b61;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #dfeae4;
+            border-radius: 10px;
+            outline: none;
+            background: #fbfefc;
+            font-size: 11px;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #18a463;
+            box-shadow: 0 0 0 3px rgba(24, 164, 99, 0.08);
+        }
+        
+        .save-btn {
+            margin-top: 14px;
+            padding: 10px 17px;
+            border: 0;
+            border-radius: 10px;
+            background: #07995a;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+        
+        @media (max-width: 1100px) {
+            .farm-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .farm-stats {
+                grid-template-columns: 1fr;
+            }
+            .farm-hero {
+                padding: 23px;
+                min-height: auto;
+            }
+            .hero-content h1 {
+                font-size: 24px;
+            }
+            .detail-grid,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .soil-grid,
+            .resource-grid,
+            .performance-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        /* Irrigation full width after removing Soil Information */
+        
+        .irrigation-section {
+            grid-template-columns: 1fr;
+        }
+        /* .previous-crops-section {
+            grid-template-columns: 1fr;
+        } */
+        
+        .previous-crops-section .farm-card {
+            width: 100%;
+        }
+        /* Previous Crops - Full Width */
+        
+        .previous-crops-section {
+            grid-template-columns: 1fr;
+            width: 100%;
+        }
+        
+        .previous-crops-section .farm-card {
+            width: 100%;
+            grid-column: 1 / -1;
+        }
+        
+        .previous-crops-section table {
+            width: 100%;
+        }
+        
+        .previous-crops-section .farm-card {
+            width: 100%;
+            min-height: 300px;
+            padding: 28px;
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ===================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+
+        <!-- LOGO -->
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <i class="bi bi-leaf-fill"></i>
+            </div>
+
+            <div>
+
+                <div class="brand-name">
+                    Kisan<span>Setu</span>
+                </div>
+
+                <span class="brand-tagline">
+                    SMART AGRICULTURE PLATFORM
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PROFILE -->
+
+        <div class="sidebar-profile">
+
+            <div class="sidebar-profile-content">
+
+                <img id="sidebarPhoto" class="sidebar-photo" src="https://i.pravatar.cc/150?img=47" alt="Profile">
+
+                <div class="sidebar-profile-info">
+
+                    <strong id="sidebarName">
+                        Farmer
+                    </strong>
+
+                    <small>
+                        KisanSetu Farmer
+                    </small>
+
+                    <div class="profile-status">
+
+                        <span class="status-dot"></span> Profile Active
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- MENU -->
+
+        <div class="menu-title">
+            Farmer Menu
+        </div>
+
+
+        <a class="nav-link" href="dashboard.html">
+            <i class="bi bi-grid-1x2-fill"></i> Dashboard
+        </a>
+
+
+        <a class="nav-link" href="profile.html">
+            <i class="bi bi-person-fill"></i> My Profile
+        </a>
+
+
+        <a class="nav-link active" href="farm.html">
+            <i class="bi bi-tree-fill"></i> My Farm
+        </a>
+
+
+        <a class="nav-link" href="prediction.html">
+            <i class="bi bi-graph-up-arrow"></i> Market Prediction
+        </a>
+
+
+        <a class="nav-link" href="recommendation.html">
+            <i class="bi bi-flower1"></i> Crop Recommendation
+        </a>
+
+
+        <a class="nav-link" href="supply-chain.html">
+            <i class="bi bi-truck"></i> Supply Chain
+        </a>
+
+
+        <a class="nav-link" href="schemes.html">
+            <i class="bi bi-bank"></i> Government Schemes
+        </a>
+
+
+        <a class="nav-link" href="crop-loss.html">
+            <i class="bi bi-shield-exclamation"></i> Crop Loss
+        </a>
+
+
+
+        <!-- SUPPORT -->
+
+        <div class="support-box">
+
+            <i class="bi bi-headset"></i>
+
+            <strong>
+                Need Help?
+            </strong>
+
+            <p>
+                Contact our support team for any assistance.
+            </p>
+
+            <button class="support-btn">
+                Get Support
+            </button>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ===================================================== -->
+
+    <main class="main">
+
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <button class="menu-btn" id="menuBtn">
+                <i class="bi bi-list"></i>
+            </button>
+
+
+            <div class="page-title">
+
+                <h2>
+                    My Farm
+                </h2>
+
+                <p>
+                    Manage and monitor your farm information
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =====================================================
+             FARM HERO
+        ===================================================== -->
+
+
+        <section class="farm-hero">
+
+
+            <div class="hero-content">
+
+
+                <div class="hero-badge">
+
+                    <i class="bi bi-leaf-fill"></i> Your Farm • KisanSetu
+
+                </div>
+
+
+                <h1>
+                    Know Your Farm. Grow Smarter. 🌱
+                </h1>
+
+
+                <p>
+
+                    Keep your land, crop, soil, irrigation and farm resources in one place. This information helps KisanSetu provide better crop opportunities and future market insights.
+
+                </p>
+
+
+                <div class="hero-buttons">
+
+                    <button class="hero-btn primary" onclick="toggleEdit()">
+
+                        <i class="bi bi-pencil-square"></i>
+
+                        Edit Farm Details
+
+                    </button>
+
+
+                    <button class="hero-btn secondary" onclick="scrollToCrop()">
+
+                        <i class="bi bi-flower1"></i>
+
+                        View Current Crop
+
+                    </button>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             FARM STATS
+        ===================================================== -->
+
+        <section class="farm-stats">
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    <i class="bi bi-bounding-box"></i>
+                </div>
+
+                <div class="stat-info">
+
+                    <small>
+                        Total Farm Area
+                    </small>
+
+                    <strong>
+                        5 Acres
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+                    <i class="bi bi-droplet-fill"></i>
+                </div>
+
+                <div class="stat-info">
+
+                    <small>
+                        Irrigation
+                    </small>
+
+                    <strong>
+                        Drip
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon yellow">
+                    <i class="bi bi-flower1"></i>
+                </div>
+
+                <div class="stat-info">
+
+                    <small>
+                        Current Crop
+                    </small>
+
+                    <strong>
+                        Onion
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon purple">
+                    <i class="bi bi-moisture"></i>
+                </div>
+
+                <div class="stat-info">
+
+                    <small>
+                        Soil Type
+                    </small>
+
+                    <strong>
+                        Black Soil
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             FARM DETAILS + CURRENT CROP
+        ===================================================== -->
+
+        <section class="content-grid">
+
+
+            <!-- FARM DETAILS -->
+
+            <div class="farm-card">
+
+
+                <div class="card-title">
+
+                    <div class="card-title-left">
+
+                        <i class="bi bi-geo-alt-fill"></i>
+
+                        <h3>
+                            Farm Details
+                        </h3>
+
+                    </div>
+
+
+                    <span class="card-link">
+                        Maharashtra
+                    </span>
+
+                </div>
+
+
+
+                <div class="detail-grid">
+
+
+                    <div class="detail-item">
+
+                        <small>
+                            Farm Name
+                        </small>
+
+                        <strong>
+                            My Green Farm
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <small>
+                            Farm Area
+                        </small>
+
+                        <strong>
+                            5 Acres
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <small>
+                            Village
+                        </small>
+
+                        <strong>
+                            Your Village
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <small>
+                            Taluka
+                        </small>
+
+                        <strong id="farmTaluka">
+                            Your Taluka
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <small>
+                            District
+                        </small>
+
+                        <strong id="farmDistrict">
+                            Pune
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <small>
+                            Land Ownership
+                        </small>
+
+                        <strong>
+                            Owned
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <small>
+                            Land Type
+                        </small>
+
+                        <strong>
+                            Agricultural Land
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <small>
+                            Cultivated Area
+                        </small>
+
+                        <strong>
+                            5 Acres
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- EDIT PANEL -->
+
+                <div class="edit-panel" id="editPanel">
+
+
+                    <div class="form-grid">
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Farm Name
+                            </label>
+
+                            <input type="text" id="editFarmName" value="My Green Farm">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Farm Area
+                            </label>
+
+                            <input type="number" id="editFarmArea" value="5">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Village
+                            </label>
+
+                            <input type="text" id="editVillage" placeholder="Enter village">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Taluka
+                            </label>
+
+                            <input type="text" id="editFarmTaluka" placeholder="Enter taluka">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                District
+                            </label>
+
+                            <select id="editFarmDistrict">
+
+                                <option>Pune</option>
+                                <option>Nashik</option>
+                                <option>Ahmednagar</option>
+                                <option>Solapur</option>
+                                <option>Satara</option>
+                                <option>Sangli</option>
+                                <option>Kolhapur</option>
+                                <option>Latur</option>
+                                <option>Nagpur</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Land Ownership
+                            </label>
+
+                            <select>
+
+                                <option>Owned</option>
+                                <option>Leased</option>
+                                <option>Shared</option>
+
+                            </select>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <button class="save-btn" onclick="saveFarmDetails()">
+
+                        <i class="bi bi-check2"></i>
+
+                        Save Farm Details
+
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- CURRENT CROP -->
+
+            <div class="farm-card" id="currentCrop">
+
+
+                <div class="card-title">
+
+                    <div class="card-title-left">
+
+                        <i class="bi bi-flower1"></i>
+
+                        <h3>
+                            Current Crop
+                        </h3>
+
+                    </div>
+
+
+                    <a href="prediction.html" class="card-link">
+                        Market Prediction →
+                    </a>
+
+                </div>
+
+
+
+                <div class="crop-box">
+
+
+                    <div class="crop-header">
+
+
+                        <div class="crop-name">
+
+                            <div class="crop-icon">
+
+                                <i class="bi bi-flower2"></i>
+
+                            </div>
+
+
+                            <div>
+
+                                <strong>
+                                    Onion
+                                </strong>
+
+                                <small>
+                                    Nashik Red Variety
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <span class="crop-status">
+                            Growing
+                        </span>
+
+
+                    </div>
+
+
+
+                    <div class="progress-title">
+
+                        <span>
+                            Crop Growth
+                        </span>
+
+                        <strong>
+                            68%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="progress">
+
+                        <div class="progress-bar" style="width:68%"></div>
+
+                    </div>
+
+
+
+                    <div class="crop-info-row">
+
+
+                        <div class="crop-info">
+
+                            <small>
+                                Sowing Date
+                            </small>
+
+                            <strong>
+                                15 July 2026
+                            </strong>
+
+                        </div>
+
+
+                        <div class="crop-info">
+
+                            <small>
+                                Expected Harvest
+                            </small>
+
+                            <strong>
+                                Nov 2026
+                            </strong>
+
+                        </div>
+
+
+                        <div class="crop-info">
+
+                            <small>
+                                Area
+                            </small>
+
+                            <strong>
+                                3 Acres
+                            </strong>
+
+                        </div>
+
+
+                        <div class="crop-info">
+
+                            <small>
+                                Crop Duration
+                            </small>
+
+                            <strong>
+                                120 Days
+                            </strong>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- =====================================================
+             IRRIGATION 
+        ===================================================== -->
+
+        <section class="content-grid">
+            <!-- =====================================================
+     IRRIGATION
+===================================================== -->
+
+            <section class="content-grid irrigation-section">
+
+
+                <!-- IRRIGATION -->
+
+                <div class="farm-card">
+
+
+                    <div class="card-title">
+
+                        <div class="card-title-left">
+
+                            <i class="bi bi-droplet-fill"></i>
+
+                            <h3>
+                                Irrigation & Water
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="irrigation-list">
+
+
+                        <div class="irrigation-item">
+
+                            <div class="irrigation-left">
+
+                                <div class="irrigation-icon">
+
+                                    <i class="bi bi-water"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                    Irrigation Type
+                                </strong>
+
+                                    <small>
+                                    Main irrigation system
+                                </small>
+
+                                </div>
+
+                            </div>
+
+                            <span class="irrigation-value">
+                            Drip
+                        </span>
+
+                        </div>
+
+
+
+                        <div class="irrigation-item">
+
+                            <div class="irrigation-left">
+
+                                <div class="irrigation-icon">
+
+                                    <i class="bi bi-moisture"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                    Water Availability
+                                </strong>
+
+                                    <small>
+                                    Current availability
+                                </small>
+
+                                </div>
+
+                            </div>
+
+                            <span class="irrigation-value">
+                            Medium
+                        </span>
+
+                        </div>
+
+
+
+                        <div class="irrigation-item">
+
+                            <div class="irrigation-left">
+
+                                <div class="irrigation-icon">
+
+                                    <i class="bi bi-cloud-rain-fill"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                    Water Source
+                                </strong>
+
+                                    <small>
+                                    Primary source
+                                </small>
+
+                                </div>
+
+                            </div>
+
+                            <span class="irrigation-value">
+                            Borewell
+                        </span>
+
+                        </div>
+
+
+
+                        <div class="irrigation-item">
+
+                            <div class="irrigation-left">
+
+                                <div class="irrigation-icon">
+
+                                    <i class="bi bi-clock-fill"></i>
+
+                                </div>
+
+                                <div>
+
+                                    <strong>
+                                    Irrigation Frequency
+                                </strong>
+
+                                    <small>
+                                    Current schedule
+                                </small>
+
+                                </div>
+
+                            </div>
+
+                            <span class="irrigation-value">
+                            Every 2 Days
+                        </span>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================================
+             RESOURCES + PERFORMANCE
+        ===================================================== -->
+
+            <section class="content-grid">
+
+
+                <!-- RESOURCES -->
+
+                <div class="farm-card">
+
+
+                    <div class="card-title">
+
+                        <div class="card-title-left">
+
+                            <i class="bi bi-tools"></i>
+
+                            <h3>
+                                Farm Resources
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="resource-grid">
+
+
+                        <div class="resource">
+
+                            <i class="bi bi-tractor"></i>
+
+                            <span>
+                            Tractor
+                        </span>
+
+                            <small class="resource-status">
+                            Available
+                        </small>
+
+                        </div>
+
+
+                        <div class="resource">
+
+                            <i class="bi bi-water"></i>
+
+                            <span>
+                            Drip System
+                        </span>
+
+                            <small class="resource-status">
+                            Active
+                        </small>
+
+                        </div>
+
+
+                        <div class="resource">
+
+                            <i class="bi bi-house-fill"></i>
+
+                            <span>
+                            Storage
+                        </span>
+
+                            <small class="resource-status">
+                            Available
+                        </small>
+
+                        </div>
+
+
+                        <div class="resource">
+
+                            <i class="bi bi-box-seam-fill"></i>
+
+                            <span>
+                            Equipment
+                        </span>
+
+                            <small class="resource-status">
+                            6 Items
+                        </small>
+
+                        </div>
+
+
+                        <div class="resource">
+
+                            <i class="bi bi-snow"></i>
+
+                            <span>
+                            Cold Storage
+                        </span>
+
+                            <small class="resource-status">
+                            No
+                        </small>
+
+                        </div>
+
+
+                        <div class="resource">
+
+                            <i class="bi bi-people-fill"></i>
+
+                            <span>
+                            Labour
+                        </span>
+
+                            <small class="resource-status">
+                            Available
+                        </small>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- PERFORMANCE -->
+
+                <div class="farm-card">
+
+
+                    <div class="card-title">
+
+                        <div class="card-title-left">
+
+                            <i class="bi bi-bar-chart-fill"></i>
+
+                            <h3>
+                                Farm Performance
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="performance-grid">
+
+
+                        <div class="performance">
+
+                            <small>
+                            Avg. Yield
+                        </small>
+
+                            <strong>
+                            18 Q/Acre
+                        </strong>
+
+                            <span>
+                            ↑ 8.4%
+                        </span>
+
+                        </div>
+
+
+                        <div class="performance">
+
+                            <small>
+                            Last Revenue
+                        </small>
+
+                            <strong>
+                            ₹1.85L
+                        </strong>
+
+                            <span>
+                            ↑ 12.2%
+                        </span>
+
+                        </div>
+
+
+                        <div class="performance">
+
+                            <small>
+                            Farm Score
+                        </small>
+
+                            <strong>
+                            86%
+                        </strong>
+
+                            <span>
+                            Excellent
+                        </span>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =====================================================
+             PREVIOUS CROPS
+        ===================================================== -->
+
+            <section class="content-grid previous-crops-section">
+
+
+                <div class="card-title">
+
+                    <div class="card-title-left">
+
+                        <i class="bi bi-clock-history"></i>
+
+                        <h3>
+                            Previous Crops
+                        </h3>
+
+                    </div>
+
+
+                    <span class="card-link">
+                    Crop History
+                </span>
+
+                </div>
+
+
+
+                <div style="overflow-x:auto;">
+
+                    <table class="crop-table">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Season
+                                </th>
+
+                                <th>
+                                    Crop
+                                </th>
+
+                                <th>
+                                    Year
+                                </th>
+
+                                <th>
+                                    Area
+                                </th>
+
+                                <th>
+                                    Yield
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>
+                                    Kharif
+                                </td>
+
+                                <td>
+                                    <strong>
+                                    Soybean
+                                </strong>
+                                </td>
+
+                                <td>
+                                    2025
+                                </td>
+
+                                <td>
+                                    3 Acres
+                                </td>
+
+                                <td>
+                                    17 Q/Acre
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    Rabi
+                                </td>
+
+                                <td>
+                                    <strong>
+                                    Wheat
+                                </strong>
+                                </td>
+
+                                <td>
+                                    2025
+                                </td>
+
+                                <td>
+                                    2 Acres
+                                </td>
+
+                                <td>
+                                    19 Q/Acre
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    Kharif
+                                </td>
+
+                                <td>
+                                    <strong>
+                                    Onion
+                                </strong>
+                                </td>
+
+                                <td>
+                                    2024
+                                </td>
+
+                                <td>
+                                    3 Acres
+                                </td>
+
+                                <td>
+                                    20 Q/Acre
+                                </td>
+
+                            </tr>
+
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+            </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+        /* =================================================
+                                                                                                           MOBILE MENU
+                                                                                                        ================================================= */
+
+        document
+            .getElementById("menuBtn")
+            .addEventListener(
+                "click",
+                function() {
+
+                    document
+                        .getElementById("sidebar")
+                        .classList.toggle("open");
+
+                }
+            );
+
+
+
+        /* =================================================
+           LOAD FARMER PROFILE
+        ================================================= */
+
+        function loadFarmerData() {
+
+
+            const name =
+                localStorage.getItem("farmerName") ||
+                "Farmer";
+
+
+            const district =
+                localStorage.getItem("farmerDistrict") ||
+                "Pune";
+
+
+            const taluka =
+                localStorage.getItem("farmerTaluka") ||
+                "Your Taluka";
+
+
+            document
+                .getElementById("sidebarName")
+                .textContent = name;
+
+
+            document
+                .getElementById("farmDistrict")
+                .textContent = district;
+
+
+            document
+                .getElementById("farmTaluka")
+                .textContent = taluka;
+
+
+
+            /* Profile photo */
+
+            const savedPhoto =
+                localStorage.getItem(
+                    "farmerProfilePhoto"
+                );
+
+
+            if (savedPhoto) {
+
+                document
+                    .getElementById("sidebarPhoto")
+                    .src = savedPhoto;
+
+            }
+
+        }
+
+
+
+        /* =================================================
+           EDIT FARM
+        ================================================= */
+
+        function toggleEdit() {
+
+            const panel =
+                document.getElementById(
+                    "editPanel"
+                );
+
+
+            panel.classList.toggle("show");
+
+
+            if (panel.classList.contains("show")) {
+
+                panel.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            }
+
+        }
+
+
+
+        /* =================================================
+           SAVE FARM DETAILS
+        ================================================= */
+
+        function saveFarmDetails() {
+
+
+            const farmName =
+                document
+                .getElementById("editFarmName")
+                .value
+                .trim();
+
+
+            const farmArea =
+                document
+                .getElementById("editFarmArea")
+                .value
+                .trim();
+
+
+            const village =
+                document
+                .getElementById("editVillage")
+                .value
+                .trim();
+
+
+            const taluka =
+                document
+                .getElementById("editFarmTaluka")
+                .value
+                .trim();
+
+
+            const district =
+                document
+                .getElementById("editFarmDistrict")
+                .value;
+
+
+
+            if (
+                farmName === "" ||
+                farmArea === "" ||
+                village === "" ||
+                taluka === ""
+            ) {
+
+                alert(
+                    "Please fill all farm details."
+                );
+
+                return;
+
+            }
+
+
+
+            localStorage.setItem(
+                "farmName",
+                farmName
+            );
+
+
+            localStorage.setItem(
+                "farmArea",
+                farmArea
+            );
+
+
+            localStorage.setItem(
+                "farmVillage",
+                village
+            );
+
+
+            localStorage.setItem(
+                "farmerTaluka",
+                taluka
+            );
+
+
+            localStorage.setItem(
+                "farmerDistrict",
+                district
+            );
+
+
+            document
+                .getElementById("farmDistrict")
+                .textContent = district;
+
+
+            document
+                .getElementById("farmTaluka")
+                .textContent = taluka;
+
+
+            document
+                .getElementById("editPanel")
+                .classList.remove("show");
+
+
+            alert(
+                "Farm details updated successfully!"
+            );
+
+        }
+
+
+
+        /* =================================================
+           SCROLL TO CURRENT CROP
+        ================================================= */
+
+        function scrollToCrop() {
+
+            document
+                .getElementById("currentCrop")
+                .scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+        }
+
+
+
+        /* =================================================
+           INITIAL LOAD
+        ================================================= */
+
+        loadFarmerData();
+    </script>
+
+
+</body>
+
+</html>

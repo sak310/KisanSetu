@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Profile | KisanSetu</title>
+
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            background: radial-gradient( circle at 90% 10%, rgba(41, 190, 115, 0.08), transparent 25%), #f4fbf6;
+            color: #173b2b;
+            font-family: Inter, Arial, sans-serif;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        /* =====================================================
+           SIDEBAR / NAVBAR
+        ===================================================== */
+        
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 270px;
+            height: 100vh;
+            padding: 18px 15px;
+            background: linear-gradient( 180deg, rgba(255, 255, 255, 0.98), rgba(247, 253, 249, 0.96));
+            border-right: 1px solid #dcebe3;
+            box-shadow: 8px 0 35px rgba(30, 90, 60, 0.06);
+            z-index: 1000;
+            overflow-y: auto;
+            transition: 0.35s ease;
+        }
+        /* ================= LOGO ================= */
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 4px 9px 20px;
+            border-bottom: 1px solid #edf3ef;
+            margin-bottom: 18px;
+        }
+        
+        .brand-icon {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: linear-gradient( 135deg, #22cf7a, #078d50);
+            color: white;
+            font-size: 23px;
+            box-shadow: 0 8px 20px rgba(19, 160, 91, 0.22);
+        }
+        
+        .brand-name {
+            font-size: 24px;
+            font-weight: 850;
+            letter-spacing: -0.5px;
+            color: #173b2b;
+        }
+        
+        .brand-name span {
+            color: #19a463;
+        }
+        
+        .brand-tagline {
+            display: block;
+            margin-top: -3px;
+            font-size: 9px;
+            color: #8a9c94;
+            letter-spacing: 0.7px;
+        }
+        /* ================= PROFILE MINI CARD ================= */
+        
+        .sidebar-profile {
+            position: relative;
+            padding: 13px;
+            border-radius: 18px;
+            background: linear-gradient( 135deg, #eaf9ef, #f7fcf8);
+            border: 1px solid #dceee3;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .sidebar-profile::after {
+            content: "";
+            position: absolute;
+            width: 75px;
+            height: 75px;
+            border-radius: 50%;
+            right: -25px;
+            top: -30px;
+            background: rgba(32, 190, 111, 0.08);
+        }
+        
+        .sidebar-profile-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+        
+        .sidebar-photo {
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
+            object-fit: cover;
+            border: 2px solid white;
+            box-shadow: 0 4px 12px rgba(30, 90, 60, 0.12);
+        }
+        
+        .sidebar-profile-info {
+            min-width: 0;
+        }
+        
+        .sidebar-profile-info strong {
+            display: block;
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #193d2e;
+        }
+        
+        .sidebar-profile-info small {
+            display: block;
+            margin-top: 3px;
+            color: #789087;
+            font-size: 10px;
+        }
+        
+        .profile-status {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 4px;
+            font-size: 9px;
+            color: #159653;
+        }
+        
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #1fbd6e;
+            box-shadow: 0 0 0 4px rgba(31, 189, 110, 0.10);
+        }
+        /* ================= MENU TITLE ================= */
+        
+        .menu-title {
+            padding: 0 11px 9px;
+            font-size: 10px;
+            text-transform: uppercase;
+            color: #9aa9a2;
+            letter-spacing: 1.3px;
+            font-weight: 700;
+        }
+        /* ================= NAV LINKS ================= */
+        
+        .nav-link {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 12px 14px;
+            margin-bottom: 5px;
+            border-radius: 13px;
+            color: #36574b;
+            font-size: 13px;
+            font-weight: 600;
+            transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+        }
+        
+        .nav-link i {
+            width: 23px;
+            text-align: center;
+            font-size: 18px;
+            transition: 0.25s;
+        }
+        
+        .nav-link:hover {
+            background: #eaf8ef;
+            color: #078b50;
+            transform: translateX(4px);
+        }
+        
+        .nav-link:hover i {
+            transform: scale(1.1);
+        }
+        
+        .nav-link.active {
+            background: linear-gradient( 135deg, #1fc375, #0a9959);
+            color: white;
+            box-shadow: 0 9px 22px rgba(25, 164, 99, 0.22);
+        }
+        
+        .nav-link.active::before {
+            content: "";
+            position: absolute;
+            left: -15px;
+            top: 10px;
+            width: 4px;
+            height: 28px;
+            border-radius: 0 5px 5px 0;
+            background: #20c978;
+        }
+        /* ================= SUPPORT ================= */
+        
+        .support-box {
+            margin-top: 20px;
+            padding: 17px;
+            border-radius: 18px;
+            background: linear-gradient( 145deg, #e8f8ed, #d9f3e3);
+            border: 1px solid #d7eee0;
+        }
+        
+        .support-box i {
+            font-size: 25px;
+            color: #19a463;
+        }
+        
+        .support-box strong {
+            display: block;
+            margin-top: 6px;
+            font-size: 13px;
+        }
+        
+        .support-box p {
+            font-size: 10px;
+            color: #6e8178;
+            margin: 4px 0 10px;
+            line-height: 1.5;
+        }
+        
+        .support-btn {
+            width: 100%;
+            border: 0;
+            border-radius: 10px;
+            padding: 9px;
+            color: white;
+            background: #07995a;
+            font-size: 11px;
+            font-weight: 700;
+            transition: 0.25s;
+        }
+        
+        .support-btn:hover {
+            background: #057c49;
+            transform: translateY(-1px);
+        }
+        /* =====================================================
+           MAIN
+        ===================================================== */
+        
+        .main {
+            margin-left: 270px;
+            padding: 24px 30px 40px;
+        }
+        /* ================= TOP BAR ================= */
+        
+        .topbar {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .menu-btn {
+            width: 46px;
+            height: 46px;
+            border: 1px solid #e0ece5;
+            border-radius: 14px;
+            background: white;
+            color: #426359;
+            font-size: 21px;
+            box-shadow: 0 5px 20px rgba(40, 80, 60, 0.06);
+            cursor: pointer;
+        }
+        
+        .page-title h2 {
+            margin: 0;
+            font-size: 25px;
+            font-weight: 850;
+            color: #173b2b;
+        }
+        
+        .page-title p {
+            margin: 3px 0 0;
+            font-size: 12px;
+            color: #7d9087;
+        }
+        /* =====================================================
+           PROFILE HEADER
+        ===================================================== */
+        
+        .profile-header {
+            position: relative;
+            overflow: hidden;
+            padding: 28px 30px;
+            border-radius: 25px;
+            color: white;
+            background: linear-gradient( 105deg, rgba(7, 126, 72, 0.98), rgba(24, 165, 96, 0.88));
+            box-shadow: 0 15px 35px rgba(17, 103, 64, 0.13);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+        
+        .profile-header::before {
+            content: "";
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            right: -80px;
+            top: -120px;
+            border: 35px solid rgba(255, 255, 255, 0.06);
+        }
+        
+        .profile-header::after {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            right: 150px;
+            bottom: -90px;
+            background: rgba(255, 255, 255, 0.06);
+        }
+        
+        .profile-main {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            gap: 19px;
+        }
+        /* ================= PROFILE PHOTO ================= */
+        
+        .photo-wrapper {
+            position: relative;
+            width: 100px;
+            height: 100px;
+        }
+        
+        .profile-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(255, 255, 255, 0.9);
+            background: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .change-photo-btn {
+            position: absolute;
+            right: -2px;
+            bottom: -2px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 3px solid white;
+            background: #07995a;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 13px;
+            transition: 0.25s;
+        }
+        
+        .change-photo-btn:hover {
+            transform: scale(1.1);
+            background: #057c49;
+        }
+        
+        #photoInput {
+            display: none;
+        }
+        
+        .profile-main h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 850;
+        }
+        
+        .profile-main p {
+            margin: 4px 0;
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        .location-text {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .edit-btn {
+            position: relative;
+            z-index: 5;
+            border: 0;
+            padding: 11px 18px;
+            border-radius: 12px;
+            background: white;
+            color: #07894f;
+            font-weight: 750;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        
+        .edit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        /* =====================================================
+           PROFILE GRID
+        ===================================================== */
+        
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 18px;
+        }
+        
+        .profile-card {
+            background: white;
+            border: 1px solid #e4eee9;
+            border-radius: 21px;
+            padding: 22px;
+            box-shadow: 0 7px 25px rgba(40, 80, 60, 0.045);
+        }
+        
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 20px;
+        }
+        
+        .card-title i {
+            color: #159753;
+            font-size: 19px;
+        }
+        
+        .card-title h3 {
+            margin: 0;
+            font-size: 17px;
+            font-weight: 800;
+        }
+        /* =====================================================
+           PERSONAL INFO
+        ===================================================== */
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        
+        .info-item {
+            padding: 14px;
+            border-radius: 14px;
+            background: #f8fcf9;
+            border: 1px solid #edf3ef;
+            transition: 0.25s;
+        }
+        
+        .info-item:hover {
+            transform: translateY(-2px);
+            border-color: #cfe9da;
+            box-shadow: 0 7px 18px rgba(40, 80, 60, 0.05);
+        }
+        
+        .info-item small {
+            display: block;
+            color: #82928a;
+            font-size: 10px;
+            margin-bottom: 5px;
+        }
+        
+        .info-item strong {
+            display: block;
+            color: #213e31;
+            font-size: 13px;
+        }
+        /* ================= AADHAAR ================= */
+        
+        .aadhaar-field {
+            cursor: help;
+            position: relative;
+        }
+        
+        .aadhaar-value {
+            color: #213e31;
+            letter-spacing: 0.8px;
+        }
+        
+        .aadhaar-hint {
+            display: block;
+            margin-top: 4px;
+            color: #a0aea8;
+            font-size: 9px;
+        }
+        /* =====================================================
+           FARM SUMMARY
+        ===================================================== */
+        
+        .farm-stat {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px;
+            margin-bottom: 10px;
+            border-radius: 14px;
+            background: #f8fcf9;
+            border: 1px solid #edf3ef;
+            transition: 0.25s;
+        }
+        
+        .farm-stat:hover {
+            transform: translateX(3px);
+            background: #f1faf4;
+        }
+        
+        .farm-icon {
+            width: 43px;
+            height: 43px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e3f7e9;
+            color: #159753;
+            font-size: 19px;
+        }
+        
+        .farm-stat small {
+            display: block;
+            color: #82928a;
+            font-size: 10px;
+        }
+        
+        .farm-stat strong {
+            font-size: 14px;
+            color: #213e31;
+        }
+        /* =====================================================
+           SECURITY
+        ===================================================== */
+        
+        .security-box {
+            margin-top: 18px;
+            padding: 15px;
+            border-radius: 15px;
+            background: #fff9e9;
+            border: 1px solid #f5e6bd;
+        }
+        
+        .security-box strong {
+            font-size: 12px;
+            color: #675c3e;
+        }
+        
+        .security-box i {
+            color: #d99a00;
+            margin-right: 5px;
+        }
+        
+        .security-box p {
+            margin: 5px 0 0;
+            color: #776c4e;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+        /* =====================================================
+           EDIT FORM
+        ===================================================== */
+        
+        .edit-form {
+            display: none;
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid #e8eee9;
+        }
+        
+        .edit-form.show {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 13px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #52675e;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #dfeae4;
+            border-radius: 10px;
+            outline: none;
+            font-size: 12px;
+            background: #fbfefc;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #19a463;
+            box-shadow: 0 0 0 3px rgba(25, 164, 99, 0.08);
+        }
+        
+        .save-btn {
+            border: 0;
+            border-radius: 10px;
+            padding: 10px 17px;
+            background: #07995a;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        
+        .cancel-btn {
+            border: 0;
+            border-radius: 10px;
+            padding: 10px 17px;
+            background: #edf3ef;
+            color: #486258;
+            font-size: 11px;
+            font-weight: 700;
+            margin-left: 7px;
+            cursor: pointer;
+        }
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+        
+        @media (max-width: 900px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            .sidebar.open {
+                transform: translateX(0);
+            }
+            .main {
+                margin-left: 0;
+                padding: 18px;
+            }
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .profile-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+            .profile-main h1 {
+                font-size: 23px;
+            }
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            .profile-photo,
+            .photo-wrapper {
+                width: 80px;
+                height: 80px;
+            }
+            .change-photo-btn {
+                width: 28px;
+                height: 28px;
+            }
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         SIDEBAR
+    ===================================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+
+        <!-- LOGO -->
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                <i class="bi bi-leaf-fill"></i>
+            </div>
+
+            <div>
+
+                <div class="brand-name">
+                    Kisan<span>Setu</span>
+                </div>
+
+                <span class="brand-tagline">
+                    SMART AGRICULTURE PLATFORM
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- SIDEBAR PROFILE -->
+
+        <div class="sidebar-profile">
+
+            <div class="sidebar-profile-content">
+
+                <img id="sidebarPhoto" class="sidebar-photo" src="https://i.pravatar.cc/150?img=47" alt="Profile">
+
+                <div class="sidebar-profile-info">
+
+                    <strong id="sidebarName">
+                        Farmer
+                    </strong>
+
+                    <small>
+                        KisanSetu Farmer
+                    </small>
+
+                    <div class="profile-status">
+
+                        <span class="status-dot"></span> Profile Active
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- MENU -->
+
+        <div class="menu-title">
+            Farmer Menu
+        </div>
+
+
+        <a class="nav-link" href="dashboard.html">
+
+            <i class="bi bi-grid-1x2-fill"></i> Dashboard
+
+        </a>
+
+
+        <a class="nav-link active" href="profile.html">
+
+            <i class="bi bi-person-fill"></i> My Profile
+
+        </a>
+
+
+        <a class="nav-link" href="farm.html">
+
+            <i class="bi bi-tree-fill"></i> My Farm
+
+        </a>
+
+
+        <a class="nav-link" href="prediction.html">
+
+            <i class="bi bi-graph-up-arrow"></i> Market Prediction
+
+        </a>
+
+
+        <a class="nav-link" href="recommendation.html">
+
+            <i class="bi bi-flower1"></i> Crop Recommendation
+
+        </a>
+
+
+        <a class="nav-link" href="supply-chain.html">
+
+            <i class="bi bi-truck"></i> Supply Chain
+
+        </a>
+
+
+        <a class="nav-link" href="schemes.html">
+
+            <i class="bi bi-bank"></i> Government Schemes
+
+        </a>
+
+
+        <a class="nav-link" href="crop-loss.html">
+
+            <i class="bi bi-shield-exclamation"></i> Crop Loss
+
+        </a>
+
+
+
+        <!-- SUPPORT -->
+
+        <div class="support-box">
+
+            <i class="bi bi-headset"></i>
+
+            <strong>
+                Need Help?
+            </strong>
+
+            <p>
+                Contact our support team for any assistance.
+            </p>
+
+            <button class="support-btn">
+                Get Support
+            </button>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ===================================================== -->
+
+    <main class="main">
+
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <button class="menu-btn" id="menuBtn">
+
+                <i class="bi bi-list"></i>
+
+            </button>
+
+
+            <div class="page-title">
+
+                <h2>
+                    My Profile
+                </h2>
+
+                <p>
+                    Manage your personal and farm information
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             PROFILE HEADER
+        ================================================= -->
+
+        <section class="profile-header">
+
+
+            <div class="profile-main">
+
+
+                <!-- PROFILE PHOTO -->
+
+                <div class="photo-wrapper">
+
+                    <img id="profilePhoto" class="profile-photo" src="https://i.pravatar.cc/150?img=47" alt="Farmer Profile">
+
+
+                    <!-- Hidden file input -->
+
+                    <input type="file" id="photoInput" accept="image/*">
+
+
+                    <!-- Camera button -->
+
+                    <label for="photoInput" class="change-photo-btn" title="Change Profile Photo">
+
+                        <i class="bi bi-camera-fill"></i>
+
+                    </label>
+
+                </div>
+
+
+
+                <div>
+
+                    <h1 id="profileFullName">
+                        Farmer
+                    </h1>
+
+                    <p>
+                        KisanSetu Farmer
+                    </p>
+
+                    <p class="location-text">
+
+                        <i class="bi bi-geo-alt-fill"></i>
+
+                        <span id="profileLocation">
+                            Maharashtra
+                        </span>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- EDIT PROFILE -->
+
+            <button class="edit-btn" onclick="toggleEdit()">
+
+                <i class="bi bi-pencil-square"></i>
+
+                Edit Profile
+
+            </button>
+
+
+        </section>
+
+
+
+        <!-- =================================================
+             CONTENT
+        ================================================= -->
+
+        <section class="profile-grid">
+
+
+            <!-- ================= PERSONAL INFORMATION ================= -->
+
+            <div class="profile-card">
+
+
+                <div class="card-title">
+
+                    <i class="bi bi-person-vcard-fill"></i>
+
+                    <h3>
+                        Personal Information
+                    </h3>
+
+                </div>
+
+
+
+                <div class="info-grid">
+
+
+                    <!-- NAME -->
+
+                    <div class="info-item">
+
+                        <small>
+                            Full Name
+                        </small>
+
+                        <strong id="fullName">
+                            Farmer
+                        </strong>
+
+                    </div>
+
+
+
+                    <!-- MOBILE -->
+
+                    <div class="info-item">
+
+                        <small>
+                            Mobile Number
+                        </small>
+
+                        <strong id="mobile">
+                            Not Available
+                        </strong>
+
+                    </div>
+
+
+
+                    <!-- AGE -->
+
+                    <div class="info-item">
+
+                        <small>
+                            Age
+                        </small>
+
+                        <strong id="age">
+                            Not Available
+                        </strong>
+
+                    </div>
+
+
+
+                    <!-- AADHAAR -->
+
+                    <div class="info-item aadhaar-field" id="aadhaarField">
+
+                        <small>
+                            Aadhaar Number
+                        </small>
+
+                        <strong class="aadhaar-value" id="aadhaar">
+                            XXXX XXXX XXXX
+                        </strong>
+
+                        <span class="aadhaar-hint">
+                            Hover to view
+                        </span>
+
+                    </div>
+
+
+
+                    <!-- DISTRICT -->
+
+                    <div class="info-item">
+
+                        <small>
+                            District
+                        </small>
+
+                        <strong id="district">
+                            Not Available
+                        </strong>
+
+                    </div>
+
+
+
+                    <!-- TALUKA -->
+
+                    <div class="info-item">
+
+                        <small>
+                            Taluka
+                        </small>
+
+                        <strong id="taluka">
+                            Not Available
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =================================================
+                     EDIT FORM
+                ================================================= -->
+
+                <div class="edit-form" id="editForm">
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Full Name
+                        </label>
+
+                        <input type="text" id="editName" placeholder="Enter full name">
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Mobile Number
+                        </label>
+
+                        <input type="tel" id="editMobile" maxlength="10" placeholder="Enter mobile number">
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Age
+                        </label>
+
+                        <input type="number" id="editAge" min="18" max="100" placeholder="Enter age">
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label>
+                            District
+                        </label>
+
+                        <select id="editDistrict">
+
+                            <option value="">
+                                Select District
+                            </option>
+
+                            <option>Pune</option>
+                            <option>Nashik</option>
+                            <option>Ahmednagar</option>
+                            <option>Solapur</option>
+                            <option>Satara</option>
+                            <option>Sangli</option>
+                            <option>Kolhapur</option>
+                            <option>Latur</option>
+                            <option>Nagpur</option>
+                            <option>Amravati</option>
+
+                        </select>
+
+                    </div>
+
+
+
+                    <div class="form-group">
+
+                        <label>
+                            Taluka
+                        </label>
+
+                        <input type="text" id="editTaluka" placeholder="Enter taluka">
+
+                    </div>
+
+
+
+                    <button class="save-btn" onclick="saveProfile()">
+
+                        <i class="bi bi-check2"></i>
+
+                        Save Changes
+
+                    </button>
+
+
+                    <button class="cancel-btn" onclick="toggleEdit()">
+
+                        Cancel
+
+                    </button>
+
+
+                </div>
+
+
+
+                <!-- SECURITY -->
+
+                <div class="security-box">
+
+                    <strong>
+
+                        <i class="bi bi-shield-lock-fill"></i>
+
+                        Your Information is Secure
+
+                    </strong>
+
+                    <p>
+
+                        Your Aadhaar number is hidden by default. Hover over the Aadhaar field to view it. In the final application, sensitive information should be securely handled by the backend.
+
+                    </p>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ================= FARM SUMMARY ================= -->
+
+            <div class="profile-card">
+
+
+                <div class="card-title">
+
+                    <i class="bi bi-tree-fill"></i>
+
+                    <h3>
+                        Farm Summary
+                    </h3>
+
+                </div>
+
+
+
+                <div class="farm-stat">
+
+                    <div class="farm-icon">
+
+                        <i class="bi bi-bounding-box-circles"></i>
+
+                    </div>
+
+                    <div>
+
+                        <small>
+                            Farm Area
+                        </small>
+
+                        <strong>
+                            5 Acres
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="farm-stat">
+
+                    <div class="farm-icon">
+
+                        <i class="bi bi-basket-fill"></i>
+
+                    </div>
+
+                    <div>
+
+                        <small>
+                            Current Crop
+                        </small>
+
+                        <strong>
+                            Onion
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="farm-stat">
+
+                    <div class="farm-icon">
+
+                        <i class="bi bi-calendar-check-fill"></i>
+
+                    </div>
+
+                    <div>
+
+                        <small>
+                            Harvest
+                        </small>
+
+                        <strong>
+                            In 45 Days
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="farm-stat">
+
+                    <div class="farm-icon">
+
+                        <i class="bi bi-graph-up-arrow"></i>
+
+                    </div>
+
+                    <div>
+
+                        <small>
+                            Market Opportunity
+                        </small>
+
+                        <strong>
+                            High
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+
+                <a href="farm.html" style="
+                        display:block;
+                        margin-top:15px;
+                        text-align:center;
+                        padding:11px;
+                        border-radius:10px;
+                        background:#e8f8ed;
+                        color:#07894f;
+                        font-size:12px;
+                        font-weight:700;
+                    ">
+
+                    View Farm Details
+
+                    <i class="bi bi-arrow-right"></i>
+
+                </a>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+        /* =================================================
+                   MOBILE SIDEBAR
+                ================================================= */
+
+        document
+            .getElementById("menuBtn")
+            .onclick = function() {
+
+                document
+                    .getElementById("sidebar")
+                    .classList.toggle("open");
+
+            };
+
+
+
+        /* =================================================
+           LOAD PROFILE
+        ================================================= */
+
+        function loadProfile() {
+
+
+            const name =
+                localStorage.getItem("farmerName") || "Farmer";
+
+
+            const mobile =
+                localStorage.getItem("farmerMobile") ||
+                "Not Available";
+
+
+            const age =
+                localStorage.getItem("farmerAge") ||
+                "Not Available";
+
+
+            const aadhaar =
+                localStorage.getItem("farmerAadhaar") ||
+                "";
+
+
+            const district =
+                localStorage.getItem("farmerDistrict") ||
+                "Not Available";
+
+
+            const taluka =
+                localStorage.getItem("farmerTaluka") ||
+                "Not Available";
+
+
+            const savedPhoto =
+                localStorage.getItem("farmerProfilePhoto");
+
+
+
+            /* ================= NAME ================= */
+
+            document
+                .getElementById("profileFullName")
+                .textContent = name;
+
+
+            document
+                .getElementById("fullName")
+                .textContent = name;
+
+
+            document
+                .getElementById("sidebarName")
+                .textContent = name;
+
+
+
+            /* ================= OTHER DATA ================= */
+
+            document
+                .getElementById("mobile")
+                .textContent = mobile;
+
+
+            document
+                .getElementById("age")
+                .textContent = age;
+
+
+            document
+                .getElementById("district")
+                .textContent = district;
+
+
+            document
+                .getElementById("taluka")
+                .textContent = taluka;
+
+
+
+            /* ================= LOCATION ================= */
+
+            document
+                .getElementById("profileLocation")
+                .textContent =
+                district + ", Maharashtra";
+
+
+
+            /* =================================================
+               AADHAAR MASK
+            ================================================= */
+
+            const aadhaarElement =
+                document.getElementById("aadhaar");
+
+
+            if (aadhaar && aadhaar.length === 12) {
+
+                aadhaarElement.textContent =
+                    "XXXX XXXX " +
+                    aadhaar.slice(-4);
+
+            } else {
+
+                aadhaarElement.textContent =
+                    "XXXX XXXX XXXX";
+
+            }
+
+
+
+            /* =================================================
+               EDIT FORM
+            ================================================= */
+
+            document
+                .getElementById("editName")
+                .value = name;
+
+
+            document
+                .getElementById("editMobile")
+                .value =
+                mobile !== "Not Available" ?
+                mobile :
+                "";
+
+
+            document
+                .getElementById("editAge")
+                .value =
+                age !== "Not Available" ?
+                age :
+                "";
+
+
+            document
+                .getElementById("editDistrict")
+                .value =
+                district !== "Not Available" ?
+                district :
+                "";
+
+
+            document
+                .getElementById("editTaluka")
+                .value =
+                taluka !== "Not Available" ?
+                taluka :
+                "";
+
+
+
+            /* =================================================
+               PROFILE PHOTO
+            ================================================= */
+
+            if (savedPhoto) {
+
+                document
+                    .getElementById("profilePhoto")
+                    .src = savedPhoto;
+
+
+                document
+                    .getElementById("sidebarPhoto")
+                    .src = savedPhoto;
+
+            }
+
+        }
+
+
+
+        /* =================================================
+           AADHAAR HOVER
+        ================================================= */
+
+        const aadhaarField =
+            document.getElementById("aadhaarField");
+
+
+        const aadhaarElement =
+            document.getElementById("aadhaar");
+
+
+        aadhaarField.addEventListener(
+            "mouseenter",
+            function() {
+
+                const aadhaar =
+                    localStorage.getItem("farmerAadhaar");
+
+
+                if (
+                    aadhaar &&
+                    aadhaar.length === 12
+                ) {
+
+                    aadhaarElement.textContent =
+                        aadhaar.slice(0, 4) +
+                        " " +
+                        aadhaar.slice(4, 8) +
+                        " " +
+                        aadhaar.slice(8, 12);
+
+                }
+
+            }
+        );
+
+
+        aadhaarField.addEventListener(
+            "mouseleave",
+            function() {
+
+                const aadhaar =
+                    localStorage.getItem("farmerAadhaar");
+
+
+                if (
+                    aadhaar &&
+                    aadhaar.length === 12
+                ) {
+
+                    aadhaarElement.textContent =
+                        "XXXX XXXX " +
+                        aadhaar.slice(-4);
+
+                }
+
+            }
+        );
+
+
+
+        /* =================================================
+           CHANGE PROFILE PHOTO
+        ================================================= */
+
+        document
+            .getElementById("photoInput")
+            .addEventListener(
+                "change",
+                function(event) {
+
+
+                    const file =
+                        event.target.files[0];
+
+
+                    if (!file) {
+                        return;
+                    }
+
+
+                    /* Check image */
+
+                    if (!file.type.startsWith("image/")) {
+
+                        alert(
+                            "Please select an image file."
+                        );
+
+                        return;
+                    }
+
+
+                    /* File size */
+
+                    if (
+                        file.size >
+                        2 * 1024 * 1024
+                    ) {
+
+                        alert(
+                            "Please select an image smaller than 2 MB."
+                        );
+
+                        return;
+                    }
+
+
+                    const reader =
+                        new FileReader();
+
+
+                    reader.onload =
+                        function(e) {
+
+
+                            const imageData =
+                                e.target.result;
+
+
+                            /* Main profile */
+
+                            document
+                                .getElementById(
+                                    "profilePhoto"
+                                )
+                                .src = imageData;
+
+
+                            /* Sidebar profile */
+
+                            document
+                                .getElementById(
+                                    "sidebarPhoto"
+                                )
+                                .src = imageData;
+
+
+                            /* Save */
+
+                            localStorage.setItem(
+                                "farmerProfilePhoto",
+                                imageData
+                            );
+
+
+                            alert(
+                                "Profile photo updated successfully!"
+                            );
+
+                        };
+
+
+                    reader.readAsDataURL(file);
+
+                }
+            );
+
+
+
+        /* =================================================
+           EDIT PROFILE
+        ================================================= */
+
+        function toggleEdit() {
+
+            const form =
+                document.getElementById("editForm");
+
+
+            form.classList.toggle("show");
+
+        }
+
+
+
+        /* =================================================
+           SAVE PROFILE
+        ================================================= */
+
+        function saveProfile() {
+
+
+            const name =
+                document
+                .getElementById("editName")
+                .value
+                .trim();
+
+
+            const mobile =
+                document
+                .getElementById("editMobile")
+                .value
+                .trim();
+
+
+            const age =
+                document
+                .getElementById("editAge")
+                .value
+                .trim();
+
+
+            const district =
+                document
+                .getElementById("editDistrict")
+                .value;
+
+
+            const taluka =
+                document
+                .getElementById("editTaluka")
+                .value
+                .trim();
+
+
+
+            /* ================= VALIDATION ================= */
+
+            if (
+                name === "" ||
+                mobile === "" ||
+                age === "" ||
+                district === "" ||
+                taluka === ""
+            ) {
+
+                alert(
+                    "Please fill all the fields."
+                );
+
+                return;
+            }
+
+
+
+            if (!/^[0-9]{10}$/.test(mobile)) {
+
+                alert(
+                    "Please enter a valid 10-digit mobile number."
+                );
+
+                return;
+            }
+
+
+
+            if (
+                age < 18 ||
+                age > 100
+            ) {
+
+                alert(
+                    "Age must be between 18 and 100."
+                );
+
+                return;
+            }
+
+
+
+            /* ================= SAVE ================= */
+
+            localStorage.setItem(
+                "farmerName",
+                name
+            );
+
+
+            localStorage.setItem(
+                "farmerMobile",
+                mobile
+            );
+
+
+            localStorage.setItem(
+                "farmerAge",
+                age
+            );
+
+
+            localStorage.setItem(
+                "farmerDistrict",
+                district
+            );
+
+
+            localStorage.setItem(
+                "farmerTaluka",
+                taluka
+            );
+
+
+
+            /* Reload UI */
+
+            loadProfile();
+
+
+            document
+                .getElementById("editForm")
+                .classList.remove("show");
+
+
+            alert(
+                "Profile updated successfully!"
+            );
+
+        }
+
+
+
+        /* =================================================
+           INITIAL LOAD
+        ================================================= */
+
+        loadProfile();
+    </script>
+
+
+</body>
+
+</html>
