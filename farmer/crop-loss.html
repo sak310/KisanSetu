@@ -16,6 +16,9 @@
     <!-- Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <!-- Farmer Portal Common CSS -->
+    <link rel="stylesheet" href="../css/farmer-common.css">
+
     <style>
         * {
             margin: 0;
@@ -768,7 +771,7 @@
 
         <div class="sidebar-profile">
 
-            <img src="../assets/images/farmer-profile.jpg" class="profile-image" alt="Farmer">
+            <img src="../assets/images/farmer-profile.jpg" class="profile-image" alt="Farmer" onerror="this.src='https://ui-avatars.com/api/?name=Farmer&background=16a34a&color=fff'">
 
             <div class="profile-info">
 
@@ -787,8 +790,8 @@
 
         <!-- MENU -->
 
-        <div class="menu-title">
-            Main Menu
+        <div class="menu-title" data-i18n="farmerMenu">
+            Farmer Menu
         </div>
 
 
@@ -799,7 +802,7 @@
 
                 <a href="dashboard.html">
 
-                    <i class="bi bi-grid-1x2-fill"></i> Dashboard
+                    <i class="bi bi-grid-1x2-fill"></i> <span data-i18n="dashboard">Dashboard</span>
 
                 </a>
 
@@ -810,7 +813,7 @@
 
                 <a href="profile.html">
 
-                    <i class="bi bi-person-fill"></i> My Profile
+                    <i class="bi bi-person-fill"></i> <span data-i18n="myProfile">My Profile</span>
 
                 </a>
 
@@ -821,7 +824,7 @@
 
                 <a href="farm.html">
 
-                    <i class="bi bi-house-fill"></i> My Farm
+                    <i class="bi bi-house-fill"></i> <span data-i18n="myFarm">My Farm</span>
 
                 </a>
 
@@ -832,7 +835,7 @@
 
                 <a href="prediction.html">
 
-                    <i class="bi bi-graph-up-arrow"></i> Market Prediction
+                    <i class="bi bi-graph-up-arrow"></i> <span data-i18n="marketPrediction">Market Prediction</span>
 
                 </a>
 
@@ -843,7 +846,7 @@
 
                 <a href="recommendation.html">
 
-                    <i class="bi bi-leaf-fill"></i> Crop Recommendation
+                    <i class="bi bi-leaf-fill"></i> <span data-i18n="cropRecommendation">Crop Recommendation</span>
 
                 </a>
 
@@ -854,7 +857,7 @@
 
                 <a href="supply-chain.html">
 
-                    <i class="bi bi-diagram-3-fill"></i> Supply Chain
+                    <i class="bi bi-diagram-3-fill"></i> <span data-i18n="supplyChain">Supply Chain</span>
 
                 </a>
 
@@ -865,7 +868,7 @@
 
                 <a href="schemes.html">
 
-                    <i class="bi bi-bank2"></i> Government Schemes
+                    <i class="bi bi-bank2"></i> <span data-i18n="governmentSchemes">Government Schemes</span>
 
                 </a>
 
@@ -876,7 +879,17 @@
 
                 <a href="crop-loss.html" class="active">
 
-                    <i class="bi bi-exclamation-triangle-fill"></i> Crop Loss Assistance
+                    <i class="bi bi-exclamation-triangle-fill"></i> <span data-i18n="cropLossAssistance">Crop Loss Assistance</span>
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a href="javascript:void(0)" onclick="logoutFarmer()" style="color: #dc3545;">
+
+                    <i class="bi bi-box-arrow-right" style="color: #dc3545;"></i> <span data-i18n="logout">Logout</span>
 
                 </a>
 
@@ -935,18 +948,67 @@
 
                     <i class="bi bi-search"></i>
 
-                    <input type="text" placeholder="Search...">
+                    <input type="text" placeholder="Search claims, guidelines, damages..." data-i18n-placeholder="searchAnything">
 
                 </div>
 
+                <div class="language-box">
+                    <i class="bi bi-globe2"></i>
+                    <select id="languageSelect" onchange="changeLanguage(this.value)">
+                        <option value="en">English</option>
+                        <option value="mr">मराठी</option>
+                        <option value="hi">हिंदी</option>
+                    </select>
+                </div>
 
-                <button class="notification">
+                <!-- NOTIFICATION -->
+                <div class="notification-wrapper">
+                    <button class="icon-btn notification-btn" id="notificationBtn" title="Notifications" aria-label="Notifications" onclick="toggleNotifications(event)">
+                        <i class="bi bi-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="notification-header">
+                            <h6 data-i18n="notificationsTitle">Notifications</h6>
+                            <span class="badge-count">3 New</span>
+                        </div>
+                        <div class="notification-list">
+                            <div class="notification-item unread">
+                                <i class="bi bi-graph-up text-success"></i>
+                                <div>
+                                    <strong>Mandi Price Alert</strong>
+                                    <p>Onion prices increased by 8% in Nashik APMC today.</p>
+                                    <small>15m ago</small>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <i class="bi bi-cloud-sun text-warning"></i>
+                                <div>
+                                    <strong>Weather Advisory</strong>
+                                    <p>Moderate showers expected across Pune district in 48 hours.</p>
+                                    <small>2h ago</small>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <i class="bi bi-bank text-primary"></i>
+                                <div>
+                                    <strong>PM-KISAN Update</strong>
+                                    <p>Verify e-KYC status before upcoming installment release.</p>
+                                    <small>1d ago</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-                <i class="bi bi-bell"></i>
-
-                <span></span>
-
-            </button>
+                <!-- PROFILE PILL -->
+                <a href="profile.html" class="profile" title="View Profile">
+                    <img src="../assets/images/farmer-profile.jpg" class="topbar-photo" alt="Profile" onerror="this.src='https://ui-avatars.com/api/?name=Farmer&background=16a34a&color=fff'">
+                    <div>
+                        <strong id="topbarFarmerName">Ramesh Patil</strong>
+                        <small data-i18n="farmer">Farmer</small>
+                    </div>
+                </a>
 
             </div>
 
@@ -1373,8 +1435,8 @@
 
     <script>
         /* ===============================
-                       MOBILE SIDEBAR
-                    =============================== */
+                               MOBILE SIDEBAR
+                            =============================== */
 
         const mobileMenu =
             document.getElementById("mobileMenu");
@@ -1405,6 +1467,8 @@
 
         }
     </script>
+    <script src="../js/farmer-common.js"></script>
+    <script src="../js/language.js"></script>
 
 
 </body>

@@ -21,9 +21,40 @@
 
     <div class="login-page">
 
-        <!-- =========================================
-             LEFT SIDE
-        ========================================== -->
+        <!-- Top Actions: Language & Notification -->
+        <div style="position: absolute; top: 20px; right: 24px; z-index: 100; display: flex; align-items: center; gap: 12px;">
+            <div class="notification-wrapper" style="position: relative;">
+                <button class="icon-btn notification-btn" id="notificationBtn" title="Notifications" aria-label="Notifications" onclick="toggleNotifications(event)" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(25,135,84,0.3); background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center; color: #166534; cursor: pointer; position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+                    <i class="bi bi-bell"></i>
+                    <span class="notification-badge" style="position: absolute; top: -3px; right: -3px; width: 17px; height: 17px; background: #e11d48; color: #fff; font-size: 10px; font-weight: 700; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #fff;">3</span>
+                </button>
+                <div class="notification-dropdown" id="notificationDropdown" style="display: none; position: absolute; right: 0; top: calc(100% + 10px); width: 300px; background: #fff; border: 1px solid #dcece1; border-radius: 16px; box-shadow: 0 15px 35px rgba(20,70,45,0.15); z-index: 1100; overflow: hidden; text-align: left;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid #eaf3ed; background: #f7fcf9;">
+                        <h6 style="margin: 0; font-size: 13.5px; font-weight: 700; color: #173b2b;" data-i18n="notificationsTitle">Notifications</h6>
+                        <span style="font-size: 11px; font-weight: 700; background: #eaf7ef; color: #16a34a; padding: 3px 8px; border-radius: 10px;">3 New</span>
+                    </div>
+                    <div style="max-height: 250px; overflow-y: auto;">
+                        <div style="padding: 12px 16px; border-bottom: 1px solid #f2f7f4; background: #f0faf3;">
+                            <strong style="display: block; font-size: 12px; color: #1a3c2c;">Mandi Price Alert</strong>
+                            <p style="margin: 0 0 2px; font-size: 11px; color: #556c60;">Onion prices increased by 8% in Nashik APMC today.</p>
+                            <small style="font-size: 10px; color: #8c9e94;">15m ago</small>
+                        </div>
+                        <div style="padding: 12px 16px; border-bottom: 1px solid #f2f7f4; background: #f0faf3;">
+                            <strong style="display: block; font-size: 12px; color: #1a3c2c;">Weather Advisory</strong>
+                            <p style="margin: 0 0 2px; font-size: 11px; color: #556c60;">Moderate showers expected across Pune district in 48 hours.</p>
+                            <small style="font-size: 10px; color: #8c9e94;">2h ago</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <select id="languageSelect" class="form-select" onchange="changeLanguage(this.value)" style="background: rgba(255,255,255,0.92); border: 1px solid rgba(25,135,84,0.3); border-radius: 20px; padding: 6px 14px; font-weight: 600; color: #123b2c; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+                <option value="en">English</option>
+                <option value="mr">मराठी</option>
+                <option value="hi">हिन्दी</option>
+            </select>
+        </div>
+
         <!-- ================= LEFT SIDE ================= -->
 
         <section class="login-left">
@@ -31,19 +62,16 @@
             <!-- Back to Home -->
             <a href="index.html" class="back-home">
                 <i class="bi bi-arrow-left"></i>
-                <span>Back to Home</span>
+                <span data-i18n="backHome">Back to Home</span>
             </a>
-
 
             <!-- Nature Background -->
             <div class="farm-background">
                 <img src="assets/images/Dreamy Sunrise Fields with Farmer.png" alt="Farm Background">
             </div>
 
-
             <!-- Background Overlay -->
             <div class="farm-overlay"></div>
-
 
             <!-- LEFT CONTENT -->
             <div class="left-content">
@@ -56,34 +84,28 @@
                     </div>
 
                     <span>
-                Kisan<span class="green-text">Setu</span>
+                        Kisan<span class="green-text">Setu</span>
                     </span>
 
                 </div>
 
-
                 <!-- Main Heading -->
                 <h1 class="main-title">
 
-                    Plan Before
+                    <span data-i18n="planBefore">Plan Before</span>
                     <br>
 
-                    <span>You Plant.</span>
+                    <span data-i18n="youPlant">You Plant.</span>
 
                 </h1>
 
-
                 <!-- Description -->
-                <p class="main-description">
-
+                <p class="main-description" data-i18n="smartDecision">
                     Smart decisions today for a better harvest tomorrow.
-
                 </p>
-
 
                 <!-- Feature Pills -->
                 <div class="feature-box">
-
 
                     <!-- Crop Recommendation -->
                     <div class="feature">
@@ -93,16 +115,14 @@
                         </div>
 
                         <span>
-                    Crop<br>
-                    Recommendations
-                </span>
+                            <span data-i18n="crop">Crop</span><br>
+                        <span data-i18n="recommendations">Recommendations</span>
+                        </span>
 
                     </div>
 
-
                     <!-- Divider -->
                     <div class="feature-line"></div>
-
 
                     <!-- Market Insights -->
                     <div class="feature">
@@ -112,16 +132,14 @@
                         </div>
 
                         <span>
-                    Market<br>
-                    Insights
-                </span>
+                            <span data-i18n="market">Market</span><br>
+                        <span data-i18n="insights">Insights</span>
+                        </span>
 
                     </div>
 
-
                     <!-- Divider -->
                     <div class="feature-line"></div>
-
 
                     <!-- Weather -->
                     <div class="feature">
@@ -131,14 +149,13 @@
                         </div>
 
                         <span>
-                    Weather<br>
-                    Updates
-                </span>
+                            <span data-i18n="weather">Weather</span><br>
+                        <span data-i18n="updates">Updates</span>
+                        </span>
 
                     </div>
 
                 </div>
-
 
                 <!-- Farmer Image -->
                 <div class="farmer-image">
@@ -147,7 +164,6 @@
 
                 </div>
 
-
                 <!-- Bottom Message -->
                 <div class="bottom-message">
 
@@ -155,7 +171,7 @@
                         <i class="bi bi-flower1"></i>
                     </div>
 
-                    <p>
+                    <p data-i18n="empoweringFarmers">
                         Empowering farmers with future market insights, crop recommendations and smarter planning.
                     </p>
 
@@ -165,9 +181,8 @@
 
         </section>
 
-        <!-- =========================================
-             RIGHT SIDE
-        ========================================== -->
+
+        <!-- ================= RIGHT SIDE ================= -->
 
         <section class="login-right">
 
@@ -178,184 +193,47 @@
 
                     <span class="welcome-badge">
                         <i class="bi bi-person-check-fill"></i>
-                        Farmer Portal
+                        <span data-i18n="farmerPortal">Farmer Portal</span>
                     </span>
 
-                    <h1>
+                    <h1 data-i18n="welcomeBack">
                         Welcome Back! 🌱
                     </h1>
 
-                    <p>
+                    <p data-i18n="loginDashboard">
                         Login to access your KisanSetu dashboard.
                     </p>
 
                 </div>
 
 
-                <!-- =====================================
-                     FARMER LOGIN FORM
-                ====================================== -->
+                <!-- ================= FARMER LOGIN FORM ================= -->
 
-                <form id="farmerLoginForm" method="post" onsubmit="return false;">>
+                <form id="farmerLoginForm">
 
-                    <!-- Full Name -->
+                    <div id="loginMessage" style="display:none; padding:10px 14px; border-radius:10px; font-size:13px; margin-bottom:15px; font-weight:600;"></div>
+
+                    <!-- Username -->
                     <div class="input-group">
 
-                        <label for="fullName">
-                            Full Name
+                        <label for="farmerUsername" data-i18n="username">
+                            Username
                         </label>
 
                         <div class="input-box">
 
                             <i class="bi bi-person"></i>
 
-                            <input type="text" id="fullName" name="full_name" placeholder="Enter your full name" required>
+                            <input type="text" id="farmerUsername" name="username" data-i18n-placeholder="enterUsername" placeholder="Enter your username" required autocomplete="username">
 
                         </div>
 
                     </div>
-
-
-                    <!-- Mobile Number -->
-                    <div class="input-group">
-
-                        <label for="mobile">
-                            Mobile Number
-                        </label>
-
-                        <div class="input-box">
-
-                            <i class="bi bi-phone"></i>
-
-                            <input type="tel" id="mobile" name="mobile" placeholder="Enter 10-digit mobile number" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" required>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Age -->
-                    <div class="input-group">
-
-                        <label for="age">
-                            Age
-                        </label>
-
-                        <div class="input-box">
-
-                            <i class="bi bi-calendar3"></i>
-
-                            <input type="number" id="age" name="age" placeholder="Enter your age" min="18" max="100" required>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Aadhaar -->
-                    <div class="input-group">
-
-                        <label for="aadhaar">
-                            Aadhaar Number
-                        </label>
-
-                        <div class="input-box">
-
-                            <i class="bi bi-person-vcard"></i>
-
-                            <input type="text" id="aadhaar" name="aadhaar" placeholder="Enter 12-digit Aadhaar number" maxlength="12" pattern="[0-9]{12}" inputmode="numeric" required>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- District -->
-                    <div class="input-group">
-
-                        <label for="district">
-                            District
-                        </label>
-
-                        <div class="input-box">
-
-                            <i class="bi bi-geo-alt"></i>
-
-                            <select id="district" name="district" required>
-
-                                <option value="">
-                                    Select District
-                                </option>
-
-                                <option value="Pune">
-                                    Pune
-                                </option>
-
-                                <option value="Nashik">
-                                    Nashik
-                                </option>
-
-                                <option value="Ahmednagar">
-                                    Ahmednagar
-                                </option>
-
-                                <option value="Solapur">
-                                    Solapur
-                                </option>
-
-                                <option value="Satara">
-                                    Satara
-                                </option>
-
-                                <option value="Sangli">
-                                    Sangli
-                                </option>
-
-                                <option value="Kolhapur">
-                                    Kolhapur
-                                </option>
-
-                                <option value="Latur">
-                                    Latur
-                                </option>
-
-                                <option value="Nagpur">
-                                    Nagpur
-                                </option>
-
-                                <option value="Amravati">
-                                    Amravati
-                                </option>
-
-                            </select>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Taluka -->
-                    <div class="input-group">
-
-                        <label for="taluka">
-                            Taluka
-                        </label>
-
-                        <div class="input-box">
-
-                            <i class="bi bi-geo"></i>
-
-                            <input type="text" id="taluka" name="taluka" placeholder="Enter your taluka" required>
-
-                        </div>
-
-                    </div>
-
 
                     <!-- Password -->
                     <div class="input-group">
 
-                        <label for="farmerPassword">
+                        <label for="farmerPassword" data-i18n="password">
                             Password
                         </label>
 
@@ -363,7 +241,7 @@
 
                             <i class="bi bi-lock"></i>
 
-                            <input type="password" id="farmerPassword" name="password" placeholder="Enter your password" required>
+                            <input type="password" id="farmerPassword" name="password" data-i18n-placeholder="enterPassword" placeholder="Enter your password" required autocomplete="current-password">
 
                             <button type="button" class="password-toggle" onclick="togglePassword('farmerPassword', this)">
 
@@ -379,7 +257,7 @@
                     <!-- Forgot Password -->
                     <div class="forgot-row">
 
-                        <a href="#">
+                        <a href="#" data-i18n="forgotPassword" onclick="alert('Password reset link will be sent to your registered mobile number in production.'); return false;">
                             Forgot Password?
                         </a>
 
@@ -389,7 +267,7 @@
                     <!-- Login Button -->
                     <button type="submit" class="login-submit">
 
-                        Login
+                        <span data-i18n="login">Login</span>
 
                         <i class="bi bi-arrow-right"></i>
 
@@ -401,9 +279,11 @@
                 <!-- Signup -->
                 <div class="signup-text">
 
-                    Don't have an account?
+                    <span data-i18n="dontHaveAccount">
+                        Don't have an account?
+                    </span>
 
-                    <a href="register.html">
+                    <a href="register.html" data-i18n="createAccount">
                         Create Account
                     </a>
 
@@ -413,7 +293,11 @@
                 <!-- Back Home -->
                 <a href="index.html" class="back-home">
 
-                    <i class="bi bi-arrow-left"></i> Back to Home
+                    <i class="bi bi-arrow-left"></i>
+
+                    <span data-i18n="backHome">
+                        Back to Home
+                    </span>
 
                 </a>
 
@@ -424,11 +308,14 @@
     </div>
 
 
-    <!-- =========================================
-         JAVASCRIPT
-    ========================================== -->
+    <!-- ================= JAVASCRIPT ================= -->
 
     <script src="js/login.js"></script>
+
+    <!-- IMPORTANT:
+         farmer-login.html is ROOT page,
+         so use js/language.js -->
+    <script src="js/language.js"></script>
 
 </body>
 

@@ -22,8 +22,439 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
 
-    <!-- KisanSetu CSS -->
+    <!-- Main CSS -->
     <link rel="stylesheet" href="css/style.css">
+
+
+    <style>
+        /* =====================================================
+           COMMON
+        ===================================================== */
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            overflow-x: hidden;
+        }
+        /* =====================================================
+           LOGIN DROPDOWN
+        ===================================================== */
+        
+        .ks-login-wrapper {
+            position: relative;
+        }
+        
+        .ks-login-btn {
+            cursor: pointer;
+        }
+        
+        .ks-login-options {
+            position: absolute;
+            top: calc(100% + 12px);
+            right: 0;
+            width: 245px;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid rgba(25, 135, 84, 0.15);
+            border-radius: 18px;
+            box-shadow: 0 18px 45px rgba(30, 90, 65, 0.18);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(-8px);
+            transition: all 0.25s ease;
+        }
+        
+        .ks-login-options.show {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+        
+        .ks-role-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            padding: 12px;
+            border-radius: 13px;
+            color: #123b2c;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+        
+        .ks-role-option:hover {
+            background: #e9f8ee;
+            transform: translateX(3px);
+        }
+        
+        .ks-role-icon {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: #e9f8ee;
+            font-size: 1.35rem;
+        }
+        
+        .ks-role-option strong {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #123b2c;
+        }
+        
+        .ks-role-option small {
+            display: block;
+            margin-top: 2px;
+            font-size: 0.72rem;
+            color: #718078;
+        }
+        /* =====================================================
+           LANGUAGE
+        ===================================================== */
+        
+        .ks-language {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .ks-language i {
+            color: #198754;
+            font-size: 17px;
+        }
+        
+        #languageSelect {
+            border: none;
+            outline: none;
+            background: transparent;
+            color: #173b2b;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        /* =====================================================
+           INFORMATION SECTIONS
+        ===================================================== */
+        
+        .ks-info-section {
+            padding: 90px 0;
+            background: #ffffff;
+            scroll-margin-top: 90px;
+        }
+        
+        .ks-light-section {
+            background: #f3faf5;
+        }
+        
+        .ks-section-heading {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 45px;
+        }
+        
+        .ks-section-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 30px;
+            background: #e8f7ed;
+            color: #16844b;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+        
+        .ks-section-heading h2 {
+            font-family: "Poppins", sans-serif;
+            font-size: 40px;
+            font-weight: 800;
+            color: #123d2d;
+            margin-bottom: 14px;
+        }
+        
+        .ks-section-heading p {
+            color: #63766d;
+            font-size: 16px;
+            line-height: 1.7;
+            margin: 0;
+        }
+        /* =====================================================
+           ABOUT
+        ===================================================== */
+        
+        .ks-about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+        
+        .ks-about-card {
+            background: #ffffff;
+            border: 1px solid #dcece2;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: 0.3s ease;
+        }
+        
+        .ks-about-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 40px rgba(26, 105, 65, 0.12);
+        }
+        
+        .ks-about-icon {
+            width: 62px;
+            height: 62px;
+            margin: 0 auto 18px;
+            border-radius: 17px;
+            background: #e5f7eb;
+            color: #198754;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+        }
+        
+        .ks-about-card h3 {
+            font-size: 19px;
+            font-weight: 800;
+            color: #173b2b;
+            margin-bottom: 10px;
+        }
+        
+        .ks-about-card p {
+            color: #687a71;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+        /* =====================================================
+           HOW IT WORKS
+        ===================================================== */
+        
+        .ks-process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+        
+        .ks-process-card {
+            position: relative;
+            padding: 32px 20px 25px;
+            text-align: center;
+            background: #ffffff;
+            border: 1px solid #dcece2;
+            border-radius: 20px;
+            transition: 0.3s ease;
+        }
+        
+        .ks-process-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 35px rgba(26, 105, 65, 0.10);
+        }
+        
+        .ks-process-card>i {
+            font-size: 40px;
+            color: #198754;
+            margin: 18px 0;
+        }
+        
+        .ks-step {
+            position: absolute;
+            top: 12px;
+            left: 14px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #198754;
+            background: #e6f6eb;
+            padding: 6px 9px;
+            border-radius: 9px;
+        }
+        
+        .ks-process-card h3 {
+            font-size: 17px;
+            font-weight: 800;
+            color: #173b2b;
+            margin-bottom: 8px;
+        }
+        
+        .ks-process-card p {
+            font-size: 13px;
+            color: #687a71;
+            line-height: 1.6;
+            margin: 0;
+        }
+        /* =====================================================
+           FEATURES
+        ===================================================== */
+        
+        .ks-features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        
+        .ks-feature-card {
+            padding: 28px;
+            border-radius: 19px;
+            background: linear-gradient( 135deg, #ffffff, #f5fbf7);
+            border: 1px solid #dcece2;
+            transition: 0.3s ease;
+        }
+        
+        .ks-feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(25, 135, 84, 0.12);
+        }
+        
+        .ks-feature-card>i {
+            width: 52px;
+            height: 52px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e5f7eb;
+            border-radius: 14px;
+            color: #198754;
+            font-size: 24px;
+            margin-bottom: 17px;
+        }
+        
+        .ks-feature-card h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: #173b2b;
+            margin-bottom: 8px;
+        }
+        
+        .ks-feature-card p {
+            color: #687a71;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0;
+        }
+        /* =====================================================
+           CONTACT
+        ===================================================== */
+        
+        .ks-contact-section {
+            padding: 80px 0;
+            background: #f3faf5;
+            scroll-margin-top: 90px;
+        }
+        
+        .ks-contact-box {
+            padding: 42px;
+            border-radius: 25px;
+            background: linear-gradient( 120deg, #e7f8ed, #f7fcf8);
+            border: 1px solid #d5ebdc;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+        
+        .ks-contact-box h2 {
+            font-family: "Poppins", sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: #123d2d;
+            margin: 12px 0;
+        }
+        
+        .ks-contact-box p {
+            max-width: 650px;
+            color: #64766d;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        .ks-contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+        
+        .ks-contact-details a {
+            text-decoration: none;
+            color: #176f43;
+            background: #ffffff;
+            padding: 13px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            border: 1px solid #d8e9df;
+            transition: 0.25s ease;
+        }
+        
+        .ks-contact-details a:hover {
+            transform: translateX(4px);
+            background: #eaf8ef;
+        }
+        
+        .ks-contact-details a i {
+            margin-right: 8px;
+        }
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+        
+        @media(max-width: 1000px) {
+            .ks-about-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .ks-process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .ks-features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .ks-contact-box {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        
+        @media(max-width: 600px) {
+            .ks-info-section {
+                padding: 60px 20px;
+            }
+            .ks-section-heading h2 {
+                font-size: 29px;
+            }
+            .ks-about-grid,
+            .ks-process-grid,
+            .ks-features-grid {
+                grid-template-columns: 1fr;
+            }
+            .ks-contact-section {
+                padding: 55px 20px;
+            }
+            .ks-contact-box {
+                padding: 25px;
+            }
+            .ks-contact-box h2 {
+                font-size: 25px;
+            }
+            .ks-login-options {
+                right: -10px;
+                width: 220px;
+            }
+        }
+    </style>
 
 </head>
 
@@ -40,7 +471,7 @@
 
         <!-- LOGO -->
 
-        <a href="index.html" class="ks-logo">
+        <a href="#home" class="ks-logo">
 
             <span class="ks-logo-icon">
             🌱
@@ -53,46 +484,68 @@
         </a>
 
 
-
-        <!-- NAVIGATION -->
+        <!-- NAV LINKS -->
 
         <ul class="ks-nav-links" id="navLinks">
 
             <li>
-                <a href="index.html" class="active">
+
+                <a href="#home" class="active" data-i18n="home">
+
                 Home
+
             </a>
+
             </li>
 
+
             <li>
-                <a href="about.html">
+
+                <a href="#about" data-i18n="about">
+
                 About
+
             </a>
+
             </li>
 
+
             <li>
-                <a href="#how-it-works">
+
+                <a href="#how-it-works" data-i18n="howWorks">
+
                 How It Works
+
             </a>
+
             </li>
 
+
             <li>
-                <a href="#features">
+
+                <a href="#features" data-i18n="features">
+
                 Features
+
             </a>
+
             </li>
 
+
             <li>
-                <a href="#contact">
+
+                <a href="#contact" data-i18n="contact">
+
                 Contact
+
             </a>
+
             </li>
 
         </ul>
 
 
-
-        <!-- NAVBAR RIGHT -->
+        <!-- NAV RIGHT -->
 
         <div class="ks-navbar-right">
 
@@ -103,36 +556,82 @@
 
                 <i class="bi bi-globe2"></i>
 
-                <select>
+                <select id="languageSelect" onchange="changeLanguage(this.value)">
 
-                <option>English</option>
+                <option value="en">
+                    English
+                </option>
 
-                <option>मराठी</option>
+                <option value="mr">
+                    मराठी
+                </option>
 
-                <option>हिन्दी</option>
+                <option value="hi">
+                    हिन्दी
+                </option>
 
             </select>
 
             </div>
 
+            <!-- NOTIFICATION -->
+            <div class="notification-wrapper" style="position: relative;">
+                <button class="ks-icon-btn" id="notificationBtn" title="Notifications" aria-label="Notifications" onclick="toggleNotifications(event)" style="width: 42px; height: 42px; border-radius: 12px; border: 1px solid #dcece1; background: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #166534; cursor: pointer; position: relative; transition: 0.2s;">
+                    <i class="bi bi-bell"></i>
+                    <span style="position: absolute; top: -3px; right: -3px; width: 17px; height: 17px; background: #e11d48; color: #ffffff; font-size: 10px; font-weight: 700; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #ffffff;">3</span>
+                </button>
+                <div class="notification-dropdown" id="notificationDropdown" style="display: none; position: absolute; right: 0; top: calc(100% + 10px); width: 310px; background: #ffffff; border: 1px solid #dcece1; border-radius: 16px; box-shadow: 0 15px 35px rgba(20, 70, 45, 0.15); z-index: 1100; overflow: hidden; text-align: left;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid #eaf3ed; background: #f7fcf9;">
+                        <h6 style="margin: 0; font-size: 13.5px; font-weight: 700; color: #173b2b;" data-i18n="notificationsTitle">Notifications</h6>
+                        <span style="font-size: 11px; font-weight: 700; background: #eaf7ef; color: #16a34a; padding: 3px 8px; border-radius: 10px;">3 New</span>
+                    </div>
+                    <div style="max-height: 260px; overflow-y: auto;">
+                        <div style="display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #f2f7f4; background: #f0faf3;">
+                            <i class="bi bi-graph-up text-success" style="font-size: 17px; margin-top: 1px;"></i>
+                            <div>
+                                <strong style="display: block; font-size: 12px; color: #1a3c2c;">Mandi Price Alert</strong>
+                                <p style="margin: 0 0 2px; font-size: 11px; color: #556c60; line-height: 1.3;">Onion prices increased by 8% in Nashik APMC today.</p>
+                                <small style="font-size: 10px; color: #8c9e94;">15m ago</small>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #f2f7f4; background: #f0faf3;">
+                            <i class="bi bi-cloud-sun text-warning" style="font-size: 17px; margin-top: 1px;"></i>
+                            <div>
+                                <strong style="display: block; font-size: 12px; color: #1a3c2c;">Weather Advisory</strong>
+                                <p style="margin: 0 0 2px; font-size: 11px; color: #556c60; line-height: 1.3;">Moderate showers expected across Pune district in 48 hours.</p>
+                                <small style="font-size: 10px; color: #8c9e94;">2h ago</small>
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px;">
+                            <i class="bi bi-bank text-primary" style="font-size: 17px; margin-top: 1px;"></i>
+                            <div>
+                                <strong style="display: block; font-size: 12px; color: #1a3c2c;">PM-KISAN Update</strong>
+                                <p style="margin: 0 0 2px; font-size: 11px; color: #556c60; line-height: 1.3;">Verify e-KYC status before upcoming installment release.</p>
+                                <small style="font-size: 10px; color: #8c9e94;">1d ago</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
 
             <!-- LOGIN -->
 
-            <!-- LOGIN ROLE DROPDOWN -->
-
             <div class="ks-login-wrapper">
 
-                <button class="ks-btn ks-btn-primary ks-login-btn" id="loginRoleBtn">
 
-        Login
+                <button type="button" class="ks-btn ks-btn-primary ks-login-btn" id="loginRoleBtn">
 
-        <i class="bi bi-chevron-down"></i>
+                <span data-i18n="login">
+                    Login
+                </span>
 
-    </button>
+                <i class="bi bi-chevron-down"></i>
+
+            </button>
 
 
-                <!-- ROLE OPTIONS -->
+                <!-- LOGIN OPTIONS -->
 
                 <div class="ks-login-options" id="loginOptions">
 
@@ -142,13 +641,20 @@
                     <a href="farmer-login.html" class="ks-role-option">
 
                         <span class="ks-role-icon">
-                👨‍🌾
-            </span>
+                        👨‍🌾
+                    </span>
 
                         <span>
-                <strong>Farmer</strong>
-                <small>Farmer Portal</small>
-            </span>
+
+                        <strong data-i18n="farmer">
+                            Farmer
+                        </strong>
+
+                        <small data-i18n="farmerPortal">
+                            Farmer Portal
+                        </small>
+
+                    </span>
 
                     </a>
 
@@ -158,13 +664,20 @@
                     <a href="government.html" class="ks-role-option">
 
                         <span class="ks-role-icon">
-                🏛️
-            </span>
+                        🏛️
+                    </span>
 
                         <span>
-                <strong>Government</strong>
-                <small>Government Portal</small>
-            </span>
+
+                        <strong data-i18n="government">
+                            Government
+                        </strong>
+
+                        <small data-i18n="governmentPortal">
+                            Government Portal
+                        </small>
+
+                    </span>
 
                     </a>
 
@@ -174,25 +687,45 @@
                     <a href="vendor-login.html" class="ks-role-option">
 
                         <span class="ks-role-icon">
-                🏪
-            </span>
+                        🏪
+                    </span>
 
                         <span>
-                <strong>Vendor</strong>
-                <small>Market Portal</small>
-            </span>
+
+                        <strong data-i18n="vendor">
+                            Vendor
+                        </strong>
+
+                        <small data-i18n="vendorPortal">
+                            Market Portal
+                        </small>
+
+                    </span>
 
                     </a>
+
+                    <!-- REGISTER -->
+
+                    <div style="border-top: 1px solid #dcece1; margin-top: 6px; padding-top: 6px; text-align: center;">
+
+                        <a href="register.html" style="font-size: 13px; font-weight: 700; color: #16a34a; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 6px;">
+
+                            <i class="bi bi-person-plus-fill"></i>
+
+                            <span>Create Account</span>
+
+                        </a>
+
+                    </div>
 
                 </div>
 
             </div>
 
 
-
             <!-- MOBILE MENU -->
 
-            <button class="ks-menu-btn" id="menuBtn">
+            <button type="button" class="ks-menu-btn" id="menuBtn">
 
             <i class="bi bi-list"></i>
 
@@ -205,13 +738,11 @@
 
 
     <!-- =====================================================
-     HERO SECTION
+     HERO
 ===================================================== -->
 
-    <section class="ks-hero">
+    <section class="ks-hero" id="home">
 
-
-        <!-- Decorative Background -->
 
         <div class="ks-hero-glow ks-glow-one"></div>
 
@@ -220,19 +751,14 @@
         <div class="ks-hero-glow ks-glow-three"></div>
 
 
-
         <div class="container">
-
 
             <div class="row align-items-center g-5">
 
 
-                <!-- =================================================
-                 LEFT CONTENT
-            ================================================= -->
+                <!-- LEFT CONTENT -->
 
                 <div class="col-lg-6">
-
 
                     <div class="ks-hero-content ks-fade-up">
 
@@ -241,37 +767,49 @@
 
                         <div class="ks-hero-badge">
 
-                            <span>🌱</span> Smart Farming
-                            <b>•</b> Better Decisions
+                            <span>
+                            🌱
+                        </span>
+
+                            <span data-i18n="smartFarming">
+                            Smart Farming
+                        </span>
+
+                            <b>
+                            •
+                        </b>
+
+                            <span data-i18n="betterDecisions">
+                            Better Decisions
+                        </span>
 
                         </div>
-
 
 
                         <!-- TITLE -->
 
                         <h1 class="ks-hero-title">
 
+                            <span data-i18n="heroTitle1">
                             Empowering Farmers
+                        </span>
 
                             <br>
 
-                            <span>
+                            <span data-i18n="heroTitle2">
                             for a Better Tomorrow
                         </span>
 
                         </h1>
 
 
-
                         <!-- DESCRIPTION -->
 
-                        <p class="ks-hero-text">
+                        <p class="ks-hero-text" data-i18n="heroDescription">
 
                             KisanSetu helps farmers make smarter decisions by analyzing future market prices, supply, demand and crop opportunities before they plant.
 
                         </p>
-
 
 
                         <!-- BUTTONS -->
@@ -279,26 +817,28 @@
                         <div class="ks-hero-buttons">
 
 
-                            <a href="login.html" class="ks-btn ks-btn-primary ks-hero-btn">
+                            <a href="farmer-login.html" class="ks-btn ks-btn-primary ks-hero-btn">
 
-                            Get Started
+                                <span data-i18n="getStarted">
+                                Get Started
+                            </span>
 
-                            <i class="bi bi-arrow-right"></i>
+                                <i class="bi bi-arrow-right"></i>
 
-                        </a>
+                            </a>
 
 
+                            <a href="#about" class="ks-btn ks-btn-outline ks-hero-btn">
 
-                            <a href="about.html" class="ks-btn ks-btn-outline ks-hero-btn">
+                                <span data-i18n="learnMore">
+                                Learn More
+                            </span>
 
-                            Learn More
+                                <i class="bi bi-play-circle"></i>
 
-                            <i class="bi bi-play-circle"></i>
-
-                        </a>
+                            </a>
 
                         </div>
-
 
                     </div>
 
@@ -306,61 +846,49 @@
 
 
 
-                <!-- =================================================
-                 RIGHT FARMER VISUAL
-            ================================================= -->
+                <!-- RIGHT IMAGE -->
 
                 <div class="col-lg-6">
-
 
                     <div class="ks-hero-visual">
 
 
-                        <!-- MAIN FARMER IMAGE AREA -->
+                        <!-- FARMER IMAGE -->
 
                         <div class="ks-farmer-image-card">
 
-
-                            <!-- IMAGE -->
-
                             <div class="ks-farmer-image">
 
-                                <!-- Temporary farmer image -->
                                 <img src="assets/images/Modern Farmer Dashboard Illustration.png" alt="Farmer using KisanSetu">
 
                             </div>
-
 
 
                             <!-- IMAGE OVERLAY -->
 
                             <div class="ks-image-overlay">
 
-                                <span>
+                                <span data-i18n="smartFarming">
                                 Smart Farming
                             </span>
 
-                                <h3>
+                                <h3 data-i18n="planBefore">
                                     Plan Before You Plant
                                 </h3>
 
-                                <p>
+                                <p data-i18n="marketInsights">
                                     Make better crop decisions using market insights.
                                 </p>
 
                             </div>
 
-
                         </div>
 
 
 
-                        <!-- =================================================
-                         PREDICTED PRICE CARD
-                    ================================================= -->
+                        <!-- PRICE -->
 
                         <div class="ks-floating-card ks-price-card">
-
 
                             <div class="ks-floating-icon price-icon">
 
@@ -368,10 +896,9 @@
 
                             </div>
 
-
                             <div>
 
-                                <small>
+                                <small data-i18n="predictedPrice">
                                 Predicted Price
                             </small>
 
@@ -389,23 +916,17 @@
 
 
 
-                        <!-- =================================================
-                         RECOMMENDED CROP CARD
-                    ================================================= -->
+                        <!-- CROP -->
 
                         <div class="ks-floating-card ks-crop-card">
 
-
                             <div class="ks-floating-icon crop-icon">
-
                                 🌱
-
                             </div>
-
 
                             <div>
 
-                                <small>
+                                <small data-i18n="recommendedCrop">
                                 Recommended Crop
                             </small>
 
@@ -423,12 +944,9 @@
 
 
 
-                        <!-- =================================================
-                         MARKET CARD
-                    ================================================= -->
+                        <!-- MARKET -->
 
                         <div class="ks-floating-card ks-market-card">
-
 
                             <div class="ks-floating-icon market-icon">
 
@@ -436,14 +954,13 @@
 
                             </div>
 
-
                             <div>
 
-                                <small>
+                                <small data-i18n="marketTrend">
                                 Market Trend
                             </small>
 
-                                <strong>
+                                <strong data-i18n="growingDemand">
                                 Growing Demand
                             </strong>
 
@@ -453,27 +970,21 @@
 
 
 
-                        <!-- =================================================
-                         WEATHER CARD
-                    ================================================= -->
+                        <!-- WEATHER -->
 
                         <div class="ks-floating-card ks-weather-card">
 
-
                             <div class="ks-floating-icon weather-icon">
-
                                 ☀️
-
                             </div>
-
 
                             <div>
 
-                                <small>
+                                <small data-i18n="weatherInsight">
                                 Weather Insight
                             </small>
 
-                                <strong>
+                                <strong data-i18n="goodForRabi">
                                 Good for Rabi
                             </strong>
 
@@ -481,8 +992,471 @@
 
                         </div>
 
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+     ABOUT
+===================================================== -->
+
+    <section class="ks-info-section" id="about">
+
+        <div class="container">
+
+
+            <div class="ks-section-heading">
+
+                <span class="ks-section-badge">
+
+                <i class="bi bi-info-circle"></i>
+
+                <span data-i18n="aboutBadge">
+                    About KisanSetu
+                </span>
+
+                </span>
+
+
+                <h2 data-i18n="aboutTitle">
+                    Smart Farming Starts With Better Decisions
+                </h2>
+
+
+                <p data-i18n="aboutText">
+
+                    KisanSetu is a smart agriculture decision-support platform that helps farmers understand future market opportunities before they plant their crops.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="ks-about-grid">
+
+
+                <div class="ks-about-card">
+
+                    <div class="ks-about-icon">
+
+                        <i class="bi bi-graph-up-arrow"></i>
 
                     </div>
+
+                    <h3 data-i18n="aboutCard1Title">
+                        Future Market Insights
+                    </h3>
+
+                    <p data-i18n="aboutCard1Text">
+
+                        Analyze estimated future prices, supply, demand and market trends before making crop decisions.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="ks-about-card">
+
+                    <div class="ks-about-icon">
+
+                        <i class="bi bi-leaf-fill"></i>
+
+                    </div>
+
+                    <h3 data-i18n="aboutCard2Title">
+                        Smart Crop Selection
+                    </h3>
+
+                    <p data-i18n="aboutCard2Text">
+
+                        Get crop recommendations based on market opportunity, season and available agricultural information.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="ks-about-card">
+
+                    <div class="ks-about-icon">
+
+                        <i class="bi bi-diagram-3-fill"></i>
+
+                    </div>
+
+                    <h3 data-i18n="aboutCard3Title">
+                        Supply Chain Analysis
+                    </h3>
+
+                    <p data-i18n="aboutCard3Text">
+
+                        Understand production, market arrivals, demand, storage and transportation conditions.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+     HOW IT WORKS
+===================================================== -->
+
+    <section class="ks-info-section ks-light-section" id="how-it-works">
+
+        <div class="container">
+
+
+            <div class="ks-section-heading">
+
+                <span class="ks-section-badge">
+
+                <i class="bi bi-diagram-3"></i>
+
+                <span data-i18n="howBadge">
+                    How It Works
+                </span>
+
+                </span>
+
+
+                <h2 data-i18n="howTitle">
+                    Plan Before You Plant
+                </h2>
+
+
+                <p data-i18n="howText">
+
+                    KisanSetu analyzes multiple factors and helps farmers make informed crop decisions.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="ks-process-grid">
+
+
+                <!-- STEP 1 -->
+
+                <div class="ks-process-card">
+
+                    <div class="ks-step">
+                        01
+                    </div>
+
+                    <i class="bi bi-person-check-fill"></i>
+
+                    <h3 data-i18n="step1Title">
+                        Enter Farm Details
+                    </h3>
+
+                    <p data-i18n="step1Text">
+                        Provide your location, farm and crop information.
+                    </p>
+
+                </div>
+
+
+
+                <!-- STEP 2 -->
+
+                <div class="ks-process-card">
+
+                    <div class="ks-step">
+                        02
+                    </div>
+
+                    <i class="bi bi-bar-chart-line-fill"></i>
+
+                    <h3 data-i18n="step2Title">
+                        Analyze Market
+                    </h3>
+
+                    <p data-i18n="step2Text">
+                        The system analyzes estimated future supply, demand and price trends.
+                    </p>
+
+                </div>
+
+
+
+                <!-- STEP 3 -->
+
+                <div class="ks-process-card">
+
+                    <div class="ks-step">
+                        03
+                    </div>
+
+                    <i class="bi bi-stars"></i>
+
+                    <h3 data-i18n="step3Title">
+                        Get Recommendation
+                    </h3>
+
+                    <p data-i18n="step3Text">
+                        Receive suitable crop recommendations based on available data.
+                    </p>
+
+                </div>
+
+
+
+                <!-- STEP 4 -->
+
+                <div class="ks-process-card">
+
+                    <div class="ks-step">
+                        04
+                    </div>
+
+                    <i class="bi bi-check-circle-fill"></i>
+
+                    <h3 data-i18n="step4Title">
+                        Make Better Decisions
+                    </h3>
+
+                    <p data-i18n="step4Text">
+                        Plan your crop with better understanding of future market opportunities.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+     FEATURES
+===================================================== -->
+
+    <section class="ks-info-section" id="features">
+
+        <div class="container">
+
+
+            <div class="ks-section-heading">
+
+                <span class="ks-section-badge">
+
+                <i class="bi bi-grid-fill"></i>
+
+                <span data-i18n="featuresBadge">
+                    Features
+                </span>
+
+                </span>
+
+
+                <h2 data-i18n="featuresTitle">
+                    Everything Farmers Need
+                </h2>
+
+
+                <p data-i18n="featuresText">
+                    One platform for smarter agricultural planning.
+                </p>
+
+            </div>
+
+
+
+            <div class="ks-features-grid">
+
+
+                <!-- FEATURE 1 -->
+
+                <div class="ks-feature-card">
+
+                    <i class="bi bi-graph-up-arrow"></i>
+
+                    <h3 data-i18n="feature1">
+                        Market Price Prediction
+                    </h3>
+
+                    <p data-i18n="feature1Text">
+                        Estimated future crop prices and market trends.
+                    </p>
+
+                </div>
+
+
+
+                <!-- FEATURE 2 -->
+
+                <div class="ks-feature-card">
+
+                    <i class="bi bi-leaf-fill"></i>
+
+                    <h3 data-i18n="feature2">
+                        Crop Recommendation
+                    </h3>
+
+                    <p data-i18n="feature2Text">
+                        Discover crops with better future market opportunities.
+                    </p>
+
+                </div>
+
+
+
+                <!-- FEATURE 3 -->
+
+                <div class="ks-feature-card">
+
+                    <i class="bi bi-truck"></i>
+
+                    <h3 data-i18n="feature3">
+                        Supply Chain
+                    </h3>
+
+                    <p data-i18n="feature3Text">
+                        Analyze production, transportation, storage and demand.
+                    </p>
+
+                </div>
+
+
+
+                <!-- FEATURE 4 -->
+
+                <div class="ks-feature-card">
+
+                    <i class="bi bi-bank"></i>
+
+                    <h3 data-i18n="feature4">
+                        Government Schemes
+                    </h3>
+
+                    <p data-i18n="feature4Text">
+                        Find agriculture schemes and available support.
+                    </p>
+
+                </div>
+
+
+
+                <!-- FEATURE 5 -->
+
+                <div class="ks-feature-card">
+
+                    <i class="bi bi-cloud-lightning-fill"></i>
+
+                    <h3 data-i18n="feature5">
+                        Crop Loss Assistance
+                    </h3>
+
+                    <p data-i18n="feature5Text">
+                        Report crop damage and apply for eligible assistance.
+                    </p>
+
+                </div>
+
+
+
+                <!-- FEATURE 6 -->
+
+                <div class="ks-feature-card">
+
+                    <i class="bi bi-translate"></i>
+
+                    <h3 data-i18n="feature6">
+                        Multilingual Support
+                    </h3>
+
+                    <p data-i18n="feature6Text">
+                        Access important information in your preferred language.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+     CONTACT
+===================================================== -->
+
+    <section class="ks-contact-section" id="contact">
+
+        <div class="container">
+
+
+            <div class="ks-contact-box">
+
+
+                <div>
+
+                    <span class="ks-section-badge">
+
+                    <i class="bi bi-headset"></i>
+
+                    <span data-i18n="contactBadge">
+                        Contact Us
+                    </span>
+
+                    </span>
+
+
+                    <h2 data-i18n="contactTitle">
+                        Need Help With Your Farming Decision?
+                    </h2>
+
+
+                    <p data-i18n="contactText">
+
+                        Our platform is designed to make agricultural information simple and accessible for farmers.
+
+                    </p>
+
+                </div>
+
+
+
+                <div class="ks-contact-details">
+
+
+                    <a href="mailto:support@kisansetu.com">
+
+                        <i class="bi bi-envelope-fill"></i> support@kisansetu.com
+
+                    </a>
+
+
+                    <a href="tel:+919876543210">
+
+                        <i class="bi bi-telephone-fill"></i> +91 98765 43210
+
+                    </a>
 
                 </div>
 
@@ -500,8 +1474,8 @@
 
     <script>
         /* =====================================================
-               MOBILE MENU
-            ===================================================== */
+                           MOBILE MENU
+                        ===================================================== */
 
         const menuBtn =
             document.getElementById("menuBtn");
@@ -512,18 +1486,21 @@
 
         if (menuBtn && navLinks) {
 
-            menuBtn.addEventListener("click", function() {
+            menuBtn.addEventListener(
+                "click",
+                function() {
 
-                navLinks.classList.toggle("active");
+                    navLinks.classList.toggle("active");
 
-            });
+                }
+            );
 
         }
 
 
 
         /* =====================================================
-           LOGIN ROLE DROPDOWN
+           LOGIN DROPDOWN
         ===================================================== */
 
         const loginRoleBtn =
@@ -535,32 +1512,215 @@
 
         if (loginRoleBtn && loginOptions) {
 
-            loginRoleBtn.addEventListener("click", function(event) {
+            loginRoleBtn.addEventListener(
+                "click",
+                function(event) {
 
-                event.stopPropagation();
+                    event.stopPropagation();
 
-                loginOptions.classList.toggle("show");
-
-            });
-
-
-            /* Close dropdown when clicking outside */
-
-            document.addEventListener("click", function(event) {
-
-                if (!loginRoleBtn.contains(event.target) &&
-                    !loginOptions.contains(event.target)
-                ) {
-
-                    loginOptions.classList.remove("show");
+                    loginOptions.classList.toggle("show");
 
                 }
+            );
+
+
+            document.addEventListener(
+                "click",
+                function(event) {
+
+                    if (!loginRoleBtn.contains(event.target) &&
+                        !loginOptions.contains(event.target)
+                    ) {
+
+                        loginOptions.classList.remove("show");
+
+                    }
+
+                }
+            );
+
+        }
+
+
+
+        // Translations and language switching are handled centrally in js/language.js
+
+
+
+        /* =====================================================
+           NAVBAR SMOOTH SCROLL
+        ===================================================== */
+
+        document
+            .querySelectorAll(
+                '.ks-nav-links a[href^="#"]'
+            )
+            .forEach(function(link) {
+
+
+                link.addEventListener(
+                    "click",
+                    function(event) {
+
+
+                        const targetId =
+                            this.getAttribute(
+                                "href"
+                            );
+
+
+                        const target =
+                            document.querySelector(
+                                targetId
+                            );
+
+
+                        if (target) {
+
+                            event.preventDefault();
+
+
+                            target.scrollIntoView({
+
+                                behavior: "smooth",
+
+                                block: "start"
+
+                            });
+
+
+                            /* Close mobile menu */
+
+                            if (navLinks) {
+
+                                navLinks.classList.remove(
+                                    "active"
+                                );
+
+                            }
+
+                        }
+
+                    }
+                );
 
             });
 
-        }
-    </script>
 
+
+        /* =====================================================
+           ACTIVE NAVBAR TAB
+        ===================================================== */
+
+        const sections =
+            document.querySelectorAll(
+                "#home, #about, #how-it-works, #features, #contact"
+            );
+
+
+        const navItems =
+            document.querySelectorAll(
+                ".ks-nav-links a"
+            );
+
+
+        window.addEventListener(
+            "scroll",
+            function() {
+
+
+                let currentSection =
+                    "home";
+
+
+                sections.forEach(
+                    function(section) {
+
+
+                        const sectionTop =
+                            section.offsetTop - 180;
+
+
+                        if (
+                            window.scrollY >=
+                            sectionTop
+                        ) {
+
+                            currentSection =
+                                section.getAttribute(
+                                    "id"
+                                );
+
+                        }
+
+                    }
+                );
+
+
+                navItems.forEach(
+                    function(item) {
+
+
+                        item.classList.remove(
+                            "active"
+                        );
+
+
+                        const href =
+                            item.getAttribute(
+                                "href"
+                            );
+
+
+                        if (
+                            href ===
+                            "#" + currentSection
+                        ) {
+
+                            item.classList.add(
+                                "active"
+                            );
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+
+
+        /* =====================================================
+           CLOSE LOGIN DROPDOWN AFTER SELECTING ROLE
+        ===================================================== */
+
+        document
+            .querySelectorAll(
+                ".ks-role-option"
+            )
+            .forEach(function(option) {
+
+
+                option.addEventListener(
+                    "click",
+                    function() {
+
+
+                        if (loginOptions) {
+
+                            loginOptions.classList.remove(
+                                "show"
+                            );
+
+                        }
+
+                    }
+                );
+
+            });
+    </script>
+    <script src="js/language.js"></script>
 
 </body>
 

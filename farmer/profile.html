@@ -2,13 +2,10 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>My Profile | KisanSetu</title>
-
 
     <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -16,6 +13,11 @@
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Farmer Portal Common CSS -->
+    <link rel="stylesheet" href="../css/farmer-common.css">
 
     <style>
         * {
@@ -34,7 +36,7 @@
             color: inherit;
         }
         /* =====================================================
-           SIDEBAR / NAVBAR
+           SIDEBAR
         ===================================================== */
         
         .sidebar {
@@ -51,7 +53,7 @@
             overflow-y: auto;
             transition: 0.35s ease;
         }
-        /* ================= LOGO ================= */
+        /* LOGO */
         
         .brand {
             display: flex;
@@ -93,7 +95,7 @@
             color: #8a9c94;
             letter-spacing: 0.7px;
         }
-        /* ================= PROFILE MINI CARD ================= */
+        /* SIDEBAR PROFILE */
         
         .sidebar-profile {
             position: relative;
@@ -169,7 +171,7 @@
             background: #1fbd6e;
             box-shadow: 0 0 0 4px rgba(31, 189, 110, 0.10);
         }
-        /* ================= MENU TITLE ================= */
+        /* MENU */
         
         .menu-title {
             padding: 0 11px 9px;
@@ -179,7 +181,6 @@
             letter-spacing: 1.3px;
             font-weight: 700;
         }
-        /* ================= NAV LINKS ================= */
         
         .nav-link {
             position: relative;
@@ -228,7 +229,7 @@
             border-radius: 0 5px 5px 0;
             background: #20c978;
         }
-        /* ================= SUPPORT ================= */
+        /* SUPPORT */
         
         .support-box {
             margin-top: 20px;
@@ -280,7 +281,7 @@
             margin-left: 270px;
             padding: 24px 30px 40px;
         }
-        /* ================= TOP BAR ================= */
+        /* TOPBAR */
         
         .topbar {
             display: flex;
@@ -299,6 +300,7 @@
             font-size: 21px;
             box-shadow: 0 5px 20px rgba(40, 80, 60, 0.06);
             cursor: pointer;
+            display: none;
         }
         
         .page-title h2 {
@@ -312,6 +314,33 @@
             margin: 3px 0 0;
             font-size: 12px;
             color: #7d9087;
+        }
+        /* LANGUAGE */
+        
+        .language-box {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            background: white;
+            border: 1px solid #dfeae4;
+            padding: 8px 12px;
+            border-radius: 12px;
+            box-shadow: 0 5px 18px rgba(40, 80, 60, 0.05);
+        }
+        
+        .language-box i {
+            color: #159753;
+        }
+        
+        .language-box select {
+            border: none;
+            outline: none;
+            background: transparent;
+            color: #36574b;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
         }
         /* =====================================================
            PROFILE HEADER
@@ -360,7 +389,7 @@
             align-items: center;
             gap: 19px;
         }
-        /* ================= PROFILE PHOTO ================= */
+        /* PROFILE PHOTO */
         
         .photo-wrapper {
             position: relative;
@@ -476,9 +505,7 @@
             font-size: 17px;
             font-weight: 800;
         }
-        /* =====================================================
-           PERSONAL INFO
-        ===================================================== */
+        /* PERSONAL INFO */
         
         .info-grid {
             display: grid;
@@ -512,7 +539,7 @@
             color: #213e31;
             font-size: 13px;
         }
-        /* ================= AADHAAR ================= */
+        /* AADHAAR */
         
         .aadhaar-field {
             cursor: help;
@@ -530,9 +557,7 @@
             color: #a0aea8;
             font-size: 9px;
         }
-        /* =====================================================
-           FARM SUMMARY
-        ===================================================== */
+        /* FARM SUMMARY */
         
         .farm-stat {
             display: flex;
@@ -573,9 +598,7 @@
             font-size: 14px;
             color: #213e31;
         }
-        /* =====================================================
-           SECURITY
-        ===================================================== */
+        /* SECURITY */
         
         .security-box {
             margin-top: 18px;
@@ -601,9 +624,7 @@
             font-size: 10px;
             line-height: 1.5;
         }
-        /* =====================================================
-           EDIT FORM
-        ===================================================== */
+        /* EDIT FORM */
         
         .edit-form {
             display: none;
@@ -671,6 +692,12 @@
            MOBILE
         ===================================================== */
         
+        @media (max-width: 1100px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
         @media (max-width: 900px) {
             .sidebar {
                 transform: translateX(-100%);
@@ -682,8 +709,8 @@
                 margin-left: 0;
                 padding: 18px;
             }
-            .profile-grid {
-                grid-template-columns: 1fr;
+            .menu-btn {
+                display: block;
             }
         }
         
@@ -708,21 +735,24 @@
                 width: 28px;
                 height: 28px;
             }
+            .language-box {
+                padding: 7px;
+            }
+            .language-box select {
+                max-width: 75px;
+            }
         }
     </style>
 
 </head>
 
-
 <body>
-
 
     <!-- =====================================================
          SIDEBAR
     ===================================================== -->
 
     <aside class="sidebar" id="sidebar">
-
 
         <!-- LOGO -->
 
@@ -747,14 +777,13 @@
         </div>
 
 
-
         <!-- SIDEBAR PROFILE -->
 
         <div class="sidebar-profile">
 
             <div class="sidebar-profile-content">
 
-                <img id="sidebarPhoto" class="sidebar-photo" src="https://i.pravatar.cc/150?img=47" alt="Profile">
+                <img id="sidebarPhoto" class="sidebar-photo" src="../assets/images/farmer-profile.jpg" alt="Profile" onerror="this.src='https://ui-avatars.com/api/?name=Farmer&background=16a34a&color=fff'">
 
                 <div class="sidebar-profile-info">
 
@@ -762,13 +791,17 @@
                         Farmer
                     </strong>
 
-                    <small>
+                    <small data-i18n="kisanSetuFarmer">
                         KisanSetu Farmer
                     </small>
 
                     <div class="profile-status">
 
-                        <span class="status-dot"></span> Profile Active
+                        <span class="status-dot"></span>
+
+                        <span data-i18n="profileActive">
+                            Profile Active
+                        </span>
 
                     </div>
 
@@ -779,69 +812,107 @@
         </div>
 
 
-
         <!-- MENU -->
 
-        <div class="menu-title">
+        <div class="menu-title" data-i18n="farmerMenu">
             Farmer Menu
         </div>
 
 
         <a class="nav-link" href="dashboard.html">
 
-            <i class="bi bi-grid-1x2-fill"></i> Dashboard
+            <i class="bi bi-grid-1x2-fill"></i>
+
+            <span data-i18n="dashboard">
+                Dashboard
+            </span>
 
         </a>
 
 
         <a class="nav-link active" href="profile.html">
 
-            <i class="bi bi-person-fill"></i> My Profile
+            <i class="bi bi-person-fill"></i>
+
+            <span data-i18n="myProfile">
+                My Profile
+            </span>
 
         </a>
 
 
         <a class="nav-link" href="farm.html">
 
-            <i class="bi bi-tree-fill"></i> My Farm
+            <i class="bi bi-tree-fill"></i>
+
+            <span data-i18n="myFarm">
+                My Farm
+            </span>
 
         </a>
 
 
         <a class="nav-link" href="prediction.html">
 
-            <i class="bi bi-graph-up-arrow"></i> Market Prediction
+            <i class="bi bi-graph-up-arrow"></i>
+
+            <span data-i18n="marketPrediction">
+                Market Prediction
+            </span>
 
         </a>
 
 
         <a class="nav-link" href="recommendation.html">
 
-            <i class="bi bi-flower1"></i> Crop Recommendation
+            <i class="bi bi-flower1"></i>
+
+            <span data-i18n="cropRecommendation">
+                Crop Recommendation
+            </span>
 
         </a>
 
 
         <a class="nav-link" href="supply-chain.html">
 
-            <i class="bi bi-truck"></i> Supply Chain
+            <i class="bi bi-truck"></i>
+
+            <span data-i18n="supplyChain">
+                Supply Chain
+            </span>
 
         </a>
 
 
         <a class="nav-link" href="schemes.html">
 
-            <i class="bi bi-bank"></i> Government Schemes
+            <i class="bi bi-bank"></i>
+
+            <span data-i18n="governmentSchemes">
+                Government Schemes
+            </span>
 
         </a>
 
 
         <a class="nav-link" href="crop-loss.html">
 
-            <i class="bi bi-shield-exclamation"></i> Crop Loss
+            <i class="bi bi-shield-exclamation"></i>
+
+            <span data-i18n="cropLoss">
+                Crop Loss
+            </span>
 
         </a>
 
+        <a class="nav-link logout-btn" href="javascript:void(0)" onclick="logoutFarmer()" style="color: #dc3545;">
+
+            <i class="bi bi-box-arrow-right" style="color: #dc3545;"></i>
+
+            <span>Logout</span>
+
+        </a>
 
 
         <!-- SUPPORT -->
@@ -850,23 +921,25 @@
 
             <i class="bi bi-headset"></i>
 
-            <strong>
+            <strong data-i18n="needHelp">
                 Need Help?
             </strong>
 
-            <p>
+            <p data-i18n="supportText">
                 Contact our support team for any assistance.
             </p>
 
-            <button class="support-btn">
-                Get Support
+            <button class="support-btn" onclick="showSupport()">
+
+                <span data-i18n="getSupport">
+                    Get Support
+                </span>
+
             </button>
 
         </div>
 
-
     </aside>
-
 
 
     <!-- =====================================================
@@ -874,7 +947,6 @@
     ===================================================== -->
 
     <main class="main">
-
 
         <!-- TOPBAR -->
 
@@ -889,18 +961,107 @@
 
             <div class="page-title">
 
-                <h2>
+                <h2 data-i18n="myProfile">
                     My Profile
                 </h2>
 
-                <p>
+                <p data-i18n="profileSubtitle">
                     Manage your personal and farm information
                 </p>
 
             </div>
 
-        </div>
 
+            <div class="top-actions">
+
+                <!-- LANGUAGE -->
+
+                <div class="language-box">
+
+                    <i class="bi bi-globe2"></i>
+
+                    <select id="languageSelect" onchange="changeLanguage(this.value)">
+
+                        <option value="en">
+                            English
+                        </option>
+
+                        <option value="mr">
+                            मराठी
+                        </option>
+
+                        <option value="hi">
+                            हिन्दी
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- NOTIFICATION -->
+
+                <div class="notification-wrapper">
+                    <button class="icon-btn notification-btn" id="notificationBtn" title="Notifications" aria-label="Notifications" onclick="toggleNotifications(event)">
+                        <i class="bi bi-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="notification-header">
+                            <h6 data-i18n="notificationsTitle">Notifications</h6>
+                            <span class="badge-count">3 New</span>
+                        </div>
+                        <div class="notification-list">
+                            <div class="notification-item unread">
+                                <i class="bi bi-graph-up text-success"></i>
+                                <div>
+                                    <strong>Mandi Price Alert</strong>
+                                    <p>Onion prices increased by 8% in Nashik APMC today.</p>
+                                    <small>15m ago</small>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <i class="bi bi-cloud-sun text-warning"></i>
+                                <div>
+                                    <strong>Weather Advisory</strong>
+                                    <p>Moderate showers expected across Pune district in 48 hours.</p>
+                                    <small>2h ago</small>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <i class="bi bi-bank text-primary"></i>
+                                <div>
+                                    <strong>PM-KISAN Update</strong>
+                                    <p>Verify e-KYC status before upcoming installment release.</p>
+                                    <small>1d ago</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TOPBAR PROFILE PILL -->
+
+                <div class="profile" title="Current Profile">
+
+                    <img src="../assets/images/farmer-profile.jpg" class="topbar-photo" alt="Farmer" onerror="this.src='https://ui-avatars.com/api/?name=Farmer&background=16a34a&color=fff'">
+
+                    <div>
+
+                        <strong id="topbarFarmerName">
+                            Farmer
+                        </strong>
+
+                        <small data-i18n="farmer">
+                            Farmer
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
 
 
         <!-- =================================================
@@ -909,23 +1070,15 @@
 
         <section class="profile-header">
 
-
             <div class="profile-main">
-
 
                 <!-- PROFILE PHOTO -->
 
                 <div class="photo-wrapper">
 
-                    <img id="profilePhoto" class="profile-photo" src="https://i.pravatar.cc/150?img=47" alt="Farmer Profile">
-
-
-                    <!-- Hidden file input -->
+                    <img id="profilePhoto" class="profile-photo" src="../assets/images/farmer-profile.jpg" alt="Farmer Profile" onerror="this.src='https://ui-avatars.com/api/?name=Farmer&background=16a34a&color=fff'">
 
                     <input type="file" id="photoInput" accept="image/*">
-
-
-                    <!-- Camera button -->
 
                     <label for="photoInput" class="change-photo-btn" title="Change Profile Photo">
 
@@ -936,14 +1089,13 @@
                 </div>
 
 
-
                 <div>
 
                     <h1 id="profileFullName">
                         Farmer
                     </h1>
 
-                    <p>
+                    <p data-i18n="kisanSetuFarmer">
                         KisanSetu Farmer
                     </p>
 
@@ -962,20 +1114,19 @@
             </div>
 
 
-
             <!-- EDIT PROFILE -->
 
             <button class="edit-btn" onclick="toggleEdit()">
 
                 <i class="bi bi-pencil-square"></i>
 
-                Edit Profile
+                <span data-i18n="editProfile">
+                    Edit Profile
+                </span>
 
             </button>
 
-
         </section>
-
 
 
         <!-- =================================================
@@ -985,21 +1136,19 @@
         <section class="profile-grid">
 
 
-            <!-- ================= PERSONAL INFORMATION ================= -->
+            <!-- PERSONAL INFORMATION -->
 
             <div class="profile-card">
-
 
                 <div class="card-title">
 
                     <i class="bi bi-person-vcard-fill"></i>
 
-                    <h3>
+                    <h3 data-i18n="personalInformation">
                         Personal Information
                     </h3>
 
                 </div>
-
 
 
                 <div class="info-grid">
@@ -1009,7 +1158,7 @@
 
                     <div class="info-item">
 
-                        <small>
+                        <small data-i18n="fullName">
                             Full Name
                         </small>
 
@@ -1020,12 +1169,11 @@
                     </div>
 
 
-
                     <!-- MOBILE -->
 
                     <div class="info-item">
 
-                        <small>
+                        <small data-i18n="mobileNumber">
                             Mobile Number
                         </small>
 
@@ -1036,12 +1184,11 @@
                     </div>
 
 
-
                     <!-- AGE -->
 
                     <div class="info-item">
 
-                        <small>
+                        <small data-i18n="age">
                             Age
                         </small>
 
@@ -1052,12 +1199,11 @@
                     </div>
 
 
-
                     <!-- AADHAAR -->
 
                     <div class="info-item aadhaar-field" id="aadhaarField">
 
-                        <small>
+                        <small data-i18n="aadhaarNumber">
                             Aadhaar Number
                         </small>
 
@@ -1065,19 +1211,18 @@
                             XXXX XXXX XXXX
                         </strong>
 
-                        <span class="aadhaar-hint">
+                        <span class="aadhaar-hint" data-i18n="hoverToView">
                             Hover to view
                         </span>
 
                     </div>
 
 
-
                     <!-- DISTRICT -->
 
                     <div class="info-item">
 
-                        <small>
+                        <small data-i18n="district">
                             District
                         </small>
 
@@ -1088,12 +1233,11 @@
                     </div>
 
 
-
                     <!-- TALUKA -->
 
                     <div class="info-item">
 
-                        <small>
+                        <small data-i18n="taluka">
                             Taluka
                         </small>
 
@@ -1103,9 +1247,7 @@
 
                     </div>
 
-
                 </div>
-
 
 
                 <!-- =================================================
@@ -1117,49 +1259,46 @@
 
                     <div class="form-group">
 
-                        <label>
+                        <label data-i18n="fullName">
                             Full Name
                         </label>
 
-                        <input type="text" id="editName" placeholder="Enter full name">
+                        <input type="text" id="editName" placeholder="Enter full name" data-placeholder="enterFullName">
 
                     </div>
 
 
-
                     <div class="form-group">
 
-                        <label>
+                        <label data-i18n="mobileNumber">
                             Mobile Number
                         </label>
 
-                        <input type="tel" id="editMobile" maxlength="10" placeholder="Enter mobile number">
+                        <input type="tel" id="editMobile" maxlength="10" placeholder="Enter mobile number" data-placeholder="enterMobile">
 
                     </div>
 
 
-
                     <div class="form-group">
 
-                        <label>
+                        <label data-i18n="age">
                             Age
                         </label>
 
-                        <input type="number" id="editAge" min="18" max="100" placeholder="Enter age">
+                        <input type="number" id="editAge" min="18" max="100" placeholder="Enter age" data-placeholder="enterAge">
 
                     </div>
 
 
-
                     <div class="form-group">
 
-                        <label>
+                        <label data-i18n="district">
                             District
                         </label>
 
                         <select id="editDistrict">
 
-                            <option value="">
+                            <option value="" data-i18n="selectDistrict">
                                 Select District
                             </option>
 
@@ -1179,37 +1318,37 @@
                     </div>
 
 
-
                     <div class="form-group">
 
-                        <label>
+                        <label data-i18n="taluka">
                             Taluka
                         </label>
 
-                        <input type="text" id="editTaluka" placeholder="Enter taluka">
+                        <input type="text" id="editTaluka" placeholder="Enter taluka" data-placeholder="enterTaluka">
 
                     </div>
-
 
 
                     <button class="save-btn" onclick="saveProfile()">
 
                         <i class="bi bi-check2"></i>
 
-                        Save Changes
+                        <span data-i18n="saveChanges">
+                            Save Changes
+                        </span>
 
                     </button>
 
 
                     <button class="cancel-btn" onclick="toggleEdit()">
 
-                        Cancel
+                        <span data-i18n="cancel">
+                            Cancel
+                        </span>
 
                     </button>
 
-
                 </div>
-
 
 
                 <!-- SECURITY -->
@@ -1220,39 +1359,37 @@
 
                         <i class="bi bi-shield-lock-fill"></i>
 
-                        Your Information is Secure
+                        <span data-i18n="secureInformation">
+                            Your Information is Secure
+                        </span>
 
                     </strong>
 
-                    <p>
-
+                    <p data-i18n="securityText">
                         Your Aadhaar number is hidden by default. Hover over the Aadhaar field to view it. In the final application, sensitive information should be securely handled by the backend.
-
                     </p>
 
                 </div>
 
-
             </div>
 
 
-
-            <!-- ================= FARM SUMMARY ================= -->
+            <!-- FARM SUMMARY -->
 
             <div class="profile-card">
-
 
                 <div class="card-title">
 
                     <i class="bi bi-tree-fill"></i>
 
-                    <h3>
+                    <h3 data-i18n="farmSummary">
                         Farm Summary
                     </h3>
 
                 </div>
 
 
+                <!-- FARM AREA -->
 
                 <div class="farm-stat">
 
@@ -1264,7 +1401,7 @@
 
                     <div>
 
-                        <small>
+                        <small data-i18n="farmArea">
                             Farm Area
                         </small>
 
@@ -1277,6 +1414,7 @@
                 </div>
 
 
+                <!-- CURRENT CROP -->
 
                 <div class="farm-stat">
 
@@ -1288,11 +1426,11 @@
 
                     <div>
 
-                        <small>
+                        <small data-i18n="currentCrop">
                             Current Crop
                         </small>
 
-                        <strong>
+                        <strong data-i18n="onion">
                             Onion
                         </strong>
 
@@ -1301,6 +1439,7 @@
                 </div>
 
 
+                <!-- HARVEST -->
 
                 <div class="farm-stat">
 
@@ -1312,11 +1451,11 @@
 
                     <div>
 
-                        <small>
+                        <small data-i18n="harvest">
                             Harvest
                         </small>
 
-                        <strong>
+                        <strong data-i18n="in45Days">
                             In 45 Days
                         </strong>
 
@@ -1325,6 +1464,7 @@
                 </div>
 
 
+                <!-- MARKET OPPORTUNITY -->
 
                 <div class="farm-stat">
 
@@ -1336,18 +1476,17 @@
 
                     <div>
 
-                        <small>
+                        <small data-i18n="marketOpportunity">
                             Market Opportunity
                         </small>
 
-                        <strong>
+                        <strong data-i18n="high">
                             High
                         </strong>
 
                     </div>
 
                 </div>
-
 
 
                 <a href="farm.html" style="
@@ -1362,21 +1501,19 @@
                         font-weight:700;
                     ">
 
-                    View Farm Details
+                    <span data-i18n="viewFarmDetails">
+                        View Farm Details
+                    </span>
 
                     <i class="bi bi-arrow-right"></i>
 
                 </a>
 
-
             </div>
-
 
         </section>
 
-
     </main>
-
 
 
     <!-- =====================================================
@@ -1384,9 +1521,16 @@
     ===================================================== -->
 
     <script>
-        /* =================================================
-                   MOBILE SIDEBAR
-                ================================================= */
+        // Translations are managed centrally in js/language.js
+        var translations = window.KisanSetuTranslations || {};
+        function initializeLanguage() { 
+            translations = window.KisanSetuTranslations || {};
+        }
+
+
+        /* =====================================================
+           MOBILE SIDEBAR
+        ===================================================== */
 
         document
             .getElementById("menuBtn")
@@ -1399,90 +1543,77 @@
             };
 
 
-
-        /* =================================================
+        /* =====================================================
            LOAD PROFILE
-        ================================================= */
+        ===================================================== */
 
         function loadProfile() {
 
-
             const name =
-                localStorage.getItem("farmerName") || "Farmer";
-
+                localStorage.getItem("farmerName") ||
+                "Farmer";
 
             const mobile =
                 localStorage.getItem("farmerMobile") ||
                 "Not Available";
 
-
             const age =
                 localStorage.getItem("farmerAge") ||
                 "Not Available";
-
 
             const aadhaar =
                 localStorage.getItem("farmerAadhaar") ||
                 "";
 
-
             const district =
                 localStorage.getItem("farmerDistrict") ||
                 "Not Available";
-
 
             const taluka =
                 localStorage.getItem("farmerTaluka") ||
                 "Not Available";
 
-
             const savedPhoto =
-                localStorage.getItem("farmerProfilePhoto");
+                localStorage.getItem(
+                    "farmerProfilePhoto"
+                );
 
 
-
-            /* ================= NAME ================= */
+            /* NAME */
 
             document
                 .getElementById("profileFullName")
                 .textContent = name;
 
-
             document
                 .getElementById("fullName")
                 .textContent = name;
-
 
             document
                 .getElementById("sidebarName")
                 .textContent = name;
 
 
-
-            /* ================= OTHER DATA ================= */
+            /* OTHER DATA */
 
             document
                 .getElementById("mobile")
                 .textContent = mobile;
 
-
             document
                 .getElementById("age")
                 .textContent = age;
 
-
             document
                 .getElementById("district")
                 .textContent = district;
-
 
             document
                 .getElementById("taluka")
                 .textContent = taluka;
 
 
-
-            /* ================= LOCATION ================= */
+            /* LOCATION */
 
             document
                 .getElementById("profileLocation")
@@ -1490,16 +1621,15 @@
                 district + ", Maharashtra";
 
 
-
-            /* =================================================
-               AADHAAR MASK
-            ================================================= */
+            /* AADHAAR */
 
             const aadhaarElement =
                 document.getElementById("aadhaar");
 
-
-            if (aadhaar && aadhaar.length === 12) {
+            if (
+                aadhaar &&
+                aadhaar.length === 12
+            ) {
 
                 aadhaarElement.textContent =
                     "XXXX XXXX " +
@@ -1513,15 +1643,11 @@
             }
 
 
-
-            /* =================================================
-               EDIT FORM
-            ================================================= */
+            /* EDIT FORM */
 
             document
                 .getElementById("editName")
                 .value = name;
-
 
             document
                 .getElementById("editMobile")
@@ -1530,7 +1656,6 @@
                 mobile :
                 "";
 
-
             document
                 .getElementById("editAge")
                 .value =
@@ -1538,14 +1663,12 @@
                 age :
                 "";
 
-
             document
                 .getElementById("editDistrict")
                 .value =
                 district !== "Not Available" ?
                 district :
                 "";
-
 
             document
                 .getElementById("editTaluka")
@@ -1555,17 +1678,13 @@
                 "";
 
 
-
-            /* =================================================
-               PROFILE PHOTO
-            ================================================= */
+            /* PROFILE PHOTO */
 
             if (savedPhoto) {
 
                 document
                     .getElementById("profilePhoto")
                     .src = savedPhoto;
-
 
                 document
                     .getElementById("sidebarPhoto")
@@ -1576,17 +1695,19 @@
         }
 
 
-
-        /* =================================================
+        /* =====================================================
            AADHAAR HOVER
-        ================================================= */
+        ===================================================== */
 
         const aadhaarField =
-            document.getElementById("aadhaarField");
-
+            document.getElementById(
+                "aadhaarField"
+            );
 
         const aadhaarElement =
-            document.getElementById("aadhaar");
+            document.getElementById(
+                "aadhaar"
+            );
 
 
         aadhaarField.addEventListener(
@@ -1594,8 +1715,9 @@
             function() {
 
                 const aadhaar =
-                    localStorage.getItem("farmerAadhaar");
-
+                    localStorage.getItem(
+                        "farmerAadhaar"
+                    );
 
                 if (
                     aadhaar &&
@@ -1620,8 +1742,9 @@
             function() {
 
                 const aadhaar =
-                    localStorage.getItem("farmerAadhaar");
-
+                    localStorage.getItem(
+                        "farmerAadhaar"
+                    );
 
                 if (
                     aadhaar &&
@@ -1638,10 +1761,9 @@
         );
 
 
-
-        /* =================================================
+        /* =====================================================
            CHANGE PROFILE PHOTO
-        ================================================= */
+        ===================================================== */
 
         document
             .getElementById("photoInput")
@@ -1649,29 +1771,30 @@
                 "change",
                 function(event) {
 
-
                     const file =
                         event.target.files[0];
 
-
-                    if (!file) {
-                        return;
-                    }
+                    if (!file) return;
 
 
-                    /* Check image */
+                    /* IMAGE CHECK */
 
                     if (!file.type.startsWith("image/")) {
 
                         alert(
-                            "Please select an image file."
+                            translations[
+                                localStorage.getItem(
+                                    "kisanSetuLanguage"
+                                ) || "en"
+                            ].imageFile
                         );
 
                         return;
+
                     }
 
 
-                    /* File size */
+                    /* SIZE CHECK */
 
                     if (
                         file.size >
@@ -1679,10 +1802,15 @@
                     ) {
 
                         alert(
-                            "Please select an image smaller than 2 MB."
+                            translations[
+                                localStorage.getItem(
+                                    "kisanSetuLanguage"
+                                ) || "en"
+                            ].imageSize
                         );
 
                         return;
+
                     }
 
 
@@ -1693,30 +1821,25 @@
                     reader.onload =
                         function(e) {
 
-
                             const imageData =
                                 e.target.result;
 
-
-                            /* Main profile */
 
                             document
                                 .getElementById(
                                     "profilePhoto"
                                 )
-                                .src = imageData;
+                                .src =
+                                imageData;
 
-
-                            /* Sidebar profile */
 
                             document
                                 .getElementById(
                                     "sidebarPhoto"
                                 )
-                                .src = imageData;
+                                .src =
+                                imageData;
 
-
-                            /* Save */
 
                             localStorage.setItem(
                                 "farmerProfilePhoto",
@@ -1724,8 +1847,16 @@
                             );
 
 
+                            const lang =
+                                localStorage.getItem(
+                                    "kisanSetuLanguage"
+                                ) || "en";
+
+
                             alert(
-                                "Profile photo updated successfully!"
+                                translations[
+                                    lang
+                                ].photoUpdated
                             );
 
                         };
@@ -1737,29 +1868,27 @@
             );
 
 
-
-        /* =================================================
+        /* =====================================================
            EDIT PROFILE
-        ================================================= */
+        ===================================================== */
 
         function toggleEdit() {
 
             const form =
-                document.getElementById("editForm");
-
+                document.getElementById(
+                    "editForm"
+                );
 
             form.classList.toggle("show");
 
         }
 
 
-
-        /* =================================================
+        /* =====================================================
            SAVE PROFILE
-        ================================================= */
+        ===================================================== */
 
         function saveProfile() {
-
 
             const name =
                 document
@@ -1767,13 +1896,11 @@
                 .value
                 .trim();
 
-
             const mobile =
                 document
                 .getElementById("editMobile")
                 .value
                 .trim();
-
 
             const age =
                 document
@@ -1781,12 +1908,10 @@
                 .value
                 .trim();
 
-
             const district =
                 document
                 .getElementById("editDistrict")
                 .value;
-
 
             const taluka =
                 document
@@ -1795,8 +1920,16 @@
                 .trim();
 
 
+            const lang =
+                localStorage.getItem(
+                    "kisanSetuLanguage"
+                ) || "en";
 
-            /* ================= VALIDATION ================= */
+            const msg =
+                translations[lang];
+
+
+            /* VALIDATION */
 
             if (
                 name === "" ||
@@ -1806,24 +1939,18 @@
                 taluka === ""
             ) {
 
-                alert(
-                    "Please fill all the fields."
-                );
-
+                alert(msg.fillAllFields);
                 return;
-            }
 
+            }
 
 
             if (!/^[0-9]{10}$/.test(mobile)) {
 
-                alert(
-                    "Please enter a valid 10-digit mobile number."
-                );
-
+                alert(msg.validMobile);
                 return;
-            }
 
+            }
 
 
             if (
@@ -1831,40 +1958,33 @@
                 age > 100
             ) {
 
-                alert(
-                    "Age must be between 18 and 100."
-                );
-
+                alert(msg.validAge);
                 return;
+
             }
 
 
-
-            /* ================= SAVE ================= */
+            /* SAVE */
 
             localStorage.setItem(
                 "farmerName",
                 name
             );
 
-
             localStorage.setItem(
                 "farmerMobile",
                 mobile
             );
-
 
             localStorage.setItem(
                 "farmerAge",
                 age
             );
 
-
             localStorage.setItem(
                 "farmerDistrict",
                 district
             );
-
 
             localStorage.setItem(
                 "farmerTaluka",
@@ -1872,32 +1992,58 @@
             );
 
 
-
-            /* Reload UI */
+            /* UPDATE UI */
 
             loadProfile();
-
 
             document
                 .getElementById("editForm")
                 .classList.remove("show");
 
 
-            alert(
-                "Profile updated successfully!"
-            );
+            alert(msg.profileUpdated);
 
         }
 
 
+        /* =====================================================
+           SUPPORT
+        ===================================================== */
 
-        /* =================================================
+        function showSupport() {
+
+            const lang =
+                localStorage.getItem(
+                    "kisanSetuLanguage"
+                ) || "en";
+
+            const t = (window.KisanSetuTranslations && window.KisanSetuTranslations[lang]) || translations[lang];
+            if (t && t.supportMessage) {
+                alert(t.supportMessage);
+            } else {
+                alert("Need assistance? Contact KisanSetu farmer helpline at 1800-123-4567 or email support@kisansetu.in");
+            }
+
+        }
+
+
+        /* =====================================================
            INITIAL LOAD
-        ================================================= */
+        ===================================================== */
 
-        loadProfile();
+        document.addEventListener(
+            "DOMContentLoaded",
+            function() {
+
+                initializeLanguage();
+
+                loadProfile();
+
+            }
+        );
     </script>
-
+    <script src="../js/farmer-common.js"></script>
+    <script src="../js/language.js"></script>
 
 </body>
 

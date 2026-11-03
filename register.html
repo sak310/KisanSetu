@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | KisanSetu</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Login & Auth CSS -->
+    <link rel="stylesheet" href="css/login.css">
+
+    <style>
+        .register-card {
+            max-width: 540px;
+            width: 100%;
+            padding: 36px 32px;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 16px 45px rgba(25, 135, 84, 0.08);
+            margin: 20px auto;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .register-card {
+                padding: 24px 18px;
+            }
+        }
+
+        .alert-msg {
+            display: none;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+        .alert-error {
+            background: #ffebe9;
+            color: #cf222e;
+            border: 1px solid #ff8182;
+        }
+        .alert-success {
+            background: #dafbe1;
+            color: #116329;
+            border: 1px solid #4ac26b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-page">
+
+        <!-- Top Actions: Language & Notification -->
+        <div style="position: absolute; top: 20px; right: 24px; z-index: 100; display: flex; align-items: center; gap: 12px;">
+            <div class="notification-wrapper" style="position: relative;">
+                <button class="icon-btn notification-btn" id="notificationBtn" title="Notifications" aria-label="Notifications" onclick="toggleNotifications(event)" style="width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(25,135,84,0.3); background: rgba(255,255,255,0.92); display: flex; align-items: center; justify-content: center; color: #166534; cursor: pointer; position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+                    <i class="bi bi-bell"></i>
+                    <span class="notification-badge" style="position: absolute; top: -3px; right: -3px; width: 17px; height: 17px; background: #e11d48; color: #fff; font-size: 10px; font-weight: 700; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2px solid #fff;">3</span>
+                </button>
+                <div class="notification-dropdown" id="notificationDropdown" style="display: none; position: absolute; right: 0; top: calc(100% + 10px); width: 300px; background: #fff; border: 1px solid #dcece1; border-radius: 16px; box-shadow: 0 15px 35px rgba(20,70,45,0.15); z-index: 1100; overflow: hidden; text-align: left;">
+                    <div style="display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid #eaf3ed; background: #f7fcf9;">
+                        <h6 style="margin: 0; font-size: 13.5px; font-weight: 700; color: #173b2b;" data-i18n="notificationsTitle">Notifications</h6>
+                        <span style="font-size: 11px; font-weight: 700; background: #eaf7ef; color: #16a34a; padding: 3px 8px; border-radius: 10px;">3 New</span>
+                    </div>
+                    <div style="max-height: 250px; overflow-y: auto;">
+                        <div style="padding: 12px 16px; border-bottom: 1px solid #f2f7f4; background: #f0faf3;">
+                            <strong style="display: block; font-size: 12px; color: #1a3c2c;">Mandi Price Alert</strong>
+                            <p style="margin: 0 0 2px; font-size: 11px; color: #556c60;">Onion prices increased by 8% in Nashik APMC today.</p>
+                            <small style="font-size: 10px; color: #8c9e94;">15m ago</small>
+                        </div>
+                        <div style="padding: 12px 16px; border-bottom: 1px solid #f2f7f4; background: #f0faf3;">
+                            <strong style="display: block; font-size: 12px; color: #1a3c2c;">Weather Advisory</strong>
+                            <p style="margin: 0 0 2px; font-size: 11px; color: #556c60;">Moderate showers expected across Pune district in 48 hours.</p>
+                            <small style="font-size: 10px; color: #8c9e94;">2h ago</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <select id="languageSelect" class="form-select" onchange="changeLanguage(this.value)" style="background: rgba(255,255,255,0.92); border: 1px solid rgba(25,135,84,0.3); border-radius: 20px; padding: 6px 14px; font-weight: 600; color: #123b2c; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
+                <option value="en">English</option>
+                <option value="mr">मराठी</option>
+                <option value="hi">हिन्दी</option>
+            </select>
+        </div>
+
+        <!-- ================= LEFT SIDE ================= -->
+        <section class="login-left">
+
+            <!-- Back to Home -->
+            <a href="index.html" class="back-home">
+                <i class="bi bi-arrow-left"></i>
+                <span data-i18n="backHome">Back to Home</span>
+            </a>
+
+            <!-- Nature Background -->
+            <div class="farm-background">
+                <img src="assets/images/Dreamy Sunrise Fields with Farmer.png" alt="Farm Background">
+            </div>
+
+            <!-- Background Overlay -->
+            <div class="farm-overlay"></div>
+
+            <!-- LEFT CONTENT -->
+            <div class="left-content">
+
+                <!-- Logo -->
+                <div class="brand">
+                    <div class="brand-icon">
+                        <i class="bi bi-leaf-fill"></i>
+                    </div>
+                    <span>
+                        Kisan<span class="green-text">Setu</span>
+                    </span>
+                </div>
+
+                <!-- Main Heading -->
+                <h1 class="main-title">
+                    <span data-i18n="planBefore">Plan Before</span>
+                    <br>
+                    <span data-i18n="youPlant">You Plant.</span>
+                </h1>
+
+                <!-- Description -->
+                <p class="main-description" data-i18n="smartDecision">
+                    Smart decisions today for a better harvest tomorrow.
+                </p>
+
+                <!-- Feature Pills -->
+                <div class="feature-box">
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="bi bi-leaf"></i>
+                        </div>
+                        <span>
+                            <span data-i18n="crop">Crop</span><br>
+                            <span data-i18n="recommendations">Recommendations</span>
+                        </span>
+                    </div>
+
+                    <div class="feature-line"></div>
+
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="bi bi-bar-chart-line"></i>
+                        </div>
+                        <span>
+                            <span data-i18n="market">Market</span><br>
+                            <span data-i18n="insights">Insights</span>
+                        </span>
+                    </div>
+
+                    <div class="feature-line"></div>
+
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="bi bi-cloud-sun"></i>
+                        </div>
+                        <span>
+                            <span data-i18n="weather">Weather</span><br>
+                            <span data-i18n="updates">Updates</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Farmer Image -->
+                <div class="farmer-image">
+                    <img src="assets/images/farmer-hero.png" alt="Farmer">
+                </div>
+
+                <!-- Bottom Message -->
+                <div class="bottom-message">
+                    <div class="bottom-icon">
+                        <i class="bi bi-flower1"></i>
+                    </div>
+                    <p data-i18n="empoweringFarmers">
+                        Empowering farmers with future market insights, crop recommendations and smarter planning.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= RIGHT SIDE ================= -->
+        <section class="login-right" style="overflow-y: auto; padding: 40px 16px;">
+
+            <div class="register-card">
+
+                <!-- Welcome -->
+                <div class="welcome-text" style="margin-bottom: 22px;">
+                    <span class="welcome-badge">
+                        <i class="bi bi-person-plus-fill"></i>
+                        <span data-i18n="createAccount">Create Account</span>
+                    </span>
+
+                    <h1>Join KisanSetu 🌱</h1>
+                    <p>Enter your details to create your agriculture account.</p>
+                </div>
+
+                <div id="registerAlert" class="alert-msg"></div>
+
+                <!-- Registration Form -->
+                <form id="registerForm">
+
+                    <!-- Full Name & Username -->
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="regFullName" data-i18n="fullName">Full Name</label>
+                            <div class="input-box">
+                                <i class="bi bi-person"></i>
+                                <input type="text" id="regFullName" name="full_name" placeholder="Enter full name" required autocomplete="name">
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="regUsername" data-i18n="username">Username</label>
+                            <div class="input-box">
+                                <i class="bi bi-at"></i>
+                                <input type="text" id="regUsername" name="username" placeholder="Choose a username" required autocomplete="username">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Role & Mobile -->
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="regRole" data-i18n="role">Account Role</label>
+                            <div class="input-box">
+                                <i class="bi bi-person-badge"></i>
+                                <select id="regRole" name="role" required>
+                                    <option value="farmer">Farmer (शेतकरी)</option>
+                                    <option value="vendor">Vendor / Trader (विक्रेता)</option>
+                                    <option value="government">Government Official (प्रशासकीय अधिकारी)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="regMobile" data-i18n="mobileNumber">Mobile Number</label>
+                            <div class="input-box">
+                                <i class="bi bi-phone"></i>
+                                <input type="tel" id="regMobile" name="mobile" placeholder="10-digit mobile" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" required autocomplete="tel">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- District & Taluka -->
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="regDistrict" data-i18n="district">District</label>
+                            <div class="input-box">
+                                <i class="bi bi-geo-alt"></i>
+                                <select id="regDistrict" name="district" required>
+                                    <option value="" data-i18n="selectDistrict">Select District</option>
+                                    <option value="Pune">Pune</option>
+                                    <option value="Nashik">Nashik</option>
+                                    <option value="Ahmednagar">Ahmednagar</option>
+                                    <option value="Solapur">Solapur</option>
+                                    <option value="Satara">Satara</option>
+                                    <option value="Sangli">Sangli</option>
+                                    <option value="Kolhapur">Kolhapur</option>
+                                    <option value="Latur">Latur</option>
+                                    <option value="Nagpur">Nagpur</option>
+                                    <option value="Amravati">Amravati</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="regTaluka" data-i18n="taluka">Taluka</label>
+                            <div class="input-box">
+                                <i class="bi bi-geo"></i>
+                                <input type="text" id="regTaluka" name="taluka" placeholder="Enter taluka" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Village -->
+                    <div class="input-group">
+                        <label for="regVillage" data-i18n="village">Village</label>
+                        <div class="input-box">
+                            <i class="bi bi-house"></i>
+                            <input type="text" id="regVillage" name="village" placeholder="Enter your village" required>
+                        </div>
+                    </div>
+
+                    <!-- Password & Confirm Password -->
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="regPassword" data-i18n="password">Password</label>
+                            <div class="input-box">
+                                <i class="bi bi-lock"></i>
+                                <input type="password" id="regPassword" name="password" placeholder="Min. 6 chars" required autocomplete="new-password">
+                                <button type="button" class="password-toggle" onclick="togglePassword('regPassword', this)">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="regConfirmPassword" data-i18n="confirmPassword">Confirm Password</label>
+                            <div class="input-box">
+                                <i class="bi bi-lock-fill"></i>
+                                <input type="password" id="regConfirmPassword" name="confirm_password" placeholder="Re-enter password" required autocomplete="new-password">
+                                <button type="button" class="password-toggle" onclick="togglePassword('regConfirmPassword', this)">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="login-submit" style="margin-top: 10px;">
+                        <span data-i18n="createAccount">Create Account</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </button>
+
+                </form>
+
+                <!-- Already have account -->
+                <div class="signup-text">
+                    <span data-i18n="alreadyHaveAccount">Already have an account?</span>
+                    <a href="farmer-login.html" data-i18n="login">Login</a>
+                </div>
+
+                <!-- Back Home -->
+                <a href="index.html" class="back-home">
+                    <i class="bi bi-arrow-left"></i>
+                    <span data-i18n="backHome">Back to Home</span>
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/language.js"></script>
+    <script>
+        function togglePassword(inputId, button) {
+            const passwordInput = document.getElementById(inputId);
+            const icon = button.querySelector("i");
+            if (!passwordInput) return;
+            if (passwordInput.type === "password") {
+                passwordInput.type = "text";
+                icon.classList.remove("bi-eye");
+                icon.classList.add("bi-eye-slash");
+            } else {
+                passwordInput.type = "password";
+                icon.classList.remove("bi-eye-slash");
+                icon.classList.add("bi-eye");
+            }
+        }
+
+        // Check query param ?role=
+        const urlParams = new URLSearchParams(window.location.search);
+        const preselectedRole = urlParams.get("role");
+        if (preselectedRole && document.getElementById("regRole")) {
+            document.getElementById("regRole").value = preselectedRole;
+        }
+
+        // Form Submit
+        document.getElementById("registerForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const alertBox = document.getElementById("registerAlert");
+            function showAlert(msg, isError) {
+                alertBox.textContent = msg;
+                alertBox.className = "alert-msg " + (isError ? "alert-error" : "alert-success");
+                alertBox.style.display = "block";
+            }
+
+            const fullName = document.getElementById("regFullName").value.trim();
+            const username = document.getElementById("regUsername").value.trim();
+            const role = document.getElementById("regRole").value;
+            const mobile = document.getElementById("regMobile").value.trim();
+            const district = document.getElementById("regDistrict").value;
+            const taluka = document.getElementById("regTaluka").value.trim();
+            const village = document.getElementById("regVillage").value.trim();
+            const password = document.getElementById("regPassword").value;
+            const confirmPassword = document.getElementById("regConfirmPassword").value;
+
+            // Validations
+            if (!fullName || !username || !mobile || !district || !taluka || !village || !password || !confirmPassword) {
+                showAlert("Please fill in all required fields.", true);
+                return;
+            }
+
+            if (username.length < 3) {
+                showAlert("Username must be at least 3 characters long.", true);
+                return;
+            }
+
+            if (!/^[0-9]{10}$/.test(mobile)) {
+                showAlert("Please enter a valid 10-digit mobile number.", true);
+                return;
+            }
+
+            if (password.length < 6) {
+                showAlert("Password must be at least 6 characters long.", true);
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showAlert("Passwords do not match. Please check again.", true);
+                return;
+            }
+
+            // Save in demo registry (Prepares for future Spring Boot POST /api/v1/auth/register)
+            try {
+                let users = JSON.parse(localStorage.getItem("kisanSetu_registered_users") || "{}");
+                if (users[username.toLowerCase()]) {
+                    showAlert("This username is already taken. Please choose another.", true);
+                    return;
+                }
+
+                users[username.toLowerCase()] = {
+                    username: username,
+                    fullName: fullName,
+                    role: role,
+                    mobile: mobile,
+                    district: district,
+                    taluka: taluka,
+                    village: village,
+                    password: password
+                };
+
+                localStorage.setItem("kisanSetu_registered_users", JSON.stringify(users));
+
+                showAlert("Account created successfully! Redirecting to login...", false);
+
+                setTimeout(function() {
+                    if (role === "vendor") {
+                        window.location.href = "vendor-login.html";
+                    } else if (role === "government") {
+                        window.location.href = "government.html";
+                    } else {
+                        window.location.href = "farmer-login.html";
+                    }
+                }, 1000);
+
+            } catch (err) {
+                showAlert("Account created for demo! Redirecting to login...", false);
+                setTimeout(function() {
+                    window.location.href = "farmer-login.html";
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+
+</html>
+

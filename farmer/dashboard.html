@@ -13,9 +13,11 @@
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
+    <!-- Common Farmer CSS -->
+    <link rel="stylesheet" href="../css/farmer-common.css">
+
     <!-- Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 
     <style>
         * {
@@ -47,7 +49,6 @@
             z-index: 1000;
             overflow-y: auto;
         }
-        /* LOGO */
         
         .brand {
             display: flex;
@@ -65,7 +66,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient( 135deg, #20cf79, #079150);
+            background: linear-gradient(135deg, #20cf79, #079150);
             color: white;
             font-size: 25px;
         }
@@ -73,7 +74,6 @@
         .brand span span {
             color: #19a463;
         }
-        /* MENU */
         
         .menu-title {
             padding: 0 12px 10px;
@@ -110,7 +110,7 @@
         }
         
         .nav-link.active {
-            background: linear-gradient( 135deg, #20bd74, #25ad6d);
+            background: linear-gradient(135deg, #20bd74, #25ad6d);
             color: white;
             box-shadow: 0 9px 22px rgba(25, 164, 99, 0.22);
         }
@@ -120,7 +120,7 @@
             margin-top: 25px;
             padding: 20px;
             border-radius: 18px;
-            background: linear-gradient( 145deg, #e8f8ed, #d9f3e3);
+            background: linear-gradient(145deg, #e8f8ed, #d9f3e3);
         }
         
         .support-box i {
@@ -213,6 +213,34 @@
             font-size: 20px;
             color: #527068;
         }
+        /* LANGUAGE */
+        
+        .language-box {
+            height: 46px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 0 11px;
+            background: white;
+            border: 1px solid #e4eee9;
+            border-radius: 14px;
+            color: #527068;
+        }
+        
+        .language-box i {
+            font-size: 17px;
+            color: #159447;
+        }
+        
+        .language-box select {
+            border: 0;
+            outline: 0;
+            background: transparent;
+            color: #315347;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
         /* PROFILE */
         
         .profile {
@@ -302,7 +330,6 @@
             gap: 13px;
             box-shadow: 0 7px 25px rgba(40, 80, 60, 0.05);
         }
-        /* ICON BOX */
         
         .stat-icon {
             flex: 0 0 52px;
@@ -314,7 +341,6 @@
             justify-content: center;
             flex-shrink: 0;
         }
-        /* IMPORTANT ICON FIX */
         
         .stat-icon i {
             display: inline-block;
@@ -610,6 +636,12 @@
         }
         
         @media (max-width: 600px) {
+            .language-box select {
+                width: 70px;
+            }
+            .top-actions {
+                gap: 7px;
+            }
             .topbar {
                 flex-wrap: wrap;
             }
@@ -648,73 +680,84 @@
     </style>
 </head>
 
-
 <body>
-
 
     <!-- ================= SIDEBAR ================= -->
 
     <aside class="sidebar" id="sidebar">
 
-        <!-- LOGO -->
-
-        <div class="brand">
-
+        <a href="dashboard.html" class="brand" style="text-decoration:none; color:inherit;">
             <div class="brand-icon">
                 <i class="bi bi-leaf-fill"></i>
             </div>
-
             <span>
                 Kisan<span>Setu</span>
             </span>
+        </a>
 
+        <!-- Sidebar Farmer Profile -->
+        <div class="sidebar-profile">
+            <img src="../assets/images/farmer-profile.jpg" onerror="this.src='../assets/images/farmer.jpg'" class="sidebar-photo" alt="Farmer">
+            <div class="sidebar-profile-info">
+                <strong id="sidebarName">Ramesh Patil</strong>
+                <small data-i18n="farmer">Farmer</small>
+                <div class="online-indicator">
+                    <span class="dot"></span>
+                    <span data-i18n="online">Online</span>
+                </div>
+            </div>
         </div>
 
-
-        <div class="menu-title">
+        <div class="menu-title" data-i18n="farmerMenu">
             Farmer Menu
         </div>
 
-
-        <a class="nav-link active" href="#">
-            <i class="bi bi-house-door-fill"></i> Dashboard
+        <a class="nav-link active" href="dashboard.html">
+            <i class="bi bi-grid-1x2-fill"></i>
+            <span data-i18n="dashboard">Dashboard</span>
         </a>
-
 
         <a class="nav-link" href="profile.html">
-            <i class="bi bi-person-fill"></i> My Profile
+            <i class="bi bi-person-fill"></i>
+            <span data-i18n="profile">My Profile</span>
         </a>
-
 
         <a class="nav-link" href="farm.html">
-            <i class="bi bi-tree-fill"></i> My Farm
+            <i class="bi bi-house-fill"></i>
+            <span data-i18n="farm">My Farm</span>
         </a>
-
 
         <a class="nav-link" href="prediction.html">
-            <i class="bi bi-graph-up-arrow"></i> Market Prediction
+            <i class="bi bi-graph-up-arrow"></i>
+            <span data-i18n="prediction">Market Prediction</span>
         </a>
-
 
         <a class="nav-link" href="recommendation.html">
-            <i class="bi bi-flower1"></i> Crop Recommendation
+            <i class="bi bi-stars"></i>
+            <span data-i18n="recommendation">Crop Recommendation</span>
         </a>
-
 
         <a class="nav-link" href="supply-chain.html">
-            <i class="bi bi-truck"></i> Supply Chain
+            <i class="bi bi-diagram-3-fill"></i>
+            <span data-i18n="supplyChain">Supply Chain</span>
         </a>
-
 
         <a class="nav-link" href="schemes.html">
-            <i class="bi bi-bank"></i> Government Schemes
+            <i class="bi bi-bank2"></i>
+            <span data-i18n="schemes">Government Schemes</span>
         </a>
-
 
         <a class="nav-link" href="crop-loss.html">
-            <i class="bi bi-shield-exclamation"></i> Crop Loss
+            <i class="bi bi-shield-exclamation"></i>
+            <span data-i18n="cropLoss">Crop Loss</span>
         </a>
 
+        <div style="margin: 14px 0; border-top: 1px solid #e1eee7;"></div>
+
+        <a class="nav-link logout-btn" href="#" onclick="logoutFarmer(); return false;">
+            <i class="bi bi-box-arrow-right"></i>
+            <span data-i18n="logout">Logout</span>
+        </a>
 
         <!-- SUPPORT -->
 
@@ -722,15 +765,15 @@
 
             <i class="bi bi-headset"></i>
 
-            <strong>
+            <strong data-i18n="needHelp">
                 Need Help?
             </strong>
 
-            <p>
+            <p data-i18n="supportText">
                 Contact our support team for any assistance.
             </p>
 
-            <button class="support-btn">
+            <button class="support-btn" data-i18n="getSupport" onclick="alert('Support hotline: 1800-123-KISAN. Our advisors are available Mon-Sat 9AM-6PM.');">
                 Get Support
             </button>
 
@@ -739,11 +782,9 @@
     </aside>
 
 
-
     <!-- ================= MAIN ================= -->
 
     <main class="main">
-
 
         <!-- TOPBAR -->
 
@@ -753,26 +794,86 @@
                 <i class="bi bi-list"></i>
             </button>
 
-
             <div class="search">
 
                 <i class="bi bi-search"></i>
 
-                <input type="text" placeholder="Search anything...">
+                <input type="text" placeholder="Search anything..." data-i18n-placeholder="searchAnything">
 
             </div>
 
-
             <div class="top-actions">
 
-                <button class="icon-btn">
-                    <i class="bi bi-bell"></i>
-                </button>
+                <!-- LANGUAGE -->
 
+                <div class="language-box">
 
-                <div class="profile">
+                    <i class="bi bi-globe2"></i>
 
-                    <img src="https://i.pravatar.cc/100?img=47" alt="Farmer">
+                    <select id="languageSelect" onchange="changeLanguage(this.value)">
+
+                        <option value="en">
+                            English
+                        </option>
+
+                        <option value="mr">
+                            मराठी
+                        </option>
+
+                        <option value="hi">
+                            हिन्दी
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- NOTIFICATION -->
+
+                <div class="notification-wrapper">
+                    <button class="icon-btn notification-btn" id="notificationBtn" title="Notifications" aria-label="Notifications" onclick="toggleNotifications(event)">
+                        <i class="bi bi-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="notification-header">
+                            <h6 data-i18n="notificationsTitle">Notifications</h6>
+                            <span class="badge-count">3 New</span>
+                        </div>
+                        <div class="notification-list">
+                            <div class="notification-item unread">
+                                <i class="bi bi-graph-up text-success"></i>
+                                <div>
+                                    <strong>Mandi Price Alert</strong>
+                                    <p>Onion prices increased by 8% in Nashik APMC today.</p>
+                                    <small>15m ago</small>
+                                </div>
+                            </div>
+                            <div class="notification-item unread">
+                                <i class="bi bi-cloud-sun text-warning"></i>
+                                <div>
+                                    <strong>Weather Advisory</strong>
+                                    <p>Moderate showers expected across Pune district in 48 hours.</p>
+                                    <small>2h ago</small>
+                                </div>
+                            </div>
+                            <div class="notification-item">
+                                <i class="bi bi-bank text-primary"></i>
+                                <div>
+                                    <strong>PM-KISAN Update</strong>
+                                    <p>Verify e-KYC status before upcoming installment release.</p>
+                                    <small>1d ago</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROFILE -->
+
+                <div class="profile" onclick="window.location.href='profile.html';" style="cursor: pointer;">
+
+                    <img src="../assets/images/farmer-profile.jpg" onerror="this.src='../assets/images/farmer.jpg'" class="topbar-photo" alt="Farmer">
 
                     <div>
 
@@ -780,20 +881,19 @@
                             Farmer
                         </strong>
 
-                        <small>
+                        <small data-i18n="farmer">
                             Farmer
                         </small>
 
                     </div>
 
-                    <i class="bi bi-chevron-down"></i>
+                    <i class="bi bi-chevron-right" style="font-size: 11px; margin-left: 4px; color: #8fa097;"></i>
 
                 </div>
 
             </div>
 
         </div>
-
 
 
         <!-- ================= HERO ================= -->
@@ -803,9 +903,10 @@
             <div class="hero-content">
 
                 <p class="hero-welcome">
-                    Welcome back,
+                    <span data-i18n="welcomeBack">
+                        Welcome back,
+                    </span>
                 </p>
-
 
                 <h1>
                     <span id="farmerNameDisplay">
@@ -813,20 +914,30 @@
                     </span>! 👋
                 </h1>
 
-
                 <p style="margin-bottom:8px;">
-                    Smart Farming • Better Decisions • Better Future
+
+                    <span data-i18n="smartTagline">
+                        Smart Farming • Better Decisions • Better Future
+                    </span>
+
                 </p>
 
-
                 <h1 style="margin-top:10px;">
-                    Plan Before
-                    <span>You Plant.</span> 🌿
+
+                    <span data-i18n="planBefore">
+                        Plan Before
+                    </span>
+
+                    <span data-i18n="youPlant">
+                        You Plant.
+                    </span> 🌿
+
                 </h1>
 
+                <p data-i18n="heroText">
 
-                <p>
                     Get market insights, crop recommendations and weather updates to make smarter farming decisions.
+
                 </p>
 
             </div>
@@ -834,26 +945,21 @@
         </section>
 
 
-
         <!-- ================= STAT CARDS ================= -->
 
         <section class="stats">
-
 
             <!-- FARM AREA -->
 
             <div class="stat-card">
 
                 <div class="stat-icon green">
-
                     <i class="bi bi-tree-fill"></i>
-
                 </div>
-
 
                 <div>
 
-                    <small>
+                    <small data-i18n="farmArea">
                         My Farm Area
                     </small>
 
@@ -870,21 +976,17 @@
             </div>
 
 
-
             <!-- CURRENT CROP -->
 
             <div class="stat-card">
 
                 <div class="stat-icon blue">
-
                     <i class="bi bi-basket-fill"></i>
-
                 </div>
-
 
                 <div>
 
-                    <small>
+                    <small data-i18n="currentCrop">
                         Current Crop
                     </small>
 
@@ -892,7 +994,7 @@
                         Onion
                     </h3>
 
-                    <p style="color:#6e7e77;">
+                    <p style="color:#6e7e77;" data-i18n="harvest45">
                         Harvest in 45 days
                     </p>
 
@@ -901,21 +1003,17 @@
             </div>
 
 
-
             <!-- EXPECTED PRICE -->
 
             <div class="stat-card">
 
                 <div class="stat-icon yellow">
-
                     <i class="bi bi-currency-rupee"></i>
-
                 </div>
-
 
                 <div>
 
-                    <small>
+                    <small data-i18n="expectedPrice">
                         Expected Price
                     </small>
 
@@ -932,21 +1030,17 @@
             </div>
 
 
-
             <!-- MARKET OPPORTUNITY -->
 
             <div class="stat-card">
 
                 <div class="stat-icon purple">
-
                     <i class="bi bi-bar-chart-fill"></i>
-
                 </div>
-
 
                 <div>
 
-                    <small>
+                    <small data-i18n="marketOpportunity">
                         Market Opportunity
                     </small>
 
@@ -954,7 +1048,7 @@
                         High
                     </h3>
 
-                    <p style="color:#7951bd;">
+                    <p style="color:#7951bd;" data-i18n="goodDemand">
                         Good demand expected
                     </p>
 
@@ -962,15 +1056,12 @@
 
             </div>
 
-
         </section>
-
 
 
         <!-- ================= MARKET + WEATHER ================= -->
 
         <section class="grid">
-
 
             <!-- MARKET PRICE -->
 
@@ -980,10 +1071,13 @@
 
                     <h3>
 
-                        <i class="bi bi-bar-chart-fill"></i> Market Price Trend
+                        <i class="bi bi-bar-chart-fill"></i>
+
+                        <span data-i18n="marketTrend">
+                            Market Price Trend
+                        </span>
 
                     </h3>
-
 
                     <select class="select">
 
@@ -1007,12 +1101,10 @@
 
                 </div>
 
-
                 <canvas id="priceChart" height="105">
                 </canvas>
 
             </div>
-
 
 
             <!-- WEATHER -->
@@ -1025,10 +1117,13 @@
                         margin:0;
                         font-size:16px;
                         color:#172d23;
-                        ">
-                        ☀️ Weather Today
-                    </h3>
+                    ">
 
+                        <span data-i18n="weatherToday">
+                            ☀️ Weather Today
+                        </span>
+
+                    </h3>
 
                     <span>
 
@@ -1043,9 +1138,7 @@
 
                 <div class="weather-main">
 
-
                     <i class="bi bi-cloud-sun-fill"></i>
-
 
                     <div>
 
@@ -1053,7 +1146,7 @@
                             28°C
                         </strong>
 
-                        <span>
+                        <span data-i18n="partlyCloudy">
                             Partly Cloudy
                         </span>
 
@@ -1061,7 +1154,6 @@
 
 
                     <div class="weather-info">
-
 
                         <div class="weather-row">
 
@@ -1075,7 +1167,6 @@
 
                         </div>
 
-
                         <div class="weather-row">
 
                             <span>
@@ -1087,7 +1178,6 @@
                             </strong>
 
                         </div>
-
 
                         <div class="weather-row">
 
@@ -1101,58 +1191,58 @@
 
                         </div>
 
-
                     </div>
 
                 </div>
 
             </div>
 
-
         </section>
-
 
 
         <!-- ================= BOTTOM ================= -->
 
         <section class="bottom">
 
-
             <!-- CROP RECOMMENDATION -->
 
             <div class="panel">
-
 
                 <div class="panel-title">
 
                     <h3>
 
-                        <i class="bi bi-flower1"></i> Recommended Crop Opportunities
+                        <i class="bi bi-flower1"></i>
+
+                        <span data-i18n="recommendedCrops">
+                            Recommended Crop Opportunities
+                        </span>
 
                     </h3>
-
 
                     <a href="recommendation.html" style="
                         font-size:12px;
                         color:#098b53;
                         font-weight:700;
-                        ">
+                        " data-i18n="viewAll">
+
                         View All →
+
                     </a>
 
                 </div>
 
 
-
                 <div class="crop-list">
-
 
                     <!-- TOMATO -->
 
                     <div class="crop-card">
 
                         <div class="crop-img">
+
                             <img src="../assets/images/tomato.png" alt="Tomato">
+
                         </div>
 
                         <strong>
@@ -1161,7 +1251,7 @@
 
                         <br>
 
-                        <span class="badge-green">
+                        <span class="badge-green" data-i18n="highDemand">
                             High Demand
                         </span>
 
@@ -1169,12 +1259,13 @@
                             ₹2,500 - ₹3,500
                         </div>
 
-                        <button class="details-btn">
+                        <button class="details-btn" data-i18n="viewDetails">
+
                             View Details
+
                         </button>
 
                     </div>
-
 
 
                     <!-- CHILI -->
@@ -1182,15 +1273,18 @@
                     <div class="crop-card">
 
                         <div class="crop-img">
+
                             <img src="../assets/images/chili.png" alt="Chili">
+
                         </div>
+
                         <strong>
                             Chili
                         </strong>
 
                         <br>
 
-                        <span class="badge-green">
+                        <span class="badge-green" data-i18n="goodProfit">
                             Good Profit
                         </span>
 
@@ -1198,12 +1292,13 @@
                             ₹1,800 - ₹2,400
                         </div>
 
-                        <button class="details-btn">
+                        <button class="details-btn" data-i18n="viewDetails">
+
                             View Details
+
                         </button>
 
                     </div>
-
 
 
                     <!-- WHEAT -->
@@ -1211,15 +1306,18 @@
                     <div class="crop-card">
 
                         <div class="crop-img">
+
                             <img src="../assets/images/wheat.png" alt="Wheat">
+
                         </div>
+
                         <strong>
                             Wheat
                         </strong>
 
                         <br>
 
-                        <span class="badge-green">
+                        <span class="badge-green" data-i18n="stable">
                             Stable
                         </span>
 
@@ -1227,12 +1325,13 @@
                             ₹2,000 - ₹2,200
                         </div>
 
-                        <button class="details-btn">
+                        <button class="details-btn" data-i18n="viewDetails">
+
                             View Details
+
                         </button>
 
                     </div>
-
 
 
                     <!-- SOYBEAN -->
@@ -1240,7 +1339,9 @@
                     <div class="crop-card">
 
                         <div class="crop-img">
+
                             <img src="../assets/images/soybean.png" alt="Soybean">
+
                         </div>
 
                         <strong>
@@ -1249,7 +1350,7 @@
 
                         <br>
 
-                        <span class="badge-green">
+                        <span class="badge-green" data-i18n="growing">
                             Growing
                         </span>
 
@@ -1257,38 +1358,40 @@
                             ₹3,500 - ₹4,200
                         </div>
 
-                        <button class="details-btn">
+                        <button class="details-btn" data-i18n="viewDetails">
+
                             View Details
+
                         </button>
 
                     </div>
-
 
                 </div>
 
             </div>
 
 
-
             <!-- ONION PREDICTION -->
 
             <div class="panel">
-
 
                 <div class="panel-title">
 
                     <h3>
 
-                        <i class="bi bi-droplet-fill" style="color:#a93a8c;"></i> Onion Price Prediction
+                        <i class="bi bi-droplet-fill" style="color:#a93a8c;">
+                        </i>
+
+                        <span data-i18n="onionPrediction">
+                            Onion Price Prediction
+                        </span>
 
                     </h3>
 
                 </div>
 
 
-
                 <div class="prediction">
-
 
                     <div class="price-circle">
 
@@ -1302,14 +1405,15 @@
                                 /Quintal
                             </small>
 
-
                             <div style="
                                 color:#159753;
                                 font-weight:800;
                                 font-size:11px;
                                 margin-top:4px;
-                                ">
+                            ">
+
                                 ↗ +18%
+
                             </div>
 
                         </div>
@@ -1317,31 +1421,27 @@
                     </div>
 
 
-
                     <div class="prediction-text">
 
-                        <span>
+                        <span data-i18n="priceLikely">
                             Price likely to increase ↗
                         </span>
 
+                        <p data-i18n="predictionText">
 
-                        <p>
                             Based on market trends, the onion price is expected to increase in the next 2–3 months.
+
                         </p>
 
                     </div>
-
 
                 </div>
 
             </div>
 
-
         </section>
 
-
     </main>
-
 
 
     <!-- ================= JAVASCRIPT ================= -->
@@ -1352,16 +1452,13 @@
         const farmerName =
             localStorage.getItem("farmerName") || "Farmer";
 
-
         document.getElementById(
             "farmerNameDisplay"
         ).textContent = farmerName;
 
-
         document.getElementById(
             "profileName"
         ).textContent = farmerName;
-
 
 
         /* ================= MOBILE SIDEBAR ================= */
@@ -1375,7 +1472,6 @@
                 .classList.toggle("open");
 
         };
-
 
 
         /* ================= MARKET CHART ================= */
@@ -1429,7 +1525,6 @@
 
                 },
 
-
                 options: {
 
                     responsive: true,
@@ -1441,7 +1536,6 @@
                         }
 
                     },
-
 
                     scales: {
 
@@ -1463,7 +1557,6 @@
 
                         },
 
-
                         x: {
 
                             grid: {
@@ -1478,8 +1571,12 @@
 
             }
         );
-    </script>
 
+
+        // Multilingual translations handled centrally in js/language.js
+    </script>
+    <script src="../js/farmer-common.js"></script>
+    <script src="../js/language.js"></script>
 
 </body>
 
