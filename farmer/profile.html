@@ -43,7 +43,7 @@
             position: fixed;
             left: 0;
             top: 0;
-            width: 270px;
+            width: 260px;
             height: 100vh;
             padding: 18px 15px;
             background: linear-gradient( 180deg, rgba(255, 255, 255, 0.98), rgba(247, 253, 249, 0.96));
@@ -191,7 +191,7 @@
             margin-bottom: 5px;
             border-radius: 13px;
             color: #36574b;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
             transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
         }
@@ -278,7 +278,7 @@
         ===================================================== */
         
         .main {
-            margin-left: 270px;
+            margin-left: 260px;
             padding: 24px 30px 40px;
         }
         /* TOPBAR */
@@ -783,7 +783,7 @@
 
             <div class="sidebar-profile-content">
 
-                <img id="sidebarPhoto" class="sidebar-photo" src="../assets/images/farmer-profile.jpg" alt="Profile" onerror="this.src='https://ui-avatars.com/api/?name=Farmer&background=16a34a&color=fff'">
+                <img id="sidebarPhoto" class="sidebar-photo" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%2210%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M14%2052c0-9.94%208.06-18%2018-18s18%208.06%2018%2018%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E" alt="Profile">
 
                 <div class="sidebar-profile-info">
 
@@ -1043,7 +1043,7 @@
 
                 <div class="profile" title="Current Profile">
 
-                    <img src="../assets/images/farmer-profile.jpg" class="topbar-photo" alt="Farmer" onerror="this.src='https://ui-avatars.com/api/?name=Farmer&background=16a34a&color=fff'">
+                    <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%2210%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M14%2052c0-9.94%208.06-18%2018-18s18%208.06%2018%2018%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E" class="topbar-photo" alt="Farmer">
 
                     <div>
 
@@ -1076,7 +1076,7 @@
 
                 <div class="photo-wrapper">
 
-                    <img id="profilePhoto" class="profile-photo" src="../assets/images/farmer-profile.jpg" alt="Farmer Profile" onerror="this.src='https://ui-avatars.com/api/?name=Farmer&background=16a34a&color=fff'">
+                    <img id="profilePhoto" class="profile-photo" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%2210%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M14%2052c0-9.94%208.06-18%2018-18s18%208.06%2018%2018%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E" alt="Farmer Profile">
 
                     <input type="file" id="photoInput" accept="image/*">
 
@@ -1103,7 +1103,7 @@
 
                         <i class="bi bi-geo-alt-fill"></i>
 
-                        <span id="profileLocation">
+                        <span id="profileLocation" data-i18n="maharashtra">
                             Maharashtra
                         </span>
 
@@ -1263,7 +1263,7 @@
                             Full Name
                         </label>
 
-                        <input type="text" id="editName" placeholder="Enter full name" data-placeholder="enterFullName">
+                        <input type="text" id="editName" placeholder="Enter full name" data-i18n-placeholder="enterFullName">
 
                     </div>
 
@@ -1274,7 +1274,7 @@
                             Mobile Number
                         </label>
 
-                        <input type="tel" id="editMobile" maxlength="10" placeholder="Enter mobile number" data-placeholder="enterMobile">
+                        <input type="tel" id="editMobile" maxlength="10" placeholder="Enter mobile number" data-i18n-placeholder="enterMobile">
 
                     </div>
 
@@ -1285,7 +1285,7 @@
                             Age
                         </label>
 
-                        <input type="number" id="editAge" min="18" max="100" placeholder="Enter age" data-placeholder="enterAge">
+                        <input type="number" id="editAge" min="18" max="100" placeholder="Enter age" data-i18n-placeholder="enterAge">
 
                     </div>
 
@@ -1324,7 +1324,7 @@
                             Taluka
                         </label>
 
-                        <input type="text" id="editTaluka" placeholder="Enter taluka" data-placeholder="enterTaluka">
+                        <input type="text" id="editTaluka" placeholder="Enter taluka" data-i18n-placeholder="enterTaluka">
 
                     </div>
 
@@ -1405,7 +1405,7 @@
                             Farm Area
                         </small>
 
-                        <strong>
+                        <strong data-i18n="acres5">
                             5 Acres
                         </strong>
 
@@ -1573,10 +1573,10 @@
                 localStorage.getItem("farmerTaluka") ||
                 "Not Available";
 
+            const activeUser = localStorage.getItem("farmerUsername") || "";
             const savedPhoto =
-                localStorage.getItem(
-                    "farmerProfilePhoto"
-                );
+                localStorage.getItem("farmerProfilePhoto") ||
+                (activeUser ? localStorage.getItem("kisanSetuPhoto_" + activeUser) : null);
 
 
             /* NAME */
@@ -1680,18 +1680,24 @@
 
             /* PROFILE PHOTO */
 
-            if (savedPhoto) {
-
-                document
-                    .getElementById("profilePhoto")
-                    .src = savedPhoto;
-
-                document
-                    .getElementById("sidebarPhoto")
-                    .src = savedPhoto;
-
+            if (window.applyFarmerProfilePhoto) {
+                window.applyFarmerProfilePhoto(savedPhoto, name);
             }
 
+        }
+
+        async function syncProfileFromBackend() {
+            const token = localStorage.getItem("kisanSetuToken");
+            if (window.KisanSetuAPI && window.KisanSetuAPI.farmer && token && token !== "demo-token-offline") {
+                try {
+                    const p = await window.KisanSetuAPI.farmer.getProfile();
+                    if (p) {
+                        loadProfile();
+                    }
+                } catch (e) {
+                    console.warn("Could not sync profile from backend:", e);
+                }
+            }
         }
 
 
@@ -1819,44 +1825,45 @@
 
 
                     reader.onload =
-                        function(e) {
+                        async function(e) {
 
                             const imageData =
                                 e.target.result;
 
+                            const activeName =
+                                localStorage.getItem("farmerName") || "Farmer";
 
-                            document
-                                .getElementById(
-                                    "profilePhoto"
-                                )
-                                .src =
-                                imageData;
+                            if (window.applyFarmerProfilePhoto) {
+                                window.applyFarmerProfilePhoto(imageData, activeName);
+                            } else {
+                                document.getElementById("profilePhoto").src = imageData;
+                                document.getElementById("sidebarPhoto").src = imageData;
+                            }
 
+                            const activeUsername = localStorage.getItem("farmerUsername") || "";
+                            localStorage.setItem("farmerProfilePhoto", imageData);
+                            if (activeUsername) {
+                                localStorage.setItem("kisanSetuPhoto_" + activeUsername, imageData);
+                            }
 
-                            document
-                                .getElementById(
-                                    "sidebarPhoto"
-                                )
-                                .src =
-                                imageData;
-
-
-                            localStorage.setItem(
-                                "farmerProfilePhoto",
-                                imageData
-                            );
-
+                            if (window.KisanSetuAPI && window.KisanSetuAPI.farmer) {
+                                try {
+                                    await window.KisanSetuAPI.farmer.updateProfile({
+                                        profilePhotoUrl: imageData
+                                    });
+                                } catch (err) {
+                                    console.warn("Failed to persist photo to backend:", err);
+                                }
+                            }
 
                             const lang =
                                 localStorage.getItem(
                                     "kisanSetuLanguage"
                                 ) || "en";
 
-
+                            const tDict = (window.KisanSetuTranslations && window.KisanSetuTranslations[lang]) || translations[lang];
                             alert(
-                                translations[
-                                    lang
-                                ].photoUpdated
+                                (tDict && tDict.photoUpdated) || "Profile photo updated successfully!"
                             );
 
                         };
@@ -1991,6 +1998,15 @@
                 taluka
             );
 
+            if (window.KisanSetuAPI && window.KisanSetuAPI.farmer) {
+                window.KisanSetuAPI.farmer.updateProfile({
+                    fullName: name,
+                    mobile: mobile,
+                    age: parseInt(age) || null,
+                    district: district,
+                    taluka: taluka
+                }).catch(console.warn);
+            }
 
             /* UPDATE UI */
 
@@ -2039,9 +2055,12 @@
 
                 loadProfile();
 
+                syncProfileFromBackend();
+
             }
         );
     </script>
+    <script src="../js/api.js"></script>
     <script src="../js/farmer-common.js"></script>
     <script src="../js/language.js"></script>
 

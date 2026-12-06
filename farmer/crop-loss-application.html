@@ -619,14 +619,14 @@
             <div class="header-text">
 
                 <div class="header-badge">
-                    <i class="bi bi-file-earmark-text"></i> Crop Loss Application
+                    <i class="bi bi-file-earmark-text"></i> <span data-i18n="cropLoss">Crop Loss Application</span>
                 </div>
 
-                <h1>
+                <h1 data-i18n="reportNewLoss">
                     Report Your Crop Loss
                 </h1>
 
-                <p>
+                <p data-i18n="cropLossSubtitle">
                     Submit your crop damage details and apply for eligible government assistance.
                 </p>
 
@@ -654,7 +654,7 @@
                         <i class="bi bi-person-fill"></i>
                     </div>
 
-                    <h3>Farmer Details</h3>
+                    <h3 data-i18n="farmerDetailsSection">Farmer Details</h3>
 
                 </div>
 
@@ -664,14 +664,14 @@
                     <div class="col-md-6">
 
                         <label class="form-label">
-                            Farmer Name <span class="required">*</span>
+                            <span data-i18n="fullName">Farmer Name</span> <span class="required">*</span>
                         </label>
 
                         <div class="input-wrapper">
 
                             <i class="bi bi-person"></i>
 
-                            <input type="text" class="form-control" id="farmerName" placeholder="Enter farmer name"
+                            <input type="text" class="form-control" id="farmerName" placeholder="Enter farmer name" data-i18n-placeholder="enterFullName"
                                 required>
 
                         </div>
@@ -682,7 +682,7 @@
                     <div class="col-md-6">
 
                         <label class="form-label">
-                            Mobile Number <span class="required">*</span>
+                            <span data-i18n="mobileNumber">Mobile Number</span> <span class="required">*</span>
                         </label>
 
                         <div class="input-wrapper">
@@ -690,7 +690,7 @@
                             <i class="bi bi-phone"></i>
 
                             <input type="tel" class="form-control" id="mobile" maxlength="10" pattern="[0-9]{10}"
-                                placeholder="Enter 10-digit mobile number" required>
+                                placeholder="Enter 10-digit mobile number" data-i18n-placeholder="enterMobile" required>
 
                         </div>
 
@@ -700,7 +700,7 @@
                     <div class="col-md-4">
 
                         <label class="form-label">
-                            District <span class="required">*</span>
+                            <span data-i18n="district">District</span> <span class="required">*</span>
                         </label>
 
                         <div class="input-wrapper">
@@ -709,17 +709,17 @@
 
                             <select class="form-select" id="district" required>
 
-                                <option value="">Select District</option>
-                                <option>Pune</option>
-                                <option>Nashik</option>
-                                <option>Ahmednagar</option>
-                                <option>Solapur</option>
-                                <option>Satara</option>
-                                <option>Sangli</option>
-                                <option>Kolhapur</option>
-                                <option>Latur</option>
-                                <option>Nagpur</option>
-                                <option>Amravati</option>
+                                <option value="" data-i18n="selectDistrict">Select District</option>
+                                <option value="Pune" data-i18n="distPune">Pune</option>
+                                <option value="Nashik" data-i18n="distNashik">Nashik</option>
+                                <option value="Ahmednagar" data-i18n="distAhmednagar">Ahmednagar</option>
+                                <option value="Solapur" data-i18n="distSolapur">Solapur</option>
+                                <option value="Satara" data-i18n="distSatara">Satara</option>
+                                <option value="Sangli" data-i18n="distSangli">Sangli</option>
+                                <option value="Kolhapur" data-i18n="distKolhapur">Kolhapur</option>
+                                <option value="Latur" data-i18n="distLatur">Latur</option>
+                                <option value="Nagpur" data-i18n="distNagpur">Nagpur</option>
+                                <option value="Amravati" data-i18n="distAmravati">Amravati</option>
 
                             </select>
 
@@ -731,14 +731,14 @@
                     <div class="col-md-4">
 
                         <label class="form-label">
-                            Taluka <span class="required">*</span>
+                            <span data-i18n="taluka">Taluka</span> <span class="required">*</span>
                         </label>
 
                         <div class="input-wrapper">
 
                             <i class="bi bi-geo"></i>
 
-                            <input type="text" class="form-control" id="taluka" placeholder="Enter taluka" required>
+                            <input type="text" class="form-control" id="taluka" placeholder="Enter taluka" data-i18n-placeholder="enterTaluka" required>
 
                         </div>
 
@@ -748,14 +748,14 @@
                     <div class="col-md-4">
 
                         <label class="form-label">
-                            Village <span class="required">*</span>
+                            <span data-i18n="village">Village</span> <span class="required">*</span>
                         </label>
 
                         <div class="input-wrapper">
 
                             <i class="bi bi-house"></i>
 
-                            <input type="text" class="form-control" id="village" placeholder="Enter village" required>
+                            <input type="text" class="form-control" id="village" placeholder="Enter village" data-i18n-placeholder="enterVillage" required>
 
                         </div>
 
@@ -776,7 +776,7 @@
                         <i class="bi bi-leaf-fill"></i>
                     </div>
 
-                    <h3>Crop Details</h3>
+                    <h3 data-i18n="cropDetailsSection">Crop Details</h3>
 
                 </div>
 
@@ -786,7 +786,7 @@
                     <div class="col-md-4">
 
                         <label class="form-label">
-                            Crop <span class="required">*</span>
+                            <span data-i18n="cropLabel">Crop</span> <span class="required">*</span>
                         </label>
 
                         <div class="input-wrapper">
@@ -795,15 +795,15 @@
 
                             <select class="form-select" id="crop" required>
 
-                                <option value="">Select Crop</option>
-                                <option>Onion</option>
-                                <option>Tomato</option>
-                                <option>Soybean</option>
-                                <option>Wheat</option>
-                                <option>Cotton</option>
-                                <option>Turmeric</option>
-                                <option>Chili</option>
-                                <option>Other</option>
+                                <option value="" data-i18n="selectCropPlaceholderOpt">Select Crop</option>
+                                <option value="Onion" data-i18n="onion">Onion</option>
+                                <option value="Tomato" data-i18n="tomato">Tomato</option>
+                                <option value="Soybean" data-i18n="soybean">Soybean</option>
+                                <option value="Wheat" data-i18n="wheat">Wheat</option>
+                                <option value="Cotton" data-i18n="cotton">Cotton</option>
+                                <option value="Turmeric" data-i18n="turmeric">Turmeric</option>
+                                <option value="Chili" data-i18n="chili">Chili</option>
+                                <option value="Other" data-i18n="otherCrop">Other</option>
 
                             </select>
 
@@ -814,7 +814,7 @@
 
                     <div class="col-md-4">
 
-                        <label class="form-label">
+                        <label class="form-label" data-i18n="totalCropArea">
                             Total Crop Area
                         </label>
 
@@ -833,7 +833,7 @@
                     <div class="col-md-4">
 
                         <label class="form-label">
-                            Affected Area <span class="required">*</span>
+                            <span data-i18n="affectedArea">Affected Area</span> <span class="required">*</span>
                         </label>
 
                         <div class="input-wrapper">
@@ -851,7 +851,7 @@
                     <div class="col-md-6">
 
                         <label class="form-label">
-                            Date of Crop Loss <span class="required">*</span>
+                            <span data-i18n="dateOfCropLoss">Date of Crop Loss</span> <span class="required">*</span>
                         </label>
 
                         <div class="input-wrapper">
@@ -867,7 +867,7 @@
 
                     <div class="col-md-6">
 
-                        <label class="form-label">
+                        <label class="form-label" data-i18n="cropStageLabel">
                             Crop Stage
                         </label>
 
@@ -877,12 +877,12 @@
 
                             <select class="form-select" id="cropStage">
 
-                                <option value="">Select Stage</option>
-                                <option>Seedling</option>
-                                <option>Vegetative</option>
-                                <option>Flowering</option>
-                                <option>Fruit Formation</option>
-                                <option>Harvest Stage</option>
+                                <option value="" data-i18n="selectStageOpt">Select Stage</option>
+                                <option value="Seedling" data-i18n="stageSeedling">Seedling</option>
+                                <option value="Vegetative" data-i18n="stageVegetative">Vegetative</option>
+                                <option value="Flowering" data-i18n="stageFlowering">Flowering</option>
+                                <option value="Fruit Formation" data-i18n="stageFruitFormation">Fruit Formation</option>
+                                <option value="Harvest Stage" data-i18n="stageHarvest">Harvest Stage</option>
 
                             </select>
 
@@ -905,7 +905,7 @@
                         <i class="bi bi-exclamation-triangle-fill"></i>
                     </div>
 
-                    <h3>Type of Crop Loss</h3>
+                    <h3 data-i18n="typeOfCropLoss">Type of Crop Loss</h3>
 
                 </div>
 
@@ -921,7 +921,7 @@
 
                             <i class="bi bi-water"></i>
 
-                            Flood
+                            <span data-i18n="flood">Flood</span>
 
                         </label>
 
@@ -936,7 +936,7 @@
 
                             <i class="bi bi-sun-fill"></i>
 
-                            Drought
+                            <span data-i18n="drought">Drought</span>
 
                         </label>
 
@@ -951,7 +951,7 @@
 
                             <i class="bi bi-cloud-hail"></i>
 
-                            Hailstorm
+                            <span data-i18n="hailstorm">Hailstorm</span>
 
                         </label>
 
@@ -966,7 +966,7 @@
 
                             <i class="bi bi-bug-fill"></i>
 
-                            Pest Attack
+                            <span data-i18n="pestAttack">Pest Attack</span>
 
                         </label>
 
@@ -981,7 +981,7 @@
 
                             <i class="bi bi-cloud-rain-fill"></i>
 
-                            Heavy Rain
+                            <span data-i18n="heavyRain">Heavy Rain</span>
 
                         </label>
 
@@ -996,7 +996,7 @@
 
                             <i class="bi bi-wind"></i>
 
-                            Cyclone
+                            <span data-i18n="cyclone">Cyclone</span>
 
                         </label>
 
@@ -1011,7 +1011,7 @@
 
                             <i class="bi bi-fire"></i>
 
-                            Fire Damage
+                            <span data-i18n="fireDamage">Fire Damage</span>
 
                         </label>
 
@@ -1026,7 +1026,7 @@
 
                             <i class="bi bi-three-dots"></i>
 
-                            Other
+                            <span data-i18n="otherCrop">Other</span>
 
                         </label>
 
@@ -1047,7 +1047,7 @@
                         <i class="bi bi-bar-chart-fill"></i>
                     </div>
 
-                    <h3>Damage Assessment</h3>
+                    <h3 data-i18n="damageAssessmentSection">Damage Assessment</h3>
 
                 </div>
 
@@ -1056,7 +1056,7 @@
 
                     <div class="damage-top">
 
-                        <strong>
+                        <strong data-i18n="estimatedCropDamage">
                             Estimated Crop Damage
                         </strong>
 
@@ -1075,11 +1075,11 @@
                 <div class="mt-3">
 
                     <label class="form-label">
-                        Describe the Crop Damage
+                        <span data-i18n="describeCropDamage">Describe the Crop Damage</span>
                         <span class="required">*</span>
                     </label>
 
-                    <textarea class="form-control" id="description" placeholder="Describe how the crop was damaged..."
+                    <textarea class="form-control" id="description" placeholder="Describe how the crop was damaged..." data-i18n-placeholder="describeCropDamage"
                         required></textarea>
 
                 </div>
@@ -1097,7 +1097,7 @@
                         <i class="bi bi-cloud-arrow-up-fill"></i>
                     </div>
 
-                    <h3>Upload Evidence</h3>
+                    <h3 data-i18n="uploadEvidenceSection">Upload Evidence</h3>
 
                 </div>
 
@@ -1111,11 +1111,11 @@
 
                         <i class="bi bi-camera-fill"></i>
 
-                        <strong>
+                        <strong data-i18n="uploadCropDamagePhotos">
                             Upload Crop Damage Photos
                         </strong>
 
-                        <span>
+                        <span data-i18n="fileLimitImg">
                             JPG / PNG • Maximum 5 MB
                         </span>
 
@@ -1132,11 +1132,11 @@
 
                         <i class="bi bi-file-earmark-pdf-fill"></i>
 
-                        <strong>
+                        <strong data-i18n="uploadSupportingDoc">
                             Upload Supporting Document
                         </strong>
 
-                        <span>
+                        <span data-i18n="fileLimitDoc">
                             PDF / JPG / PNG • Maximum 5 MB
                         </span>
 
@@ -1159,7 +1159,7 @@
 
                     <input type="checkbox" id="declaration" required>
 
-                    <label for="declaration">
+                    <label for="declaration" data-i18n="lossDeclarationFull">
 
                         I confirm that the information provided above
                         is correct to the best of my knowledge. I understand
@@ -1178,7 +1178,7 @@
 
             <div class="form-actions">
 
-                <a href="crop-loss.html" class="cancel-btn">
+                <a href="crop-loss.html" class="cancel-btn" data-i18n="cancel">
                     Cancel
                 </a>
 
@@ -1186,7 +1186,7 @@
 
                     <i class="bi bi-send-fill"></i>
 
-                    Submit Application
+                    <span data-i18n="submitApplication">Submit Application</span>
 
                 </button>
 
@@ -1205,7 +1205,7 @@
 
             </div>
 
-            <h2>
+            <h2 data-i18n="appSuccessTitle">
                 Application Submitted Successfully!
             </h2>
 
@@ -1213,12 +1213,12 @@
                 KS-CL-20261022
             </div>
 
-            <p>
+            <p data-i18n="appSuccessDesc">
                 Your crop loss application has been recorded. Keep this Application ID for future tracking.
             </p>
 
             <a href="crop-loss.html" class="submit-btn" style="display:inline-flex;text-decoration:none;">
-                <i class="bi bi-arrow-left"></i> Back to Crop Loss
+                <i class="bi bi-arrow-left"></i> <span data-i18n="backToCropLoss">Back to Crop Loss</span>
             </a>
 
         </div>
@@ -1247,10 +1247,8 @@
         damagePhoto.addEventListener("change", function () {
 
             if (this.files.length > 0) {
-
-                photoName.textContent =
-                    "Selected: " + this.files[0].name;
-
+                const pref = typeof window.getTranslation === "function" ? window.getTranslation("selectedFilePrefix", "Selected: ") : "Selected: ";
+                photoName.textContent = pref + this.files[0].name;
             }
 
         });
@@ -1267,10 +1265,8 @@
         supportDocument.addEventListener("change", function () {
 
             if (this.files.length > 0) {
-
-                documentName.textContent =
-                    "Selected: " + this.files[0].name;
-
+                const pref = typeof window.getTranslation === "function" ? window.getTranslation("selectedFilePrefix", "Selected: ") : "Selected: ";
+                documentName.textContent = pref + this.files[0].name;
             }
 
         });
@@ -1299,11 +1295,9 @@
             /* MOBILE VALIDATION */
 
             if (!/^[0-9]{10}$/.test(mobile)) {
-
-                alert("Please enter a valid 10-digit mobile number.");
-
+                const msg = typeof window.getTranslation === "function" ? window.getTranslation("msgValidMobile10", "Please enter a valid 10-digit mobile number.") : "Please enter a valid 10-digit mobile number.";
+                alert(msg);
                 return;
-
             }
 
 
@@ -1313,13 +1307,9 @@
                 totalArea !== "" &&
                 Number(affectedArea) > Number(totalArea)
             ) {
-
-                alert(
-                    "Affected area cannot be greater than total crop area."
-                );
-
+                const msg = typeof window.getTranslation === "function" ? window.getTranslation("errAffectedExceedsTotal", "Affected area cannot be greater than total crop area.") : "Affected area cannot be greater than total crop area.";
+                alert(msg);
                 return;
-
             }
 
 
@@ -1351,9 +1341,32 @@
             document.getElementById("applicationId")
                 .textContent = applicationId;
 
+            /* BACKEND API CALL */
+            if (window.KisanSetuAPI && window.KisanSetuAPI.cropLoss) {
+                const lossTypeElem = document.querySelector('input[name="lossType"]:checked');
+                const cropElem = document.getElementById("crop");
+                const lossAreaElem = document.getElementById("lossArea");
+                const lossPercentElem = document.getElementById("lossPercent");
+                const lossDateElem = document.getElementById("lossDate");
+                const remarksElem = document.getElementById("lossDescription");
+
+                window.KisanSetuAPI.cropLoss.submit({
+                    cropName: cropElem ? cropElem.value : "Onion",
+                    causeOfLoss: lossTypeElem ? lossTypeElem.value : "Hailstorm",
+                    calamityDate: (lossDateElem && lossDateElem.value) ? lossDateElem.value : new Date().toISOString().split("T")[0],
+                    affectedArea: lossAreaElem ? parseFloat(lossAreaElem.value) || 2.0 : 2.0,
+                    lossPercentage: lossPercentElem ? parseInt(lossPercentElem.value) || 60 : 60,
+                    remarks: remarksElem ? remarksElem.value : "Reported via web application"
+                }).then(function(res) {
+                    if (res && res.referenceNo) {
+                        document.getElementById("applicationId").textContent = res.referenceNo;
+                    }
+                }).catch(function(err) {
+                    console.warn("Backend offline, using generated reference:", err.message);
+                });
+            }
 
             /* SAVE DEMO DATA */
-
             localStorage.setItem(
                 "cropLossApplicationId",
                 applicationId
@@ -1417,6 +1430,7 @@
             }
         });
     </script>
+    <script src="../js/api.js"></script>
     <script src="../js/farmer-common.js"></script>
     <script src="../js/language.js"></script>
 

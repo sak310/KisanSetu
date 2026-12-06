@@ -617,7 +617,7 @@
 
         <div class="profile-box">
 
-            <img src="../assets/images/farmer-profile.jpg" onerror="this.src='../assets/images/farmer.jpg'" class="sidebar-photo" alt="Farmer">
+            <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%2210%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M14%2052c0-9.94%208.06-18%2018-18s18%208.06%2018%2018%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E" class="sidebar-photo" alt="Farmer">
 
             <div>
 
@@ -776,7 +776,7 @@
                 <!-- PROFILE -->
 
                 <a href="profile.html" class="profile" title="View Profile">
-                    <img src="../assets/images/farmer-profile.jpg" class="topbar-photo" alt="Farmer" onerror="this.src='https://ui-avatars.com/api/?name=Farmer&background=16a34a&color=fff'">
+                    <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%2210%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M14%2052c0-9.94%208.06-18%2018-18s18%208.06%2018%2018%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E" class="topbar-photo" alt="Farmer">
                     <div>
                         <strong id="topbarFarmerName">Ramesh Patil</strong>
                         <small data-i18n="farmer">Farmer</small>
@@ -799,21 +799,19 @@
 
                 <div class="ai-badge">
 
-                    <i class="bi bi-stars"></i> AI Powered
+                    <i class="bi bi-stars"></i> <span data-i18n="aiPowered">AI Powered</span>
 
                 </div>
 
 
-                <h1>
+                <h1 data-i18n="recommendationHeroTitle">
                     Crop Prediction
                 </h1>
 
 
-                <p>
+                <p data-i18n="recommendationHeroSubtitle">
 
-                    Get the best crop suggestions based on soil, climate and location.
-
-                    <br> Use AI and data-driven insights to choose suitable crops for better yield and profit.
+                    Get the best crop suggestions based on soil, climate and location. Use AI and data-driven insights to choose suitable crops for better yield and profit.
 
                 </p>
 
@@ -834,7 +832,7 @@
 
                 <i class="bi bi-gear-wide-connected"></i>
 
-                <h2>
+                <h2 data-i18n="step1Title">
                     Enter Farm Details
                 </h2>
 
@@ -853,26 +851,26 @@
 
                     <i class="bi bi-circle-half"></i>
 
-                    Soil Type
+                    <span data-i18n="soilType">Soil Type</span>
 
                 </label>
 
 
                     <select id="soilType">
 
-                    <option>
+                    <option value="Black Soil" data-i18n="soilBlack">
                         Black Soil
                     </option>
 
-                    <option>
+                    <option value="Red Soil" data-i18n="soilRed">
                         Red Soil
                     </option>
 
-                    <option>
+                    <option value="Alluvial Soil" data-i18n="soilAlluvial">
                         Alluvial Soil
                     </option>
 
-                    <option>
+                    <option value="Laterite Soil" data-i18n="soilLaterite">
                         Laterite Soil
                     </option>
 
@@ -890,30 +888,30 @@
 
                     <i class="bi bi-geo-alt-fill"></i>
 
-                    Location
+                    <span data-i18n="selectLocationLabel">Location</span>
 
                 </label>
 
 
                     <select id="location">
 
-                    <option>
+                    <option value="Pune, Maharashtra" data-i18n="locPuneMh">
                         Pune, Maharashtra
                     </option>
 
-                    <option>
+                    <option value="Nashik, Maharashtra" data-i18n="locNashikMh">
                         Nashik, Maharashtra
                     </option>
 
-                    <option>
+                    <option value="Ahmednagar, Maharashtra" data-i18n="locAhmednagarMh">
                         Ahmednagar, Maharashtra
                     </option>
 
-                    <option>
+                    <option value="Solapur, Maharashtra" data-i18n="locSolapurMh">
                         Solapur, Maharashtra
                     </option>
 
-                    <option>
+                    <option value="Satara, Maharashtra" data-i18n="locSataraMh">
                         Satara, Maharashtra
                     </option>
 
@@ -931,22 +929,22 @@
 
                     <i class="bi bi-calendar3"></i>
 
-                    Season
+                    <span data-i18n="recSeasonLabel">Season</span>
 
                 </label>
 
 
                     <select id="season">
 
-                    <option>
+                    <option value="Kharif (Jun - Oct)" data-i18n="recKharifOpt">
                         Kharif (Jun - Oct)
                     </option>
 
-                    <option>
+                    <option value="Rabi (Oct - Mar)" data-i18n="recRabiOpt">
                         Rabi (Oct - Mar)
                     </option>
 
-                    <option>
+                    <option value="Zaid (Mar - Jun)" data-i18n="recZaidOpt">
                         Zaid (Mar - Jun)
                     </option>
 
@@ -964,26 +962,26 @@
 
                     <i class="bi bi-bounding-box"></i>
 
-                    Farm Size
+                    <span data-i18n="farmSizeLabel">Farm Size</span>
 
                 </label>
 
 
                     <select id="farmSize">
 
-                    <option>
+                    <option value="1 - 5 Acres" data-i18n="size1to5">
                         1 - 5 Acres
                     </option>
 
-                    <option>
+                    <option value="5 - 10 Acres" data-i18n="size5to10">
                         5 - 10 Acres
                     </option>
 
-                    <option>
+                    <option value="10 - 20 Acres" data-i18n="size10to20">
                         10 - 20 Acres
                     </option>
 
-                    <option>
+                    <option value="20+ Acres" data-i18n="size20plus">
                         20+ Acres
                     </option>
 
@@ -999,7 +997,7 @@
 
                 <i class="bi bi-search"></i>
 
-                Predict Crops
+                <span data-i18n="predictCropsBtn">Predict Crops</span>
 
             </button>
 
@@ -1026,7 +1024,7 @@
 
                     <i class="bi bi-flower1"></i>
 
-                    <h2>
+                    <h2 data-i18n="topRecommendations">
                         Top Crop Recommendations
                     </h2>
 
@@ -1041,7 +1039,7 @@
 
                     <div class="crop-card best">
 
-                        <span class="match">
+                        <span class="match" data-i18n="bestMatch">
                         Best Match
                     </span>
 
@@ -1053,14 +1051,14 @@
                         </div>
 
 
-                        <h3>
+                        <h3 data-i18n="soybean">
                             Soybean
                         </h3>
 
 
                         <div class="suitability">
 
-                            Suitability
+                            <span data-i18n="suitabilityLabel">Suitability</span>
 
                             <strong>
                             92%
@@ -1080,9 +1078,9 @@
 
                             <div>
 
-                                <i class="bi bi-bar-chart-fill"></i> Expected Yield
+                                <i class="bi bi-bar-chart-fill"></i> <span data-i18n="expectedYieldLabel">Expected Yield</span>
 
-                                <strong>
+                                <strong data-i18n="yield18to22">
                                 18 - 22 q/acre
                             </strong>
 
@@ -1091,7 +1089,7 @@
 
                             <div>
 
-                                <i class="bi bi-currency-rupee"></i> Market Price
+                                <i class="bi bi-currency-rupee"></i> <span data-i18n="marketPrice">Market Price</span>
 
                                 <strong>
                                 ₹4,000 - 5,200/q
@@ -1109,7 +1107,7 @@
 
                     <div class="crop-card">
 
-                        <span class="match blue">
+                        <span class="match blue" data-i18n="goodMatch">
                         Good Match
                     </span>
 
@@ -1121,14 +1119,14 @@
                         </div>
 
 
-                        <h3>
+                        <h3 data-i18n="cotton">
                             Cotton
                         </h3>
 
 
                         <div class="suitability">
 
-                            Suitability
+                            <span data-i18n="suitabilityLabel">Suitability</span>
 
                             <strong>
                             78%
@@ -1148,9 +1146,9 @@
 
                             <div>
 
-                                <i class="bi bi-bar-chart-fill"></i> Expected Yield
+                                <i class="bi bi-bar-chart-fill"></i> <span data-i18n="expectedYieldLabel">Expected Yield</span>
 
-                                <strong>
+                                <strong data-i18n="yield12to15">
                                 12 - 15 q/acre
                             </strong>
 
@@ -1159,7 +1157,7 @@
 
                             <div>
 
-                                <i class="bi bi-currency-rupee"></i> Market Price
+                                <i class="bi bi-currency-rupee"></i> <span data-i18n="marketPrice">Market Price</span>
 
                                 <strong>
                                 ₹6,000 - 7,500/q
@@ -1177,7 +1175,7 @@
 
                     <div class="crop-card">
 
-                        <span class="match yellow">
+                        <span class="match yellow" data-i18n="goodMatch">
                         Good Match
                     </span>
 
@@ -1189,14 +1187,14 @@
                         </div>
 
 
-                        <h3>
+                        <h3 data-i18n="turmeric">
                             Turmeric
                         </h3>
 
 
                         <div class="suitability">
 
-                            Suitability
+                            <span data-i18n="suitabilityLabel">Suitability</span>
 
                             <strong>
                             71%
@@ -1216,9 +1214,9 @@
 
                             <div>
 
-                                <i class="bi bi-bar-chart-fill"></i> Expected Yield
+                                <i class="bi bi-bar-chart-fill"></i> <span data-i18n="expectedYieldLabel">Expected Yield</span>
 
-                                <strong>
+                                <strong data-i18n="yield15to20">
                                 15 - 20 q/acre
                             </strong>
 
@@ -1227,7 +1225,7 @@
 
                             <div>
 
-                                <i class="bi bi-currency-rupee"></i> Market Price
+                                <i class="bi bi-currency-rupee"></i> <span data-i18n="marketPrice">Market Price</span>
 
                                 <strong>
                                 ₹7,000 - 9,000/q
@@ -1255,7 +1253,7 @@
 
                 <div class="insight-title">
 
-                    <i class="bi bi-lightbulb-fill"></i> Key Insights
+                    <i class="bi bi-lightbulb-fill"></i> <span data-i18n="keyInsightsTitle">Key Insights</span>
 
                 </div>
 
@@ -1271,8 +1269,8 @@
 
                     <p>
 
-                        Your soil is suitable for
-                        <strong>
+                        <span data-i18n="recInsight1Part1">Your soil is suitable for</span>
+                        <strong data-i18n="recInsight1Part2">
                         oilseeds and cash crops.
                     </strong>
 
@@ -1292,8 +1290,8 @@
 
                     <p>
 
-                        Kharif season is good for
-                        <strong>
+                        <span data-i18n="recInsight2Part1">Kharif season is good for</span>
+                        <strong data-i18n="recInsight2Part2">
                         soybean and cotton.
                     </strong>
 
@@ -1313,8 +1311,8 @@
 
                     <p>
 
-                        Expected market demand is
-                        <strong>
+                        <span data-i18n="recInsight3Part1">Expected market demand is</span>
+                        <strong data-i18n="recInsight3Part2">
                         high for turmeric.
                     </strong>
 
@@ -1334,8 +1332,8 @@
 
                     <p>
 
-                        Consider crop rotation for
-                        <strong>
+                        <span data-i18n="recInsight4Part1">Consider crop rotation for</span>
+                        <strong data-i18n="recInsight4Part2">
                         better soil health.
                     </strong>
 
@@ -1377,43 +1375,42 @@
            PREDICT CROPS
         ============================== */
 
-        function predictCrops() {
+        async function predictCrops() {
+            const soil = document.getElementById("soilType") ? document.getElementById("soilType").value : "Black Soil";
+            const location = document.getElementById("location") ? document.getElementById("location").value : "Pune, Maharashtra";
+            const season = document.getElementById("season") ? document.getElementById("season").value : "Rabi";
+            const farmSize = document.getElementById("farmSize") ? document.getElementById("farmSize").value : "5 Acres";
 
-            const soil =
-                document.getElementById(
-                    "soilType"
-                ).value;
-
-
-            const location =
-                document.getElementById(
-                    "location"
-                ).value;
-
-
-            const season =
-                document.getElementById(
-                    "season"
-                ).value;
-
-
-            const farmSize =
-                document.getElementById(
-                    "farmSize"
-                ).value;
-
+            if (window.KisanSetuAPI && window.KisanSetuAPI.recommendation) {
+                try {
+                    const rec = await window.KisanSetuAPI.recommendation.getRecommendation({
+                        soilType: soil,
+                        district: location.split(",")[0],
+                        season: season,
+                        landArea: parseFloat(farmSize) || 5.0
+                    });
+                    if (rec && rec.primaryCrop) {
+                        const titleLbl = typeof getTranslation === "function" ? getTranslation("cropRecommendation", "Crop Recommendation") : "Crop Recommendation";
+                        const modalLbl = typeof getTranslation === "function" ? getTranslation("modalPrice", "Modal Price") : "Modal Price";
+                        const perQ = typeof getTranslation === "function" ? getTranslation("perQuintal", "/Quintal") : "/Quintal";
+                        const cropLocalized = typeof getTranslation === "function" ? getTranslation(rec.primaryCrop.toLowerCase(), rec.primaryCrop) : rec.primaryCrop;
+                        alert(titleLbl + ":\n\n" + cropLocalized +
+                              " (" + rec.confidenceScore + "%)\n" +
+                              modalLbl + ": ₹" + rec.estimatedModalPrice + perQ);
+                        return;
+                    }
+                } catch(e) {
+                    console.warn(e);
+                }
+            }
 
             alert(
-                "Crop prediction generated!\n\n" +
-
-                "Soil: " + soil +
-                "\nLocation: " + location +
-                "\nSeason: " + season +
-                "\nFarm Size: " + farmSize
+                (typeof getTranslation === "function" ? getTranslation("cropRecommendation", "Crop Recommendation") : "Crop recommendation") +
+                ": " + soil + " | " + location + " | " + season
             );
-
         }
     </script>
+    <script src="../js/api.js"></script>
     <script src="../js/farmer-common.js"></script>
     <script src="../js/language.js"></script>
 

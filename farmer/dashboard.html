@@ -41,7 +41,7 @@
             position: fixed;
             left: 0;
             top: 0;
-            width: 250px;
+            width: 260px;
             height: 100vh;
             background: rgba(255, 255, 255, 0.96);
             border-right: 1px solid #e1eee7;
@@ -151,7 +151,7 @@
         /* ================= MAIN ================= */
         
         .main {
-            margin-left: 250px;
+            margin-left: 260px;
             padding: 18px 28px 35px;
         }
         /* TOPBAR */
@@ -697,7 +697,7 @@
 
         <!-- Sidebar Farmer Profile -->
         <div class="sidebar-profile">
-            <img src="../assets/images/farmer-profile.jpg" onerror="this.src='../assets/images/farmer.jpg'" class="sidebar-photo" alt="Farmer">
+            <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%2210%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M14%2052c0-9.94%208.06-18%2018-18s18%208.06%2018%2018%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E" class="sidebar-photo" alt="Farmer">
             <div class="sidebar-profile-info">
                 <strong id="sidebarName">Ramesh Patil</strong>
                 <small data-i18n="farmer">Farmer</small>
@@ -773,7 +773,7 @@
                 Contact our support team for any assistance.
             </p>
 
-            <button class="support-btn" data-i18n="getSupport" onclick="alert('Support hotline: 1800-123-KISAN. Our advisors are available Mon-Sat 9AM-6PM.');">
+            <button class="support-btn" data-i18n="getSupport" onclick="alert(typeof getTranslation==='function' ? getTranslation('supportHotlineMsg') : 'Support hotline: 1800-123-KISAN. Our advisors are available Mon-Sat 9AM-6PM.');">
                 Get Support
             </button>
 
@@ -873,7 +873,7 @@
 
                 <div class="profile" onclick="window.location.href='profile.html';" style="cursor: pointer;">
 
-                    <img src="../assets/images/farmer-profile.jpg" onerror="this.src='../assets/images/farmer.jpg'" class="topbar-photo" alt="Farmer">
+                    <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%2210%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M14%2052c0-9.94%208.06-18%2018-18s18%208.06%2018%2018%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E" class="topbar-photo" alt="Farmer">
 
                     <div>
 
@@ -963,11 +963,11 @@
                         My Farm Area
                     </small>
 
-                    <h3>
+                    <h3 data-i18n="acres5">
                         5 Acres
                     </h3>
 
-                    <p>
+                    <p data-i18n="trendSeasonUp12">
                         ↗ +12% from last season
                     </p>
 
@@ -990,7 +990,7 @@
                         Current Crop
                     </small>
 
-                    <h3>
+                    <h3 data-i18n="onion">
                         Onion
                     </h3>
 
@@ -1021,7 +1021,7 @@
                         ₹2,400
                     </h3>
 
-                    <p>
+                    <p data-i18n="trendMonthUp18">
                         ↗ +18% from last month
                     </p>
 
@@ -1044,7 +1044,7 @@
                         Market Opportunity
                     </small>
 
-                    <h3>
+                    <h3 data-i18n="high">
                         High
                     </h3>
 
@@ -1081,19 +1081,19 @@
 
                     <select class="select">
 
-                        <option>
+                        <option value="Onion" data-i18n="onion">
                             Onion
                         </option>
 
-                        <option>
+                        <option value="Tomato" data-i18n="tomato">
                             Tomato
                         </option>
 
-                        <option>
+                        <option value="Wheat" data-i18n="wheat">
                             Wheat
                         </option>
 
-                        <option>
+                        <option value="Soybean" data-i18n="soybean">
                             Soybean
                         </option>
 
@@ -1129,7 +1129,7 @@
 
                         <i class="bi bi-geo-alt-fill"></i>
 
-                        Pune, Maharashtra
+                        <span data-i18n="locPuneMh">Pune, Maharashtra</span>
 
                     </span>
 
@@ -1157,7 +1157,7 @@
 
                         <div class="weather-row">
 
-                            <span>
+                            <span data-i18n="humidityLabel">
                                 💧 Humidity
                             </span>
 
@@ -1169,11 +1169,11 @@
 
                         <div class="weather-row">
 
-                            <span>
+                            <span data-i18n="windLabel">
                                 💨 Wind
                             </span>
 
-                            <strong>
+                            <strong data-i18n="wind12Kmh">
                                 12 km/h
                             </strong>
 
@@ -1181,7 +1181,7 @@
 
                         <div class="weather-row">
 
-                            <span>
+                            <span data-i18n="rainChanceLabel">
                                 🌧 Rain Chance
                             </span>
 
@@ -1245,7 +1245,7 @@
 
                         </div>
 
-                        <strong>
+                        <strong data-i18n="tomato">
                             Tomato
                         </strong>
 
@@ -1278,7 +1278,7 @@
 
                         </div>
 
-                        <strong>
+                        <strong data-i18n="chili">
                             Chili
                         </strong>
 
@@ -1311,7 +1311,7 @@
 
                         </div>
 
-                        <strong>
+                        <strong data-i18n="wheat">
                             Wheat
                         </strong>
 
@@ -1344,7 +1344,7 @@
 
                         </div>
 
-                        <strong>
+                        <strong data-i18n="soybean">
                             Soyabean
                         </strong>
 
@@ -1401,7 +1401,7 @@
                                 ₹2,400
                             </strong>
 
-                            <small>
+                            <small data-i18n="perQuintal">
                                 /Quintal
                             </small>
 
@@ -1476,21 +1476,21 @@
 
         /* ================= MARKET CHART ================= */
 
-        new Chart(
+        const initialMonthLabels = {
+            en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+            mr: ["जाने", "फेब्रु", "मार्च", "एप्रि", "मे", "जून"],
+            hi: ["जन", "फर", "मार्च", "अप्रै", "मई", "जून"]
+        };
+        const activeLang = localStorage.getItem("kisanSetuLanguage") || "en";
+
+        window.dashboardPriceChart = new Chart(
             document.getElementById("priceChart"), {
 
                 type: "line",
 
                 data: {
 
-                    labels: [
-                        "Jan",
-                        "Feb",
-                        "Mar",
-                        "Apr",
-                        "May",
-                        "Jun"
-                    ],
+                    labels: initialMonthLabels[activeLang] || initialMonthLabels.en,
 
                     datasets: [
 
@@ -1572,9 +1572,18 @@
             }
         );
 
+        window.addEventListener("kisansetu-language-changed", function(e) {
+            const lang = e.detail.language;
+            if (window.dashboardPriceChart) {
+                window.dashboardPriceChart.data.labels = initialMonthLabels[lang] || initialMonthLabels.en;
+                window.dashboardPriceChart.update();
+            }
+        });
+
 
         // Multilingual translations handled centrally in js/language.js
     </script>
+    <script src="../js/api.js"></script>
     <script src="../js/farmer-common.js"></script>
     <script src="../js/language.js"></script>
 

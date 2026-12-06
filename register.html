@@ -213,8 +213,8 @@
                         <span data-i18n="createAccount">Create Account</span>
                     </span>
 
-                    <h1>Join KisanSetu 🌱</h1>
-                    <p>Enter your details to create your agriculture account.</p>
+                    <h1 data-i18n="joinKisanSetu">Join KisanSetu 🌱</h1>
+                    <p data-i18n="joinKisanSetuDesc">Enter your details to create your agriculture account.</p>
                 </div>
 
                 <div id="registerAlert" class="alert-msg"></div>
@@ -228,7 +228,7 @@
                             <label for="regFullName" data-i18n="fullName">Full Name</label>
                             <div class="input-box">
                                 <i class="bi bi-person"></i>
-                                <input type="text" id="regFullName" name="full_name" placeholder="Enter full name" required autocomplete="name">
+                                <input type="text" id="regFullName" name="full_name" placeholder="Enter full name" data-i18n-placeholder="enterFullName" required autocomplete="name">
                             </div>
                         </div>
 
@@ -236,31 +236,18 @@
                             <label for="regUsername" data-i18n="username">Username</label>
                             <div class="input-box">
                                 <i class="bi bi-at"></i>
-                                <input type="text" id="regUsername" name="username" placeholder="Choose a username" required autocomplete="username">
+                                <input type="text" id="regUsername" name="username" placeholder="Choose a username" data-i18n-placeholder="enterUsername" required autocomplete="username">
                             </div>
                         </div>
                     </div>
 
-                    <!-- Role & Mobile -->
-                    <div class="form-row">
-                        <div class="input-group">
-                            <label for="regRole" data-i18n="role">Account Role</label>
-                            <div class="input-box">
-                                <i class="bi bi-person-badge"></i>
-                                <select id="regRole" name="role" required>
-                                    <option value="farmer">Farmer (शेतकरी)</option>
-                                    <option value="vendor">Vendor / Trader (विक्रेता)</option>
-                                    <option value="government">Government Official (प्रशासकीय अधिकारी)</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <div class="input-group">
-                            <label for="regMobile" data-i18n="mobileNumber">Mobile Number</label>
-                            <div class="input-box">
-                                <i class="bi bi-phone"></i>
-                                <input type="tel" id="regMobile" name="mobile" placeholder="10-digit mobile" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" required autocomplete="tel">
-                            </div>
+                    <!-- Mobile Number (Farmer Account) -->
+                    <input type="hidden" id="regRole" name="role" value="FARMER">
+                    <div class="input-group">
+                        <label for="regMobile" data-i18n="mobileNumber">Mobile Number</label>
+                        <div class="input-box">
+                            <i class="bi bi-phone"></i>
+                            <input type="tel" id="regMobile" name="mobile" placeholder="10-digit mobile" data-i18n-placeholder="enterMobile" maxlength="10" pattern="[0-9]{10}" inputmode="numeric" required autocomplete="tel">
                         </div>
                     </div>
 
@@ -290,7 +277,7 @@
                             <label for="regTaluka" data-i18n="taluka">Taluka</label>
                             <div class="input-box">
                                 <i class="bi bi-geo"></i>
-                                <input type="text" id="regTaluka" name="taluka" placeholder="Enter taluka" required>
+                                <input type="text" id="regTaluka" name="taluka" placeholder="Enter taluka" data-i18n-placeholder="enterTaluka" required>
                             </div>
                         </div>
                     </div>
@@ -300,7 +287,7 @@
                         <label for="regVillage" data-i18n="village">Village</label>
                         <div class="input-box">
                             <i class="bi bi-house"></i>
-                            <input type="text" id="regVillage" name="village" placeholder="Enter your village" required>
+                            <input type="text" id="regVillage" name="village" placeholder="Enter your village" data-i18n-placeholder="enterVillage" required>
                         </div>
                     </div>
 
@@ -310,7 +297,7 @@
                             <label for="regPassword" data-i18n="password">Password</label>
                             <div class="input-box">
                                 <i class="bi bi-lock"></i>
-                                <input type="password" id="regPassword" name="password" placeholder="Min. 6 chars" required autocomplete="new-password">
+                                <input type="password" id="regPassword" name="password" placeholder="Min. 6 chars" data-i18n-placeholder="enterPassword" required autocomplete="new-password">
                                 <button type="button" class="password-toggle" onclick="togglePassword('regPassword', this)">
                                     <i class="bi bi-eye"></i>
                                 </button>
@@ -321,7 +308,7 @@
                             <label for="regConfirmPassword" data-i18n="confirmPassword">Confirm Password</label>
                             <div class="input-box">
                                 <i class="bi bi-lock-fill"></i>
-                                <input type="password" id="regConfirmPassword" name="confirm_password" placeholder="Re-enter password" required autocomplete="new-password">
+                                <input type="password" id="regConfirmPassword" name="confirm_password" placeholder="Re-enter password" data-i18n-placeholder="enterConfirmPassword" required autocomplete="new-password">
                                 <button type="button" class="password-toggle" onclick="togglePassword('regConfirmPassword', this)">
                                     <i class="bi bi-eye"></i>
                                 </button>
@@ -356,6 +343,7 @@
     </div>
 
     <!-- Scripts -->
+    <script src="js/api.js"></script>
     <script src="js/language.js"></script>
     <script>
         function togglePassword(inputId, button) {
@@ -373,15 +361,8 @@
             }
         }
 
-        // Check query param ?role=
-        const urlParams = new URLSearchParams(window.location.search);
-        const preselectedRole = urlParams.get("role");
-        if (preselectedRole && document.getElementById("regRole")) {
-            document.getElementById("regRole").value = preselectedRole;
-        }
-
         // Form Submit
-        document.getElementById("registerForm").addEventListener("submit", function(event) {
+        document.getElementById("registerForm").addEventListener("submit", async function(event) {
             event.preventDefault();
 
             const alertBox = document.getElementById("registerAlert");
@@ -393,7 +374,6 @@
 
             const fullName = document.getElementById("regFullName").value.trim();
             const username = document.getElementById("regUsername").value.trim();
-            const role = document.getElementById("regRole").value;
             const mobile = document.getElementById("regMobile").value.trim();
             const district = document.getElementById("regDistrict").value;
             const taluka = document.getElementById("regTaluka").value.trim();
@@ -401,70 +381,70 @@
             const password = document.getElementById("regPassword").value;
             const confirmPassword = document.getElementById("regConfirmPassword").value;
 
+            function tReg(key, fallback) {
+                return typeof window.getTranslation === "function" ? window.getTranslation(key, fallback) : fallback;
+            }
+
             // Validations
             if (!fullName || !username || !mobile || !district || !taluka || !village || !password || !confirmPassword) {
-                showAlert("Please fill in all required fields.", true);
+                showAlert(tReg("msgFillRequired", "Please fill in all required fields."), true);
                 return;
             }
 
             if (username.length < 3) {
-                showAlert("Username must be at least 3 characters long.", true);
+                showAlert(tReg("msgUsernameMin3", "Username must be at least 3 characters long."), true);
                 return;
             }
 
             if (!/^[0-9]{10}$/.test(mobile)) {
-                showAlert("Please enter a valid 10-digit mobile number.", true);
+                showAlert(tReg("msgValidMobile10", "Please enter a valid 10-digit mobile number."), true);
                 return;
             }
 
             if (password.length < 6) {
-                showAlert("Password must be at least 6 characters long.", true);
+                showAlert(tReg("msgPasswordMin6", "Password must be at least 6 characters long."), true);
                 return;
             }
 
             if (password !== confirmPassword) {
-                showAlert("Passwords do not match. Please check again.", true);
+                showAlert(tReg("msgPasswordMismatch", "Passwords do not match. Please check again."), true);
                 return;
             }
 
-            // Save in demo registry (Prepares for future Spring Boot POST /api/v1/auth/register)
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            if (submitBtn) submitBtn.disabled = true;
+
             try {
-                let users = JSON.parse(localStorage.getItem("kisanSetu_registered_users") || "{}");
-                if (users[username.toLowerCase()]) {
-                    showAlert("This username is already taken. Please choose another.", true);
-                    return;
+                if (window.KisanSetuAPI && window.KisanSetuAPI.auth) {
+                    window.KisanSetuAPI.clearAuth();
+                    await window.KisanSetuAPI.auth.register({
+                        username: username,
+                        password: password,
+                        fullName: fullName,
+                        mobile: mobile,
+                        district: district,
+                        taluka: taluka,
+                        village: village
+                    });
+                } else {
+                    localStorage.removeItem("farmerProfilePhoto");
+                    localStorage.removeItem("kisanSetuPhoto_" + username);
+                    localStorage.setItem("farmerUsername", username);
+                    localStorage.setItem("farmerName", fullName);
+                    localStorage.setItem("farmerMobile", mobile);
+                    localStorage.setItem("farmerDistrict", district);
+                    localStorage.setItem("farmerTaluka", taluka);
+                    localStorage.setItem("farmerVillage", village);
                 }
 
-                users[username.toLowerCase()] = {
-                    username: username,
-                    fullName: fullName,
-                    role: role,
-                    mobile: mobile,
-                    district: district,
-                    taluka: taluka,
-                    village: village,
-                    password: password
-                };
-
-                localStorage.setItem("kisanSetu_registered_users", JSON.stringify(users));
-
-                showAlert("Account created successfully! Redirecting to login...", false);
-
-                setTimeout(function() {
-                    if (role === "vendor") {
-                        window.location.href = "vendor-login.html";
-                    } else if (role === "government") {
-                        window.location.href = "government.html";
-                    } else {
-                        window.location.href = "farmer-login.html";
-                    }
-                }, 1000);
-
-            } catch (err) {
-                showAlert("Account created for demo! Redirecting to login...", false);
+                showAlert(tReg("msgAccountCreated", "Account created successfully! Redirecting to login..."), false);
                 setTimeout(function() {
                     window.location.href = "farmer-login.html";
                 }, 1000);
+            } catch (err) {
+                // If username is taken or server error
+                showAlert(err.message || tReg("msgRegisterFailed", "Could not complete registration. Please try again."), true);
+                if (submitBtn) submitBtn.disabled = false;
             }
         });
     </script>

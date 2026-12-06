@@ -257,7 +257,7 @@
                     <!-- Forgot Password -->
                     <div class="forgot-row">
 
-                        <a href="#" data-i18n="forgotPassword" onclick="alert('Password reset link will be sent to your registered mobile number in production.'); return false;">
+                        <a href="#" data-i18n="forgotPassword" onclick="alert(typeof getTranslation==='function' ? getTranslation('passwordResetAlert') : 'Password reset link will be sent to your registered mobile number in production.'); return false;">
                             Forgot Password?
                         </a>
 
@@ -310,11 +310,8 @@
 
     <!-- ================= JAVASCRIPT ================= -->
 
+    <script src="js/api.js"></script>
     <script src="js/login.js"></script>
-
-    <!-- IMPORTANT:
-         farmer-login.html is ROOT page,
-         so use js/language.js -->
     <script src="js/language.js"></script>
 
 </body>

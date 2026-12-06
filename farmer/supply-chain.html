@@ -34,7 +34,7 @@
             position: fixed;
             left: 0;
             top: 0;
-            width: 250px;
+            width: 260px;
             height: 100vh;
             background: rgba(255, 255, 255, 0.97);
             border-right: 1px solid #e1eee7;
@@ -161,7 +161,7 @@
         /* ================= MAIN ================= */
         
         .main {
-            margin-left: 250px;
+            margin-left: 260px;
             padding: 18px 28px 40px;
         }
         /* ================= TOPBAR ================= */
@@ -771,7 +771,7 @@
 
         <div class="profile-box">
 
-            <img src="../assets/images/farmer-profile.jpg" onerror="this.src='../assets/images/farmer.jpg'" class="sidebar-photo" alt="Farmer">
+            <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%2210%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M14%2052c0-9.94%208.06-18%2018-18s18%208.06%2018%2018%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E" class="sidebar-photo" alt="Farmer">
 
             <div>
 
@@ -932,7 +932,7 @@
                 <!-- PROFILE -->
 
                 <a href="profile.html" class="profile" title="View Profile">
-                    <img src="../assets/images/farmer-profile.jpg" class="topbar-photo" alt="Farmer" onerror="this.src='https://ui-avatars.com/api/?name=Farmer&background=16a34a&color=fff'">
+                    <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%2210%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M14%2052c0-9.94%208.06-18%2018-18s18%208.06%2018%2018%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E" class="topbar-photo" alt="Farmer">
                     <div>
                         <strong id="topbarFarmerName">Ramesh Patil</strong>
                         <small data-i18n="farmer">Farmer</small>
@@ -955,17 +955,17 @@
 
                 <div class="hero-badge">
 
-                    <i class="bi bi-diagram-3-fill"></i> Supply Chain
+                    <i class="bi bi-diagram-3-fill"></i> <span data-i18n="supplyChain">Supply Chain</span>
 
                 </div>
 
 
-                <h1>
+                <h1 data-i18n="supplyChainHeroTitle">
                     From Farm to Market
                 </h1>
 
 
-                <p>
+                <p data-i18n="supplyChainHeroSubtitle">
 
                     Track the journey of your crops and understand the supply chain to get better market insights and prices.
 
@@ -997,13 +997,13 @@
                 <div>
 
                     <small>
-                    Total Production<br>
-                    in Region
+                    <span data-i18n="totalProduction">Total Production</span><br>
+                    <span data-i18n="inRegion">in Region</span>
                 </small>
 
                     <h3>
                         1,25,000
-                        <span style="font-size:13px;">
+                        <span style="font-size:13px;" data-i18n="tonsUnit">
                         tons
                     </span>
                     </h3>
@@ -1012,7 +1012,7 @@
                     ↑ 12%
                 </span>
 
-                    <small>
+                    <small data-i18n="vsLastSeason">
                     vs last season
                 </small>
 
@@ -1034,13 +1034,13 @@
                 <div>
 
                     <small>
-                    Transport<br>
-                    Availability
+                    <span data-i18n="transportLabel">Transport</span><br>
+                    <span data-i18n="availabilityLabel">Availability</span>
                 </small>
 
                     <h3>
                         450
-                        <span style="font-size:13px;">
+                        <span style="font-size:13px;" data-i18n="trucksUnit">
                         trucks
                     </span>
                     </h3>
@@ -1049,7 +1049,7 @@
                     ↑ 8%
                 </span>
 
-                    <small>
+                    <small data-i18n="vsLastMonth">
                     vs last month
                 </small>
 
@@ -1070,13 +1070,13 @@
 
                 <div>
 
-                    <small>
+                    <small data-i18n="storageCapacity">
                     Storage Capacity
                 </small>
 
                     <h3>
                         2,300
-                        <span style="font-size:13px;">
+                        <span style="font-size:13px;" data-i18n="tonsUnit">
                         tons
                     </span>
                     </h3>
@@ -1085,7 +1085,7 @@
                     ↑ 15%
                 </span>
 
-                    <small>
+                    <small data-i18n="availableNearby">
                     available nearby
                 </small>
 
@@ -1106,11 +1106,11 @@
 
                 <div>
 
-                    <small>
+                    <small data-i18n="marketDemand">
                     Market Demand
                 </small>
 
-                    <h3>
+                    <h3 data-i18n="high">
                         High
                     </h3>
 
@@ -1118,7 +1118,7 @@
                     ↑ 20%
                 </span>
 
-                    <small>
+                    <small data-i18n="forSelectedCrops">
                     for selected crops
                 </small>
 
@@ -1146,7 +1146,7 @@
 
                     <i class="bi bi-diagram-3-fill"></i>
 
-                    <h2>
+                    <h2 data-i18n="supplyChainFlow">
                         Supply Chain Flow
                     </h2>
 
@@ -1166,11 +1166,11 @@
 
                         </div>
 
-                        <strong>
+                        <strong data-i18n="farmer">
                         Farmer
                     </strong>
 
-                        <span>
+                        <span data-i18n="scProduction">
                         Production
                     </span>
 
@@ -1189,11 +1189,11 @@
 
                         </div>
 
-                        <strong>
+                        <strong data-i18n="scCollectionCenter">
                         Collection Center
                     </strong>
 
-                        <span>
+                        <span data-i18n="scAggregation">
                         Aggregation
                     </span>
 
@@ -1212,11 +1212,11 @@
 
                         </div>
 
-                        <strong>
+                        <strong data-i18n="scTransportation">
                         Transportation
                     </strong>
 
-                        <span>
+                        <span data-i18n="scLogistics">
                         Logistics
                     </span>
 
@@ -1235,11 +1235,11 @@
 
                         </div>
 
-                        <strong>
+                        <strong data-i18n="scStorage">
                         Storage
                     </strong>
 
-                        <span>
+                        <span data-i18n="scWarehousing">
                         Warehousing
                     </span>
 
@@ -1258,11 +1258,11 @@
 
                         </div>
 
-                        <strong>
+                        <strong data-i18n="scMarket">
                         Market
                     </strong>
 
-                        <span>
+                        <span data-i18n="scWholesaleRetail">
                         Wholesale / Retail
                     </span>
 
@@ -1285,7 +1285,7 @@
 
                     <i class="bi bi-geo-alt-fill"></i>
 
-                    <h2>
+                    <h2 data-i18n="supplyChainMap">
                         Supply Chain Map
                     </h2>
 
@@ -1302,19 +1302,19 @@
                     <div class="map-label">
 
                         <div>
-                            <span class="dot farm-dot"></span> Farm Location
+                            <span class="dot farm-dot"></span> <span data-i18n="farmLocation">Farm Location</span>
                         </div>
 
                         <div>
-                            <span class="dot center-dot"></span> Collection Center
+                            <span class="dot center-dot"></span> <span data-i18n="scCollectionCenter">Collection Center</span>
                         </div>
 
                         <div>
-                            <span class="dot warehouse-dot"></span> Warehouse
+                            <span class="dot warehouse-dot"></span> <span data-i18n="warehouseLabel">Warehouse</span>
                         </div>
 
                         <div>
-                            <span class="dot market-dot"></span> Market
+                            <span class="dot market-dot"></span> <span data-i18n="scMarket">Market</span>
                         </div>
 
                     </div>
@@ -1343,7 +1343,7 @@
 
                     <i class="bi bi-bar-chart-fill"></i>
 
-                    <h2>
+                    <h2 data-i18n="marketDemandCropsTitle">
                         Market Demand for Major Crops
                     </h2>
 
@@ -1366,7 +1366,7 @@
                         background:#0aa65a;
                         margin-right:4px;
                         "
-                    ></span> Current Demand
+                    ></span> <span data-i18n="currentDemand">Current Demand</span>
                     </span>
 
 
@@ -1379,7 +1379,7 @@
                         background:#a8e4bd;
                         margin-right:4px;
                         "
-                    ></span> Expected Demand
+                    ></span> <span data-i18n="expectedDemand">Expected Demand</span>
                     </span>
 
                 </div>
@@ -1394,7 +1394,7 @@
 
                         <div class="bar light" style="height:88%;"></div>
 
-                        <span class="bar-label">
+                        <span class="bar-label" data-i18n="onion">
                         Onion
                     </span>
 
@@ -1407,7 +1407,7 @@
 
                         <div class="bar light" style="height:65%;"></div>
 
-                        <span class="bar-label">
+                        <span class="bar-label" data-i18n="soybean">
                         Soybean
                     </span>
 
@@ -1420,7 +1420,7 @@
 
                         <div class="bar light" style="height:45%;"></div>
 
-                        <span class="bar-label">
+                        <span class="bar-label" data-i18n="cotton">
                         Cotton
                     </span>
 
@@ -1433,7 +1433,7 @@
 
                         <div class="bar light" style="height:39%;"></div>
 
-                        <span class="bar-label">
+                        <span class="bar-label" data-i18n="turmeric">
                         Turmeric
                     </span>
 
@@ -1446,7 +1446,7 @@
 
                         <div class="bar light" style="height:22%;"></div>
 
-                        <span class="bar-label">
+                        <span class="bar-label" data-i18n="wheat">
                         Wheat
                     </span>
 
@@ -1467,7 +1467,7 @@
 
                     <i class="bi bi-truck"></i>
 
-                    <h2>
+                    <h2 data-i18n="availableTransport">
                         Available Transport
                     </h2>
 
@@ -1484,13 +1484,13 @@
                         Mahesh Transport
                     </strong>
 
-                        <span>
+                        <span data-i18n="trucks20Avail">
                         20 trucks available
                     </span>
 
                     </div>
 
-                    <button class="contact-btn">
+                    <button class="contact-btn" data-i18n="contact">
                     Contact
                 </button>
 
@@ -1507,13 +1507,13 @@
                         Shree Logistics
                     </strong>
 
-                        <span>
+                        <span data-i18n="trucks15Avail">
                         15 trucks available
                     </span>
 
                     </div>
 
-                    <button class="contact-btn">
+                    <button class="contact-btn" data-i18n="contact">
                     Contact
                 </button>
 
@@ -1530,20 +1530,20 @@
                         Patil Transport
                     </strong>
 
-                        <span>
+                        <span data-i18n="trucks10Avail">
                         10 trucks available
                     </span>
 
                     </div>
 
-                    <button class="contact-btn">
+                    <button class="contact-btn" data-i18n="contact">
                     Contact
                 </button>
 
                 </div>
 
 
-                <a href="#" class="view-more">
+                <a href="#" class="view-more" data-i18n="viewMoreArrow">
                 View More →
             </a>
 
@@ -1559,7 +1559,7 @@
 
                     <i class="bi bi-bell-fill"></i>
 
-                    <h2>
+                    <h2 data-i18n="recentScUpdates">
                         Recent Supply Chain Updates
                     </h2>
 
@@ -1571,11 +1571,11 @@
 
                     <div class="update">
 
-                        <strong>
+                        <strong data-i18n="scUp1">
                         Your crops collected from village center
                     </strong>
 
-                        <span>
+                        <span data-i18n="scTime2h">
                         2 hours ago
                     </span>
 
@@ -1584,11 +1584,11 @@
 
                     <div class="update orange">
 
-                        <strong>
+                        <strong data-i18n="scUp2">
                         Transport in transit to Pune warehouse
                     </strong>
 
-                        <span>
+                        <span data-i18n="scTime5h">
                         5 hours ago
                     </span>
 
@@ -1597,11 +1597,11 @@
 
                     <div class="update blue">
 
-                        <strong>
+                        <strong data-i18n="scUp3">
                         Stock reached Pune warehouse
                     </strong>
 
-                        <span>
+                        <span data-i18n="scTime1d">
                         1 day ago
                     </span>
 
@@ -1610,11 +1610,11 @@
 
                     <div class="update red">
 
-                        <strong>
+                        <strong data-i18n="scUp4">
                         Listed in Pune Market
                     </strong>
 
-                        <span>
+                        <span data-i18n="scTime1d">
                         1 day ago
                     </span>
 
@@ -1649,6 +1649,7 @@
 
         }
     </script>
+    <script src="../js/api.js"></script>
     <script src="../js/farmer-common.js"></script>
     <script src="../js/language.js"></script>
 

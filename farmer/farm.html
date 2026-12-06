@@ -38,7 +38,7 @@
             position: fixed;
             left: 0;
             top: 0;
-            width: 270px;
+            width: 260px;
             height: 100vh;
             padding: 18px 15px;
             background: linear-gradient(180deg, rgba(255, 255, 255, .98), rgba(247, 253, 249, .96));
@@ -160,7 +160,7 @@
             margin-bottom: 5px;
             border-radius: 13px;
             color: #36574b;
-            font-size: 13px;
+            font-size: 14px;
             font-weight: 600;
             transition: .25s;
         }
@@ -221,7 +221,7 @@
         /* ================= MAIN ================= */
         
         .main {
-            margin-left: 270px;
+            margin-left: 260px;
             padding: 24px 30px 40px;
         }
         
@@ -858,7 +858,7 @@
 
             <div class="sidebar-profile-content">
 
-                <img id="sidebarPhoto" class="sidebar-photo" src="../assets/images/farmer-profile.jpg" onerror="this.src='../assets/images/farmer.jpg'" alt="Profile">
+                <img id="sidebarPhoto" class="sidebar-photo" src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%2210%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M14%2052c0-9.94%208.06-18%2018-18s18%208.06%2018%2018%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E" alt="Profile">
 
                 <div class="sidebar-profile-info">
 
@@ -1045,7 +1045,7 @@
                 <!-- TOPBAR PROFILE PILL -->
 
                 <a href="profile.html" class="profile" title="View Profile">
-                    <img src="../assets/images/farmer-profile.jpg" class="topbar-photo" alt="Farmer" onerror="this.src='https://ui-avatars.com/api/?name=Farmer&background=16a34a&color=fff'">
+                    <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%2210%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M14%2052c0-9.94%208.06-18%2018-18s18%208.06%2018%2018%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E" class="topbar-photo" alt="Farmer">
                     <div>
                         <strong id="topbarFarmerName">Ramesh Patil</strong>
                         <small data-i18n="farmer">Farmer</small>
@@ -1117,7 +1117,7 @@
                         Total Farm Area
                     </small>
 
-                    <strong id="farmAreaDisplay">
+                    <strong id="farmAreaDisplay" data-i18n="acres5">
                         5 Acres
                     </strong>
 
@@ -1138,7 +1138,7 @@
                         Irrigation
                     </small>
 
-                    <strong>
+                    <strong data-i18n="dripSystem">
                         Drip
                     </strong>
 
@@ -1190,7 +1190,7 @@
 
                     </div>
 
-                    <span class="card-link">
+                    <span class="card-link" data-i18n="maharashtra">
                         Maharashtra
                     </span>
 
@@ -1218,7 +1218,7 @@
                             Farm Area
                         </small>
 
-                        <strong id="farmAreaDetail">
+                        <strong id="farmAreaDetail" data-i18n="acres5">
                             5 Acres
                         </strong>
 
@@ -1296,7 +1296,7 @@
                             Cultivated Area
                         </small>
 
-                        <strong id="cultivatedArea">
+                        <strong id="cultivatedArea" data-i18n="acres5">
                             5 Acres
                         </strong>
 
@@ -1339,7 +1339,7 @@
                                 Village
                             </label>
 
-                            <input type="text" id="editVillage" placeholder="Enter village">
+                            <input type="text" id="editVillage" placeholder="Enter village" data-i18n-placeholder="enterVillage">
 
                         </div>
 
@@ -1350,7 +1350,7 @@
                                 Taluka
                             </label>
 
-                            <input type="text" id="editFarmTaluka" placeholder="Enter taluka">
+                            <input type="text" id="editFarmTaluka" placeholder="Enter taluka" data-i18n-placeholder="enterTaluka">
 
                         </div>
 
@@ -1459,7 +1459,7 @@
                                     Onion
                                 </strong>
 
-                                <small>
+                                <small data-i18n="nashikRedVariety">
                                     Nashik Red Variety
                                 </small>
 
@@ -1502,7 +1502,7 @@
                                 Sowing Date
                             </small>
 
-                            <strong>
+                            <strong data-i18n="july15_2026">
                                 15 July 2026
                             </strong>
 
@@ -1515,7 +1515,7 @@
                                 Expected Harvest
                             </small>
 
-                            <strong>
+                            <strong data-i18n="nov2026">
                                 Nov 2026
                             </strong>
 
@@ -1528,7 +1528,7 @@
                                 Area
                             </small>
 
-                            <strong>
+                            <strong data-i18n="acres3">
                                 3 Acres
                             </strong>
 
@@ -1541,7 +1541,7 @@
                                 Crop Duration
                             </small>
 
-                            <strong>
+                            <strong data-i18n="days120">
                                 120 Days
                             </strong>
 
@@ -1601,7 +1601,7 @@
 
                         </div>
 
-                        <span class="irrigation-value">
+                        <span class="irrigation-value" data-i18n="dripSystem">
                             Drip
                         </span>
 
@@ -1659,7 +1659,7 @@
 
                         </div>
 
-                        <span class="irrigation-value">
+                        <span class="irrigation-value" data-i18n="borewell">
                             Borewell
                         </span>
 
@@ -1688,7 +1688,7 @@
 
                         </div>
 
-                        <span class="irrigation-value">
+                        <span class="irrigation-value" data-i18n="every2Days">
                             Every 2 Days
                         </span>
 
@@ -1779,7 +1779,7 @@
                             Equipment
                         </span>
 
-                        <small class="resource-status">
+                        <small class="resource-status" data-i18n="items6">
                             6 Items
                         </small>
 
@@ -1847,7 +1847,7 @@
                             Avg. Yield
                         </small>
 
-                        <strong>
+                        <strong data-i18n="qPerAcre18">
                             18 Q/Acre
                         </strong>
 
@@ -1958,51 +1958,51 @@
 
                         <tr>
 
-                            <td>Kharif</td>
+                            <td data-i18n="seasonKharif">Kharif</td>
 
                             <td>
-                                <strong>Soybean</strong>
+                                <strong data-i18n="soybean">Soybean</strong>
                             </td>
 
                             <td>2025</td>
 
-                            <td>3 Acres</td>
+                            <td data-i18n="acres3">3 Acres</td>
 
-                            <td>17 Q/Acre</td>
+                            <td data-i18n="qPerAcre17">17 Q/Acre</td>
 
                         </tr>
 
 
                         <tr>
 
-                            <td>Rabi</td>
+                            <td data-i18n="seasonRabi">Rabi</td>
 
                             <td>
-                                <strong>Wheat</strong>
+                                <strong data-i18n="wheat">Wheat</strong>
                             </td>
 
                             <td>2025</td>
 
-                            <td>2 Acres</td>
+                            <td data-i18n="acres2">2 Acres</td>
 
-                            <td>19 Q/Acre</td>
+                            <td data-i18n="qPerAcre19">19 Q/Acre</td>
 
                         </tr>
 
 
                         <tr>
 
-                            <td>Kharif</td>
+                            <td data-i18n="seasonKharif">Kharif</td>
 
                             <td>
-                                <strong>Onion</strong>
+                                <strong data-i18n="onion">Onion</strong>
                             </td>
 
                             <td>2024</td>
 
-                            <td>3 Acres</td>
+                            <td data-i18n="acres3">3 Acres</td>
 
-                            <td>20 Q/Acre</td>
+                            <td data-i18n="qPerAcre20">20 Q/Acre</td>
 
                         </tr>
 
@@ -2099,15 +2099,13 @@
                 .textContent = village;
 
 
+            const activeUser = localStorage.getItem("farmerUsername") || "";
             const savedPhoto =
-                localStorage.getItem("farmerProfilePhoto");
+                localStorage.getItem("farmerProfilePhoto") ||
+                (activeUser ? localStorage.getItem("kisanSetuPhoto_" + activeUser) : null);
 
-            if (savedPhoto) {
-
-                document
-                    .getElementById("sidebarPhoto")
-                    .src = savedPhoto;
-
+            if (window.applyFarmerProfilePhoto) {
+                window.applyFarmerProfilePhoto(savedPhoto, name);
             }
 
         }
@@ -2176,7 +2174,9 @@
             ) {
 
                 alert(
-                    "Please fill all farm details."
+                    typeof window.getTranslation === "function"
+                        ? window.getTranslation("msgFillRequired", "Please fill all farm details.")
+                        : "Please fill all farm details."
                 );
 
                 return;
@@ -2208,6 +2208,13 @@
                 district
             );
 
+            if (window.KisanSetuAPI && window.KisanSetuAPI.farm) {
+                window.KisanSetuAPI.farm.saveFarm({
+                    farmName: farmName,
+                    totalArea: parseFloat(farmArea) || 5.0,
+                    cultivatedArea: (parseFloat(farmArea) || 5.0) * 0.9
+                }).catch(console.warn);
+            }
 
             loadFarmerData();
 
@@ -2218,7 +2225,9 @@
 
 
             alert(
-                "Farm details updated successfully!"
+                typeof window.getTranslation === "function"
+                    ? window.getTranslation("farmSavedMsg", "Farm details updated successfully!")
+                    : "Farm details updated successfully!"
             );
 
         }
@@ -2243,7 +2252,9 @@
         function getSupport() {
 
             alert(
-                "KisanSetu Support Team will help you."
+                typeof window.getTranslation === "function"
+                    ? window.getTranslation("supportHotlineMsg", "KisanSetu Support Team will help you.")
+                    : "KisanSetu Support Team will help you."
             );
 
         }
@@ -2262,6 +2273,7 @@
             }
         );
     </script>
+    <script src="../js/api.js"></script>
     <script src="../js/farmer-common.js"></script>
     <script src="../js/language.js"></script>
 

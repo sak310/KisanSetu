@@ -40,7 +40,7 @@
             position: fixed;
             left: 0;
             top: 0;
-            width: 250px;
+            width: 260px;
             height: 100vh;
             background: rgba(255, 255, 255, 0.96);
             border-right: 1px solid #dceee3;
@@ -167,7 +167,7 @@
         ===================================================== */
         
         .main {
-            margin-left: 250px;
+            margin-left: 260px;
             min-height: 100vh;
             padding: 18px 25px 35px;
         }
@@ -819,18 +819,18 @@
 
         <div class="profile-mini">
 
-            <img src="../assets/images/farmer-profile.jpg" alt="Farmer" onerror="this.src='https://ui-avatars.com/api/?name=Farmer&background=16a34a&color=fff'">
+            <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%2210%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M14%2052c0-9.94%208.06-18%2018-18s18%208.06%2018%2018%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E" alt="Farmer">
 
             <h6 id="sidebarName">
                 Suresh Patil
             </h6>
 
-            <p>
+            <p data-i18n="farmer">
                 Farmer
             </p>
 
             <p class="online">
-                ● Online
+                ● <span data-i18n="online">Online</span>
             </p>
 
         </div>
@@ -961,7 +961,7 @@
 
                 <!-- PROFILE PILL -->
                 <a href="profile.html" class="profile" title="View Profile">
-                    <img src="../assets/images/farmer-profile.jpg" class="topbar-photo" alt="Profile" onerror="this.src='https://ui-avatars.com/api/?name=Farmer&background=16a34a&color=fff'">
+                    <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%2210%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M14%2052c0-9.94%208.06-18%2018-18s18%208.06%2018%2018%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E" class="topbar-photo" alt="Profile">
                     <div>
                         <strong id="topbarFarmerName">Ramesh Patil</strong>
                         <small data-i18n="farmer">Farmer</small>
@@ -982,19 +982,19 @@
 
             <div class="hero-badge">
 
-                <i class="bi bi-bank"></i> Government Schemes
+                <i class="bi bi-bank"></i> <span data-i18n="schemesBadge">Government Schemes</span>
 
             </div>
 
 
-            <h1>
+            <h1 data-i18n="schemesHeroTitle">
 
                 Support for a Brighter Farming Future
 
             </h1>
 
 
-            <p>
+            <p data-i18n="schemesHeroText">
 
                 Explore government schemes and financial support available for farmers to improve productivity, reduce risk and increase income.
 
@@ -1015,37 +1015,37 @@
 
                 <i class="bi bi-search"></i>
 
-                <input type="text" id="schemeSearch" placeholder="Search schemes...">
+                <input type="text" id="schemeSearch" placeholder="Search schemes..." data-i18n-placeholder="searchSchemesPlaceholder">
 
             </div>
 
 
-            <span class="filter-title">
+            <span class="filter-title" data-i18n="categoryFilter">
             Category:
         </span>
 
 
-            <button class="filter-btn active" data-category="all">
+            <button class="filter-btn active" data-category="all" data-i18n="all">
             All
         </button>
 
 
-            <button class="filter-btn" data-category="financial">
+            <button class="filter-btn" data-category="financial" data-i18n="financialSupport">
             Financial Support
         </button>
 
 
-            <button class="filter-btn" data-category="insurance">
+            <button class="filter-btn" data-category="insurance" data-i18n="cropInsurance">
             Crop Insurance
         </button>
 
 
-            <button class="filter-btn" data-category="irrigation">
+            <button class="filter-btn" data-category="irrigation" data-i18n="irrigationFilter">
             Irrigation
         </button>
 
 
-            <button class="filter-btn" data-category="soil">
+            <button class="filter-btn" data-category="soil" data-i18n="soilHealthFilter">
             Soil Health
         </button>
 
@@ -1081,21 +1081,21 @@
                         </div>
 
 
-                        <span class="category">
+                        <span class="category" data-i18n="schFinancialCat">
 
                         Financial Support
 
                     </span>
 
 
-                        <h3>
+                        <h3 data-i18n="schPmKisanTitle">
 
                             PM-KISAN Samman Nidhi
 
                         </h3>
 
 
-                        <p>
+                        <p data-i18n="schPmKisanDesc">
 
                             Income support for eligible farmer families to help meet agricultural needs.
 
@@ -1108,7 +1108,7 @@
 
                                 <i class="bi bi-person-check"></i>
 
-                                <b>Eligibility:</b> Farmers
+                                <b data-i18n="eligibility">Eligibility:</b> <span data-i18n="schFarmersLabel">Farmers</span>
 
                             </div>
 
@@ -1117,7 +1117,7 @@
 
                                 <i class="bi bi-cash"></i>
 
-                                <b>Benefit:</b> Financial Support
+                                <b data-i18n="benefit">Benefit:</b> <span data-i18n="schFinancialCat">Financial Support</span>
 
                             </div>
 
@@ -1126,7 +1126,7 @@
 
                                 <i class="bi bi-bank"></i>
 
-                                <b>Mode:</b> Direct Transfer
+                                <b data-i18n="schModeLabel">Mode:</b> <span data-i18n="schDirectTransfer">Direct Transfer</span>
 
                             </div>
 
@@ -1135,7 +1135,7 @@
 
                         <button class="scheme-btn" onclick="showDetails('PM-KISAN Samman Nidhi')">
 
-                        View Details
+                        <span data-i18n="viewDetails">View Details</span>
 
                         <i class="bi bi-arrow-right"></i>
 
@@ -1156,21 +1156,21 @@
                         </div>
 
 
-                        <span class="category insurance">
+                        <span class="category insurance" data-i18n="schInsuranceCat">
 
                         Crop Insurance
 
                     </span>
 
 
-                        <h3>
+                        <h3 data-i18n="schPmfbyTitle">
 
                             Pradhan Mantri Fasal Bima Yojana
 
                         </h3>
 
 
-                        <p>
+                        <p data-i18n="schPmfbyDesc">
 
                             Crop insurance protection against eligible natural risks and crop losses.
 
@@ -1183,7 +1183,7 @@
 
                                 <i class="bi bi-person-check"></i>
 
-                                <b>Eligibility:</b> Farmers
+                                <b data-i18n="eligibility">Eligibility:</b> <span data-i18n="schFarmersLabel">Farmers</span>
 
                             </div>
 
@@ -1192,7 +1192,7 @@
 
                                 <i class="bi bi-shield-check"></i>
 
-                                <b>Coverage:</b> Crop Loss
+                                <b data-i18n="schCoverageLabel">Coverage:</b> <span data-i18n="cropLoss">Crop Loss</span>
 
                             </div>
 
@@ -1201,7 +1201,7 @@
 
                                 <i class="bi bi-cash"></i>
 
-                                <b>Support:</b> Insurance
+                                <b data-i18n="schSupportLabel">Support:</b> <span data-i18n="schInsuranceWord">Insurance</span>
 
                             </div>
 
@@ -1210,7 +1210,7 @@
 
                         <button class="scheme-btn" onclick="showDetails('Pradhan Mantri Fasal Bima Yojana')">
 
-                        View Details
+                        <span data-i18n="viewDetails">View Details</span>
 
                         <i class="bi bi-arrow-right"></i>
 
@@ -1231,21 +1231,21 @@
                         </div>
 
 
-                        <span class="category irrigation">
+                        <span class="category irrigation" data-i18n="schIrrigationCat">
 
                         Irrigation Support
 
                     </span>
 
 
-                        <h3>
+                        <h3 data-i18n="schPmksyTitle">
 
                             PM Krishi Sinchayee Yojana
 
                         </h3>
 
 
-                        <p>
+                        <p data-i18n="schPmksyDesc">
 
                             Improve irrigation coverage and promote efficient water use in agriculture.
 
@@ -1258,7 +1258,7 @@
 
                                 <i class="bi bi-person-check"></i>
 
-                                <b>Eligibility:</b> Farmers
+                                <b data-i18n="eligibility">Eligibility:</b> <span data-i18n="schFarmersLabel">Farmers</span>
 
                             </div>
 
@@ -1267,7 +1267,7 @@
 
                                 <i class="bi bi-droplet"></i>
 
-                                <b>Benefit:</b> Irrigation Support
+                                <b data-i18n="benefit">Benefit:</b> <span data-i18n="schIrrigationCat">Irrigation Support</span>
 
                             </div>
 
@@ -1276,7 +1276,7 @@
 
                                 <i class="bi bi-tree"></i>
 
-                                <b>Focus:</b> Water Saving
+                                <b data-i18n="schFocusLabel">Focus:</b> <span data-i18n="schWaterSaving">Water Saving</span>
 
                             </div>
 
@@ -1285,7 +1285,7 @@
 
                         <button class="scheme-btn" onclick="showDetails('PM Krishi Sinchayee Yojana')">
 
-                        View Details
+                        <span data-i18n="viewDetails">View Details</span>
 
                         <i class="bi bi-arrow-right"></i>
 
@@ -1306,21 +1306,21 @@
                         </div>
 
 
-                        <span class="category soil">
+                        <span class="category soil" data-i18n="soilHealthFilter">
 
                         Soil Health
 
                     </span>
 
 
-                        <h3>
+                        <h3 data-i18n="schSoilHealthTitle">
 
                             Soil Health Card Scheme
 
                         </h3>
 
 
-                        <p>
+                        <p data-i18n="schSoilHealthDesc">
 
                             Soil testing information and recommendations for better crop productivity.
 
@@ -1333,7 +1333,7 @@
 
                                 <i class="bi bi-person-check"></i>
 
-                                <b>Eligibility:</b> Farmers
+                                <b data-i18n="eligibility">Eligibility:</b> <span data-i18n="schFarmersLabel">Farmers</span>
 
                             </div>
 
@@ -1342,7 +1342,7 @@
 
                                 <i class="bi bi-flask"></i>
 
-                                <b>Benefit:</b> Soil Testing
+                                <b data-i18n="benefit">Benefit:</b> <span data-i18n="schSoilTesting">Soil Testing</span>
 
                             </div>
 
@@ -1351,7 +1351,7 @@
 
                                 <i class="bi bi-graph-up"></i>
 
-                                <b>Focus:</b> Productivity
+                                <b data-i18n="schFocusLabel">Focus:</b> <span data-i18n="schProductivity">Productivity</span>
 
                             </div>
 
@@ -1360,7 +1360,7 @@
 
                         <button class="scheme-btn" onclick="showDetails('Soil Health Card Scheme')">
 
-                        View Details
+                        <span data-i18n="viewDetails">View Details</span>
 
                         <i class="bi bi-arrow-right"></i>
 
@@ -1381,21 +1381,21 @@
                         </div>
 
 
-                        <span class="category">
+                        <span class="category" data-i18n="schEquipmentCat">
 
                         Equipment
 
                     </span>
 
 
-                        <h3>
+                        <h3 data-i18n="schMachineryTitle">
 
                             Farm Machinery Support
 
                         </h3>
 
 
-                        <p>
+                        <p data-i18n="schMachineryDesc">
 
                             Support for agricultural machinery and equipment used by farmers.
 
@@ -1408,7 +1408,7 @@
 
                                 <i class="bi bi-person-check"></i>
 
-                                <b>Eligibility:</b> Farmers
+                                <b data-i18n="eligibility">Eligibility:</b> <span data-i18n="schFarmersLabel">Farmers</span>
 
                             </div>
 
@@ -1417,7 +1417,7 @@
 
                                 <i class="bi bi-tools"></i>
 
-                                <b>Benefit:</b> Machinery Support
+                                <b data-i18n="benefit">Benefit:</b> <span data-i18n="schMachinerySupport">Machinery Support</span>
 
                             </div>
 
@@ -1426,7 +1426,7 @@
 
                                 <i class="bi bi-gear"></i>
 
-                                <b>Focus:</b> Farm Equipment
+                                <b data-i18n="schFocusLabel">Focus:</b> <span data-i18n="schFarmEquipment">Farm Equipment</span>
 
                             </div>
 
@@ -1435,7 +1435,7 @@
 
                         <button class="scheme-btn" onclick="showDetails('Farm Machinery Support')">
 
-                        View Details
+                        <span data-i18n="viewDetails">View Details</span>
 
                         <i class="bi bi-arrow-right"></i>
 
@@ -1456,21 +1456,21 @@
                         </div>
 
 
-                        <span class="category">
+                        <span class="category" data-i18n="schInputCat">
 
                         Agriculture Input
 
                     </span>
 
 
-                        <h3>
+                        <h3 data-i18n="schSeedTitle">
 
                             Quality Seed Support Scheme
 
                         </h3>
 
 
-                        <p>
+                        <p data-i18n="schSeedDesc">
 
                             Support related to quality seeds and improved planting material.
 
@@ -1483,7 +1483,7 @@
 
                                 <i class="bi bi-person-check"></i>
 
-                                <b>Eligibility:</b> Farmers
+                                <b data-i18n="eligibility">Eligibility:</b> <span data-i18n="schFarmersLabel">Farmers</span>
 
                             </div>
 
@@ -1492,7 +1492,7 @@
 
                                 <i class="bi bi-flower1"></i>
 
-                                <b>Benefit:</b> Seed Support
+                                <b data-i18n="benefit">Benefit:</b> <span data-i18n="schSeedSupport">Seed Support</span>
 
                             </div>
 
@@ -1501,7 +1501,7 @@
 
                                 <i class="bi bi-check-circle"></i>
 
-                                <b>Focus:</b> Better Yield
+                                <b data-i18n="schFocusLabel">Focus:</b> <span data-i18n="schBetterYield">Better Yield</span>
 
                             </div>
 
@@ -1510,7 +1510,7 @@
 
                         <button class="scheme-btn" onclick="showDetails('Quality Seed Support Scheme')">
 
-                        View Details
+                        <span data-i18n="viewDetails">View Details</span>
 
                         <i class="bi bi-arrow-right"></i>
 
@@ -1538,14 +1538,14 @@
 
                                 <i class="bi bi-star-fill"></i>
 
-                                <h3>
+                                <h3 data-i18n="recommendedSchemes">
                                     Recommended Schemes for You
                                 </h3>
 
                             </div>
 
 
-                            <div class="recommended-subtitle">
+                            <div class="recommended-subtitle" data-i18n="recommendedSubtitle">
 
                                 Based on your farm details (District: Pune, Crop: Onion)
 
@@ -1554,8 +1554,8 @@
                         </div>
 
 
-                        <a href="#" class="view-all">
-                        View All Schemes →
+                        <a href="#" class="view-all" data-i18n="viewAll">
+                        View All →
                     </a>
 
                     </div>
@@ -1578,15 +1578,15 @@
 
                             <div>
 
-                                <h5>
+                                <h5 data-i18n="schOnionSupportTitle">
                                     Onion Price Support
                                 </h5>
 
-                                <span class="recommend-tag">
+                                <span class="recommend-tag" data-i18n="schMarketSupport">
                                 Market Support
                             </span>
 
-                                <p>
+                                <p data-i18n="schOnionSupportDesc">
                                     Relevant support information for onion growers.
                                 </p>
 
@@ -1609,15 +1609,15 @@
 
                             <div>
 
-                                <h5>
+                                <h5 data-i18n="schMicroIrrigation">
                                     Micro Irrigation
                                 </h5>
 
-                                <span class="recommend-tag">
+                                <span class="recommend-tag" data-i18n="schIrrigationWord">
                                 Irrigation
                             </span>
 
-                                <p>
+                                <p data-i18n="schMicroIrrigationDesc">
                                     Support related to drip and sprinkler systems.
                                 </p>
 
@@ -1640,15 +1640,15 @@
 
                             <div>
 
-                                <h5>
+                                <h5 data-i18n="schFarmMachinery">
                                     Farm Machinery
                                 </h5>
 
-                                <span class="recommend-tag">
+                                <span class="recommend-tag" data-i18n="schEquipmentCat">
                                 Equipment
                             </span>
 
-                                <p>
+                                <p data-i18n="schFarmMachineryDesc">
                                     Support related to agricultural machinery.
                                 </p>
 
@@ -1679,7 +1679,7 @@
 
                     <h4>
 
-                        <i class="bi bi-megaphone-fill" style="color:#ef4a42;"></i> Important Notices
+                        <i class="bi bi-megaphone-fill" style="color:#ef4a42;"></i> <span data-i18n="importantNotices">Important Notices</span>
 
                     </h4>
 
@@ -1695,11 +1695,11 @@
 
                         <div>
 
-                            <strong>
+                            <strong data-i18n="checkPmKisanUpdates">
                             Check PM-KISAN updates
                         </strong>
 
-                            <small>
+                            <small data-i18n="latestInfo">
                             Latest information
                         </small>
 
@@ -1719,11 +1719,11 @@
 
                         <div>
 
-                            <strong>
+                            <strong data-i18n="cropInsuranceUpdates">
                             Crop insurance updates
                         </strong>
 
-                            <small>
+                            <small data-i18n="checkOfficialInfo">
                             Check official information
                         </small>
 
@@ -1743,11 +1743,11 @@
 
                         <div>
 
-                            <strong>
+                            <strong data-i18n="irrigationSchemeUpdates">
                             Irrigation scheme updates
                         </strong>
 
-                            <small>
+                            <small data-i18n="newInfo">
                             New information
                         </small>
 
@@ -1756,7 +1756,7 @@
                     </div>
 
 
-                    <a href="#" class="view-all">
+                    <a href="#" class="view-all" data-i18n="viewAllNoticesArrow">
                     View All Notices →
                 </a>
 
@@ -1775,32 +1775,32 @@
                     </div>
 
 
-                    <h4>
+                    <h4 data-i18n="needHelp">
                         Need Help?
                     </h4>
 
 
-                    <p>
+                    <p data-i18n="schemesHelpText">
 
                         Contact agriculture support for help related to government schemes and applications.
 
                     </p>
 
 
-                    <button class="help-btn">
+                    <button class="help-btn" onclick="alert(typeof getTranslation==='function' ? getTranslation('supportHotlineMsg') : 'Support hotline: 1800-123-KISAN');">
 
                     <i class="bi bi-telephone"></i>
 
-                    Contact Support
+                    <span data-i18n="contactSupport">Contact Support</span>
 
                 </button>
 
 
-                    <button class="help-btn chat-btn">
+                    <button class="help-btn chat-btn" onclick="alert(typeof getTranslation==='function' ? getTranslation('supportHotlineMsg') : 'Support hotline: 1800-123-KISAN');">
 
                     <i class="bi bi-chat"></i>
 
-                    Chat with Expert
+                    <span data-i18n="chatWithExpert">Chat with Expert</span>
 
                 </button>
 
@@ -1967,13 +1967,9 @@
         ===================================================== */
 
         function showDetails(schemeName) {
-
-            alert(
-                "Scheme Selected:\n\n" +
-                schemeName +
-                "\n\nDetailed eligibility, benefits and application information will be added here."
-            );
-
+            const prefix = typeof window.getTranslation === "function" ? window.getTranslation("schemeAlertPrefix", "Scheme Selected:\n\n") : "Scheme Selected:\n\n";
+            const suffix = typeof window.getTranslation === "function" ? window.getTranslation("schemeAlertSuffix", "\n\nDetailed eligibility, benefits and application information is available on the official portal.") : "\n\nDetailed eligibility, benefits and application information is available on the official portal.";
+            alert(prefix + schemeName + suffix);
         }
 
 
@@ -2046,6 +2042,7 @@
 
         }
     </script>
+    <script src="../js/api.js"></script>
     <script src="../js/farmer-common.js"></script>
     <script src="../js/language.js"></script>
 

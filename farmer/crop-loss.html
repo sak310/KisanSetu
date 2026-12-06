@@ -39,7 +39,7 @@
             position: fixed;
             left: 0;
             top: 0;
-            width: 250px;
+            width: 260px;
             height: 100vh;
             background: linear-gradient( rgba(247, 253, 249, 0.95), rgba(247, 253, 249, 0.98)), url("../assets/images/farm-navbar-bg.png") center / cover no-repeat;
             border-right: 1px solid #dcebe2;
@@ -204,7 +204,7 @@
         ========================================= */
         
         .main {
-            margin-left: 250px;
+            margin-left: 260px;
             min-height: 100vh;
             padding: 25px 32px 40px;
         }
@@ -771,7 +771,7 @@
 
         <div class="sidebar-profile">
 
-            <img src="../assets/images/farmer-profile.jpg" class="profile-image" alt="Farmer" onerror="this.src='https://ui-avatars.com/api/?name=Farmer&background=16a34a&color=fff'">
+            <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%2210%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M14%2052c0-9.94%208.06-18%2018-18s18%208.06%2018%2018%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E" class="profile-image" alt="Farmer">
 
             <div class="profile-info">
 
@@ -931,11 +931,11 @@
 
             <div class="page-heading">
 
-                <h2>
+                <h2 data-i18n="cropLossTitle">
                     Crop Loss Assistance
                 </h2>
 
-                <p>
+                <p data-i18n="cropLossSubtitle">
                     Report crop damage and get eligible support
                 </p>
 
@@ -1003,7 +1003,7 @@
 
                 <!-- PROFILE PILL -->
                 <a href="profile.html" class="profile" title="View Profile">
-                    <img src="../assets/images/farmer-profile.jpg" class="topbar-photo" alt="Profile" onerror="this.src='https://ui-avatars.com/api/?name=Farmer&background=16a34a&color=fff'">
+                    <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%2210%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M14%2052c0-9.94%208.06-18%2018-18s18%208.06%2018%2018%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E" class="topbar-photo" alt="Profile">
                     <div>
                         <strong id="topbarFarmerName">Ramesh Patil</strong>
                         <small data-i18n="farmer">Farmer</small>
@@ -1028,20 +1028,19 @@
 
                 <div class="hero-badge">
 
-                    <i class="bi bi-bank2"></i> Government Support
+                    <i class="bi bi-bank2"></i> <span data-i18n="schemesBadge">Government Support</span>
 
                 </div>
 
 
-                <h1 class="hero-title">
+                <h1 class="hero-title" data-i18n="cropLossTitle">
 
-                    Crop Loss
-                    <span>Assistance</span>
+                    Crop Loss Assistance
 
                 </h1>
 
 
-                <p class="hero-description">
+                <p class="hero-description" data-i18n="cropLossSubtitle">
 
                     Report crop damage and get government support for a secure farming future.
 
@@ -1062,8 +1061,8 @@
                         </div>
 
                         <strong>
-                        Easy<br>
-                        Application
+                        <span data-i18n="easyWord">Easy</span><br>
+                        <span data-i18n="applicationWord">Application</span>
                     </strong>
 
                     </div>
@@ -1078,8 +1077,8 @@
                         </div>
 
                         <strong>
-                        Track<br>
-                        Status
+                        <span data-i18n="trackWord">Track</span><br>
+                        <span data-i18n="statusWord">Status</span>
                     </strong>
 
                     </div>
@@ -1094,8 +1093,8 @@
                         </div>
 
                         <strong>
-                        Financial<br>
-                        Support
+                        <span data-i18n="financialWord">Financial</span><br>
+                        <span data-i18n="schSupportLabel">Support</span>
                     </strong>
 
                     </div>
@@ -1110,8 +1109,8 @@
                         </div>
 
                         <strong>
-                        Expert<br>
-                        Guidance
+                        <span data-i18n="expertWord">Expert</span><br>
+                        <span data-i18n="guidanceWord">Guidance</span>
                     </strong>
 
                     </div>
@@ -1123,7 +1122,7 @@
 
                 <a href="crop-loss-application.html" class="apply-btn">
 
-                    <i class="bi bi-file-earmark-text"></i> Apply for Crop Loss Assistance
+                    <i class="bi bi-file-earmark-text"></i> <span data-i18n="reportNewLoss">Apply for Crop Loss Assistance</span>
 
                     <i class="bi bi-arrow-right"></i>
 
@@ -1144,8 +1143,8 @@
                     <img src="../assets/images/hailstorm.png" alt="Hailstorm">
 
                     <strong>
-                    Hailstorm<br>
-                    Damage
+                    <span data-i18n="hailstorm">Hailstorm</span><br>
+                    <span data-i18n="damageWord">Damage</span>
                 </strong>
 
                 </div>
@@ -1156,8 +1155,8 @@
                     <img src="../assets/images/flood.png" alt="Flood">
 
                     <strong>
-                    Flood<br>
-                    Damage
+                    <span data-i18n="flood">Flood</span><br>
+                    <span data-i18n="damageWord">Damage</span>
                 </strong>
 
                 </div>
@@ -1168,8 +1167,8 @@
                     <img src="../assets/images/drought.png" alt="Drought">
 
                     <strong>
-                    Drought<br>
-                    Damage
+                    <span data-i18n="drought">Drought</span><br>
+                    <span data-i18n="damageWord">Damage</span>
                 </strong>
 
                 </div>
@@ -1190,13 +1189,13 @@
 
             <h2 class="section-title">
 
-                How It
-                <span>Works?</span>
+                <span data-i18n="howItWord">How It</span>
+                <span data-i18n="worksWord">Works?</span>
 
             </h2>
 
 
-            <p class="section-subtitle">
+            <p class="section-subtitle" data-i18n="lossHowSub">
 
                 Simple steps to report crop loss and get assistance
 
@@ -1220,11 +1219,11 @@
 
                     </div>
 
-                    <h4>
+                    <h4 data-i18n="applyOnline">
                         Apply Online
                     </h4>
 
-                    <p>
+                    <p data-i18n="applyOnlineDesc">
                         Fill in crop loss details and upload damage photos.
                     </p>
 
@@ -1245,11 +1244,11 @@
 
                     </div>
 
-                    <h4>
+                    <h4 data-i18n="verificationStep">
                         Verification
                     </h4>
 
-                    <p>
+                    <p data-i18n="verificationDesc">
                         Field inspection by government officials.
                     </p>
 
@@ -1270,11 +1269,11 @@
 
                     </div>
 
-                    <h4>
+                    <h4 data-i18n="assessmentStep">
                         Assessment
                     </h4>
 
-                    <p>
+                    <p data-i18n="assessmentDesc">
                         Damage assessment and approval process.
                     </p>
 
@@ -1295,11 +1294,11 @@
 
                     </div>
 
-                    <h4>
+                    <h4 data-i18n="getSupportStep">
                         Get Support
                     </h4>
 
-                    <p>
+                    <p data-i18n="getSupportStepDesc">
                         Receive compensation and eligible benefits.
                     </p>
 
@@ -1319,12 +1318,12 @@
 
                 <div class="eligible-heading">
 
-                    <i class="bi bi-flower1"></i> Eligible Situations
+                    <i class="bi bi-flower1"></i> <span data-i18n="eligibleSituations">Eligible Situations</span>
 
                 </div>
 
 
-                <p class="eligible-text">
+                <p class="eligible-text" data-i18n="eligibleSituationsSub">
 
                     You can report crop loss in situations such as:
 
@@ -1338,7 +1337,7 @@
 
                         <i class="bi bi-cloud-rain-fill"></i>
 
-                        <span>
+                        <span data-i18n="heavyRain">
                         Heavy Rain
                     </span>
 
@@ -1349,7 +1348,7 @@
 
                         <i class="bi bi-wind"></i>
 
-                        <span>
+                        <span data-i18n="cyclone">
                         Cyclone
                     </span>
 
@@ -1360,7 +1359,7 @@
 
                         <i class="bi bi-cloud-hail"></i>
 
-                        <span>
+                        <span data-i18n="hailstorm">
                         Hailstorm
                     </span>
 
@@ -1371,7 +1370,7 @@
 
                         <i class="bi bi-sun-fill"></i>
 
-                        <span>
+                        <span data-i18n="drought">
                         Drought
                     </span>
 
@@ -1382,7 +1381,7 @@
 
                         <i class="bi bi-water"></i>
 
-                        <span>
+                        <span data-i18n="flood">
                         Flood
                     </span>
 
@@ -1393,7 +1392,7 @@
 
                         <i class="bi bi-bug-fill"></i>
 
-                        <span>
+                        <span data-i18n="pestAttack">
                         Pest Attack
                     </span>
 
@@ -1404,7 +1403,7 @@
 
                         <i class="bi bi-snow"></i>
 
-                        <span>
+                        <span data-i18n="unseasonalWeather">
                         Unseasonal Weather
                     </span>
 
@@ -1415,7 +1414,7 @@
 
                         <i class="bi bi-fire"></i>
 
-                        <span>
+                        <span data-i18n="fireDamage">
                         Fire Damage
                     </span>
 
@@ -1467,6 +1466,7 @@
 
         }
     </script>
+    <script src="../js/api.js"></script>
     <script src="../js/farmer-common.js"></script>
     <script src="../js/language.js"></script>
 

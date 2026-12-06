@@ -25,14 +25,15 @@
             padding: 0;
             box-sizing: border-box;
         }
-        
+
         body {
             font-family: "Inter", Arial, sans-serif;
             background: #f3faf6;
             color: #12382a;
         }
+
         /* ================= SIDEBAR ================= */
-        
+
         .sidebar {
             position: fixed;
             left: 0;
@@ -44,39 +45,40 @@
             padding: 24px 18px;
             z-index: 1000;
         }
-        
+
         .brand {
             display: flex;
             align-items: center;
             gap: 10px;
             margin-bottom: 28px;
         }
-        
+
         .brand-icon {
             width: 45px;
             height: 45px;
             border-radius: 14px;
-            background: linear-gradient( 135deg, #07934d, #20c879);
+            background: linear-gradient(135deg, #07934d, #20c879);
             color: white;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 23px;
         }
-        
+
         .brand h2 {
             margin: 0;
             color: #087743;
             font-size: 22px;
             font-weight: 800;
         }
-        
+
         .brand small {
             color: #7b8982;
             font-size: 8px;
         }
+
         /* Profile */
-        
+
         .profile-box {
             display: flex;
             align-items: center;
@@ -86,35 +88,36 @@
             border-radius: 14px;
             margin-bottom: 22px;
         }
-        
+
         .profile-box img {
             width: 43px;
             height: 43px;
             border-radius: 50%;
             object-fit: cover;
         }
-        
+
         .profile-box strong {
             display: block;
             font-size: 13px;
         }
-        
+
         .profile-box span {
             font-size: 11px;
             color: #728079;
         }
-        
+
         .online {
             color: #08a653 !important;
         }
+
         /* Navigation */
-        
+
         .nav-menu {
             display: flex;
             flex-direction: column;
             gap: 6px;
         }
-        
+
         .nav-menu a {
             display: flex;
             align-items: center;
@@ -127,23 +130,23 @@
             font-weight: 600;
             transition: 0.25s ease;
         }
-        
+
         .nav-menu a i {
             font-size: 19px;
         }
-        
+
         .nav-menu a:hover {
             background: #eaf8ef;
             color: #07944e;
             transform: translateX(3px);
         }
-        
+
         .nav-menu a.active {
             color: white;
-            background: linear-gradient( 135deg, #08a458, #12c878);
+            background: linear-gradient(135deg, #08a458, #12c878);
             box-shadow: 0 8px 20px rgba(8, 164, 88, 0.20);
         }
-        
+
         .logout {
             position: absolute;
             left: 18px;
@@ -160,14 +163,16 @@
             font-size: 14px;
             font-weight: 600;
         }
+
         /* ================= MAIN ================= */
-        
+
         .main {
             margin-left: 260px;
             padding: 22px 30px 40px;
         }
+
         /* Topbar */
-        
+
         .topbar {
             height: 45px;
             display: flex;
@@ -176,7 +181,7 @@
             gap: 18px;
             margin-bottom: 15px;
         }
-        
+
         .language {
             padding: 9px 14px;
             background: white;
@@ -184,12 +189,12 @@
             border-radius: 11px;
             font-size: 13px;
         }
-        
+
         .notification {
             position: relative;
             font-size: 22px;
         }
-        
+
         .notification-dot {
             position: absolute;
             width: 7px;
@@ -199,7 +204,7 @@
             top: 0;
             right: -1px;
         }
-        
+
         .user-circle {
             width: 40px;
             height: 40px;
@@ -210,8 +215,9 @@
             background: #31596a;
             color: white;
         }
+
         /* ================= HERO ================= */
-        
+
         .market-hero {
             min-height: 220px;
             padding: 32px 38px;
@@ -219,16 +225,16 @@
             color: white;
             position: relative;
             overflow: hidden;
-            background: linear-gradient( 90deg, rgba(4, 111, 64, 0.25), rgba(13, 145, 79, 0.08)), url("../assets/images/market-prediction.png") center / cover no-repeat;
+            background: linear-gradient(90deg, rgba(4, 111, 64, 0.25), rgba(13, 145, 79, 0.08)), url("../assets/images/market-prediction.png") center / cover no-repeat;
             margin-bottom: 18px;
         }
-        
+
         .hero-content {
             position: relative;
             z-index: 2;
             max-width: 720px;
         }
-        
+
         .hero-badge {
             display: inline-flex;
             align-items: center;
@@ -241,20 +247,21 @@
             font-weight: 600;
             margin-bottom: 13px;
         }
-        
+
         .market-hero h1 {
             font-size: 40px;
             font-weight: 800;
             margin-bottom: 9px;
         }
-        
+
         .market-hero p {
             font-size: 15px;
             line-height: 1.7;
             margin: 0;
         }
+
         /* ================= CROP PREDICTION BOX ================= */
-        
+
         .prediction-box {
             background: white;
             border: 1px solid #e2eee7;
@@ -263,55 +270,56 @@
             margin-bottom: 18px;
             box-shadow: 0 7px 25px rgba(28, 91, 58, 0.05);
         }
-        
+
         .section-title {
             display: flex;
             align-items: center;
             gap: 12px;
             margin-bottom: 20px;
         }
-        
+
         .section-title i {
             color: #07984f;
             font-size: 26px;
         }
-        
+
         .section-title h2 {
             margin: 0;
             font-size: 21px;
             font-weight: 800;
         }
-        
+
         .section-title p {
             margin: 3px 0 0;
             color: #74817b;
             font-size: 12px;
         }
-        
+
         .filter-grid {
             display: grid;
             grid-template-columns: 1.2fr 1fr 1fr 0.8fr;
             gap: 15px;
             align-items: end;
         }
-        
+
         .filter-label {
             display: block;
             font-size: 13px;
             font-weight: 700;
             margin-bottom: 7px;
         }
-        
+
         .filter-label i {
             color: #079b51;
             margin-right: 5px;
         }
+
         /* Crop selector */
-        
+
         .crop-selector {
             position: relative;
         }
-        
+
         .select-box {
             height: 52px;
             border: 1px solid #dceae2;
@@ -322,7 +330,7 @@
             cursor: pointer;
             background: white;
         }
-        
+
         .selected-crop {
             display: flex;
             align-items: center;
@@ -330,7 +338,7 @@
             font-weight: 600;
             font-size: 14px;
         }
-        
+
         .selected-crop-icon {
             width: 32px;
             height: 32px;
@@ -341,13 +349,14 @@
             justify-content: center;
             font-size: 19px;
         }
-        
+
         .arrow {
             margin-left: auto;
             color: #718078;
         }
+
         /* Crop dropdown */
-        
+
         .crop-dropdown {
             position: absolute;
             top: 59px;
@@ -361,11 +370,11 @@
             z-index: 100;
             display: none;
         }
-        
+
         .crop-dropdown.show {
             display: block;
         }
-        
+
         .crop-search {
             width: 100%;
             border: none;
@@ -375,12 +384,12 @@
             border-radius: 9px;
             margin-bottom: 7px;
         }
-        
+
         .crop-list {
             max-height: 250px;
             overflow-y: auto;
         }
-        
+
         .crop-option {
             display: flex;
             align-items: center;
@@ -390,17 +399,17 @@
             cursor: pointer;
             font-size: 13px;
         }
-        
+
         .crop-option:hover {
             background: #eaf8ef;
         }
-        
+
         .crop-option.active {
             background: #ddf5e6;
             color: #078c49;
             font-weight: 700;
         }
-        
+
         .crop-option-icon {
             width: 30px;
             height: 30px;
@@ -411,8 +420,9 @@
             justify-content: center;
             font-size: 18px;
         }
+
         /* Normal select */
-        
+
         .normal-select {
             width: 100%;
             height: 52px;
@@ -425,26 +435,28 @@
             color: #23463a;
             cursor: pointer;
         }
+
         /* Predict button */
-        
+
         .predict-btn {
             height: 52px;
             border: none;
             border-radius: 12px;
-            background: linear-gradient( 135deg, #08a85a, #0acb6d);
+            background: linear-gradient(135deg, #08a85a, #0acb6d);
             color: white;
             font-size: 14px;
             font-weight: 700;
             cursor: pointer;
             transition: 0.25s;
         }
-        
+
         .predict-btn:hover {
             transform: translateY(-2px);
             box-shadow: 0 8px 20px rgba(8, 168, 90, 0.23);
         }
+
         /* ================= RESULT ================= */
-        
+
         .result-card {
             background: white;
             border: 1px solid #e2eee7;
@@ -453,20 +465,20 @@
             margin-bottom: 18px;
             box-shadow: 0 7px 25px rgba(28, 91, 58, 0.05);
         }
-        
+
         .result-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
             margin-bottom: 22px;
         }
-        
+
         .crop-result {
             display: flex;
             align-items: center;
             gap: 13px;
         }
-        
+
         .result-crop-icon {
             width: 58px;
             height: 58px;
@@ -477,19 +489,19 @@
             justify-content: center;
             font-size: 34px;
         }
-        
+
         .crop-result h2 {
             margin: 0;
             font-size: 21px;
             font-weight: 800;
         }
-        
+
         .crop-result p {
             margin: 4px 0 0;
             color: #718078;
             font-size: 12px;
         }
-        
+
         .result-location {
             padding: 9px 13px;
             border-radius: 10px;
@@ -497,59 +509,61 @@
             font-size: 12px;
             color: #078c49;
         }
+
         /* Chart + Stats */
-        
+
         .result-grid {
             display: grid;
             grid-template-columns: 1.5fr 1fr;
             gap: 18px;
         }
-        
+
         .chart-box {
             border: 1px solid #e3eee8;
             border-radius: 15px;
             padding: 17px;
         }
-        
+
         .chart-box h3 {
             font-size: 16px;
             font-weight: 700;
             margin-bottom: 10px;
         }
-        
+
         .chart-area {
             height: 275px;
         }
+
         /* Stats */
-        
+
         .stats {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 12px;
         }
-        
+
         .stat {
             padding: 17px;
             border-radius: 15px;
             min-height: 125px;
         }
-        
+
         .stat.green {
             background: #eaf9ef;
         }
-        
+
         .stat.blue {
             background: #edf7ff;
         }
-        
+
         .stat.yellow {
             background: #fff7df;
         }
-        
+
         .stat.purple {
             background: #f4efff;
         }
-        
+
         .stat-icon {
             width: 38px;
             height: 38px;
@@ -560,51 +574,52 @@
             margin-bottom: 8px;
             font-size: 19px;
         }
-        
+
         .stat.green .stat-icon {
             background: #d4f3df;
             color: #099d51;
         }
-        
+
         .stat.blue .stat-icon {
             background: #d9efff;
             color: #1988d0;
         }
-        
+
         .stat.yellow .stat-icon {
             background: #ffedbb;
             color: #db9200;
         }
-        
+
         .stat.purple .stat-icon {
             background: #e8dcff;
             color: #7650c8;
         }
-        
+
         .stat small {
             color: #68776f;
             font-size: 11px;
         }
-        
+
         .stat strong {
             display: block;
             font-size: 20px;
             margin-top: 3px;
         }
-        
+
         .stat span {
             font-size: 10px;
             color: #7a8781;
         }
+
         /* Insight */
-        
+
         .market-insight {
             margin-top: 15px;
             padding: 18px;
             border-radius: 14px;
             background: #fff7df;
         }
-        
+
         .insight-title {
             display: flex;
             align-items: center;
@@ -614,28 +629,29 @@
             font-size: 14px;
             margin-bottom: 7px;
         }
-        
+
         .market-insight p {
             margin: 0;
             color: #59645f;
             font-size: 12px;
             line-height: 1.6;
         }
+
         /* ================= BOTTOM ================= */
-        
+
         .bottom-grid {
             display: grid;
             grid-template-columns: 1fr 1.5fr 1.2fr;
             gap: 18px;
         }
-        
+
         .bottom-card {
             background: white;
             border: 1px solid #e2eee7;
             border-radius: 18px;
             padding: 20px;
         }
-        
+
         .bottom-title {
             display: flex;
             align-items: center;
@@ -644,32 +660,34 @@
             font-weight: 800;
             margin-bottom: 14px;
         }
-        
+
         .bottom-title i {
             color: #07984f;
         }
+
         /* Recent */
-        
+
         .recent-list {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
         }
-        
+
         .recent-item {
             padding: 8px 11px;
             border-radius: 9px;
             background: #f2faf5;
             font-size: 11px;
         }
+
         /* Recommendations */
-        
+
         .recommend-list {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 8px;
         }
-        
+
         .recommend-item {
             padding: 10px;
             border: 1px solid #e3eee8;
@@ -678,16 +696,16 @@
             align-items: center;
             gap: 8px;
         }
-        
+
         .recommend-image {
             font-size: 25px;
         }
-        
+
         .recommend-item strong {
             display: block;
             font-size: 11px;
         }
-        
+
         .recommend-item span {
             font-size: 9px;
             color: #078e4b;
@@ -695,20 +713,21 @@
             padding: 3px 5px;
             border-radius: 5px;
         }
+
         /* Recommendation box */
-        
+
         .recommendation-box {
             background: #edf8ff;
             border-color: #dceef8;
         }
-        
+
         .recommendation-box p {
             color: #60717a;
             font-size: 12px;
             line-height: 1.5;
             margin-bottom: 12px;
         }
-        
+
         .recommendation-btn {
             display: inline-block;
             padding: 8px 12px;
@@ -719,73 +738,256 @@
             font-size: 11px;
             font-weight: 700;
         }
+
+        /* ================= UNDERSTAND THE MARKET ================= */
+
+        .understand-market-card {
+            background: white;
+            border: 1px solid #e2eee7;
+            border-radius: 21px;
+            padding: 24px 25px;
+            margin-bottom: 18px;
+            box-shadow: 0 7px 25px rgba(28, 91, 58, 0.05);
+        }
+
+        .um-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .um-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .um-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            background: #e9f9ef;
+            color: #099d51;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+            flex-shrink: 0;
+        }
+
+        .um-title-wrap h2 {
+            margin: 0;
+            font-size: 19px;
+            font-weight: 800;
+            color: #163727;
+        }
+
+        .um-title-wrap p {
+            margin: 3px 0 0;
+            font-size: 13px;
+            color: #6b7d74;
+        }
+
+        .um-badges {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .um-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .um-pill-up {
+            background: #e5f8ec;
+            color: #0b8a47;
+        }
+
+        .um-pill-down {
+            background: #ffecec;
+            color: #c93434;
+        }
+
+        .um-pill-stable {
+            background: #edf6ff;
+            color: #1d6fb8;
+        }
+
+        .um-pill-muted {
+            background: #f2f4f3;
+            color: #66756e;
+        }
+
+        .um-insights-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .um-insight-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: #f8fcfa;
+            border: 1px solid #e5f1ea;
+        }
+
+        .um-insight-item.full-row {
+            grid-column: 1 / -1;
+            background: #f2fbf5;
+            border-color: #d6eedf;
+        }
+
+        .um-bullet-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: #e4f6eb;
+            color: #099d51;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .um-insight-content strong {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            color: #163727;
+            margin-bottom: 4px;
+        }
+
+        .um-insight-content p {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.55;
+            color: #465b50;
+        }
+
+        .um-inline-tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
+        .um-loading-box {
+            padding: 18px;
+            border-radius: 14px;
+            background: #f7fbf8;
+            color: #4c6358;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        @media(max-width:900px) {
+            .um-insights-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         /* ================= RESPONSIVE ================= */
-        
+
         @media(max-width:1200px) {
             .filter-grid {
                 grid-template-columns: 1fr 1fr;
             }
+
             .result-grid {
                 grid-template-columns: 1fr;
             }
+
             .bottom-grid {
                 grid-template-columns: 1fr;
             }
         }
-        
+
         @media(max-width:850px) {
             .sidebar {
                 width: 75px;
                 padding: 20px 10px;
             }
+
             .brand {
                 justify-content: center;
             }
+
             .brand div:last-child,
             .profile-box div,
             .nav-menu span,
             .logout span {
                 display: none;
             }
+
             .profile-box {
                 justify-content: center;
             }
+
             .nav-menu a {
                 justify-content: center;
             }
+
             .logout {
                 justify-content: center;
             }
+
             .main {
                 margin-left: 75px;
             }
         }
-        
+
         @media(max-width:600px) {
             .main {
                 margin-left: 0;
                 padding: 15px;
             }
+
             .sidebar {
                 display: none;
             }
+
             .market-hero {
                 padding: 25px;
             }
+
             .market-hero h1 {
                 font-size: 30px;
             }
+
             .filter-grid {
                 grid-template-columns: 1fr;
             }
+
             .stats {
                 grid-template-columns: 1fr;
             }
+
             .result-header {
                 flex-direction: column;
                 align-items: flex-start;
                 gap: 12px;
             }
+
             .recommend-list {
                 grid-template-columns: 1fr;
             }
@@ -821,23 +1023,24 @@
 
         <div class="profile-box">
 
-            <img src="../assets/images/farmer-profile.jpg" onerror="this.src='../assets/images/farmer.jpg'" class="sidebar-photo" alt="Farmer">
+            <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%2210%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M14%2052c0-9.94%208.06-18%2018-18s18%208.06%2018%2018%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E"
+                class="sidebar-photo" alt="Farmer">
 
             <div>
 
                 <strong id="farmerName">
-                Farmer
-            </strong>
+                    Farmer
+                </strong>
 
                 <span data-i18n="farmer">
-                Farmer
-            </span>
+                    Farmer
+                </span>
 
                 <br>
 
                 <span class="online">
-                ● <span data-i18n="online">Online</span>
-            </span>
+                    ● <span data-i18n="online">Online</span>
+                </span>
 
             </div>
 
@@ -917,7 +1120,8 @@
 
             <div class="search">
                 <i class="bi bi-search"></i>
-                <input type="text" placeholder="Search crops, mandis, price forecasts..." data-i18n-placeholder="searchAnything">
+                <input type="text" placeholder="Search crops, mandis, price forecasts..."
+                    data-i18n-placeholder="searchCropsPlaceholder">
             </div>
 
             <div class="top-actions">
@@ -936,38 +1140,41 @@
                 <!-- NOTIFICATION -->
 
                 <div class="notification-wrapper">
-                    <button class="icon-btn notification-btn" id="notificationBtn" title="Notifications" aria-label="Notifications" onclick="toggleNotifications(event)">
+                    <button class="icon-btn notification-btn" id="notificationBtn" title="Notifications"
+                        aria-label="Notifications" onclick="toggleNotifications(event)">
                         <i class="bi bi-bell"></i>
                         <span class="notification-badge">3</span>
                     </button>
                     <div class="notification-dropdown" id="notificationDropdown">
                         <div class="notification-header">
                             <h6 data-i18n="notificationsTitle">Notifications</h6>
-                            <span class="badge-count">3 New</span>
+                            <span class="badge-count" data-i18n="notificationsNew">3 New</span>
                         </div>
                         <div class="notification-list">
                             <div class="notification-item unread">
                                 <i class="bi bi-graph-up text-success"></i>
                                 <div>
-                                    <strong>Mandi Price Alert</strong>
-                                    <p>Onion prices increased by 8% in Nashik APMC today.</p>
-                                    <small>15m ago</small>
+                                    <strong data-i18n="mandiAlertTitle">Mandi Price Alert</strong>
+                                    <p data-i18n="mandiAlertText">Onion prices increased by 8% in Nashik APMC today.</p>
+                                    <small data-i18n="time15mAgo">15m ago</small>
                                 </div>
                             </div>
                             <div class="notification-item unread">
                                 <i class="bi bi-cloud-sun text-warning"></i>
                                 <div>
-                                    <strong>Weather Advisory</strong>
-                                    <p>Moderate showers expected across Pune district in 48 hours.</p>
-                                    <small>2h ago</small>
+                                    <strong data-i18n="weatherAlertTitle">Weather Advisory</strong>
+                                    <p data-i18n="weatherAlertText">Moderate showers expected across Pune district in 48
+                                        hours.</p>
+                                    <small data-i18n="time2hAgo">2h ago</small>
                                 </div>
                             </div>
                             <div class="notification-item">
                                 <i class="bi bi-bank text-primary"></i>
                                 <div>
-                                    <strong>PM-KISAN Update</strong>
-                                    <p>Verify e-KYC status before upcoming installment release.</p>
-                                    <small>1d ago</small>
+                                    <strong data-i18n="schemeAlertTitle">PM-KISAN Update</strong>
+                                    <p data-i18n="schemeAlertText">Verify e-KYC status before upcoming installment
+                                        release.</p>
+                                    <small data-i18n="time1dAgo">1d ago</small>
                                 </div>
                             </div>
                         </div>
@@ -977,7 +1184,8 @@
                 <!-- PROFILE -->
 
                 <a href="profile.html" class="profile" title="View Profile">
-                    <img src="../assets/images/farmer-profile.jpg" class="topbar-photo" alt="Farmer" onerror="this.src='https://ui-avatars.com/api/?name=Farmer&background=16a34a&color=fff'">
+                    <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2232%22%20fill%3D%22%2316a34a%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2224%22%20r%3D%2210%22%20fill%3D%22%23ffffff%22%2F%3E%3Cpath%20d%3D%22M14%2052c0-9.94%208.06-18%2018-18s18%208.06%2018%2018%22%20fill%3D%22%23ffffff%22%2F%3E%3C%2Fsvg%3E"
+                        class="topbar-photo" alt="Farmer">
                     <div>
                         <strong id="topbarFarmerName">Ramesh Patil</strong>
                         <small data-i18n="farmer">Farmer</small>
@@ -1000,21 +1208,21 @@
 
                 <div class="hero-badge">
 
-                    <i class="bi bi-graph-up-arrow"></i> Smart Market Insights • KisanSetu
+                    <i class="bi bi-graph-up-arrow"></i> <span data-i18n="smartMarketBadge">Smart Market Insights •
+                        KisanSetu</span>
 
                 </div>
 
 
-                <h1>
+                <h1 data-i18n="marketHeroTitle">
                     Know the Market Before You Plant.
                 </h1>
 
 
-                <p>
+                <p data-i18n="marketHeroSubtitle">
 
-                    Predict future crop prices using market trends, supply, demand and seasonal patterns.
-
-                    <br> Make smarter farming decisions and plan for better returns.
+                    Predict future crop prices using market trends, supply, demand and seasonal patterns. Make smarter
+                    farming decisions and plan for better returns.
 
                 </p>
 
@@ -1037,11 +1245,11 @@
 
                 <div>
 
-                    <h2>
+                    <h2 data-i18n="predictionFilterTitle">
                         Market Price Prediction
                     </h2>
 
-                    <p>
+                    <p data-i18n="predictionFilterDesc">
                         Select a crop and future period to view the estimated price trend.
                     </p>
 
@@ -1060,11 +1268,11 @@
 
                     <label class="filter-label">
 
-                    <i class="bi bi-flower1"></i>
+                        <i class="bi bi-flower1"></i>
 
-                    Select Crop
+                        <span data-i18n="selectCropLabel">Select Crop</span>
 
-                </label>
+                    </label>
 
 
                     <div class="crop-selector">
@@ -1077,9 +1285,9 @@
                                     🧅
                                 </div>
 
-                                <span id="selectedCrop">
-                                Onion
-                            </span>
+                                <span id="selectedCrop" data-crop-key="onion" data-i18n="onion">
+                                    Onion
+                                </span>
 
                             </div>
 
@@ -1093,93 +1301,94 @@
 
                         <div class="crop-dropdown" id="cropDropdown">
 
-                            <input type="text" id="cropSearch" class="crop-search" placeholder="Search crop...">
+                            <input type="text" id="cropSearch" class="crop-search" placeholder="Search crop..."
+                                data-i18n-placeholder="searchCropPlaceholder">
 
 
                             <div class="crop-list" id="cropList">
 
 
-                                <div class="crop-option active" data-name="Onion" data-icon="🧅">
+                                <div class="crop-option active" data-name="Onion" data-key="onion" data-icon="🧅">
                                     <div class="crop-option-icon">🧅</div>
-                                    Onion
+                                    <span data-i18n="onion">Onion</span>
                                 </div>
 
 
-                                <div class="crop-option" data-name="Wheat" data-icon="🌾">
-                                    <div class="crop-option-icon">🌾</div>
-                                    Wheat
-                                </div>
-
-
-                                <div class="crop-option" data-name="Rice" data-icon="🌾">
-                                    <div class="crop-option-icon">🌾</div>
-                                    Rice
-                                </div>
-
-
-                                <div class="crop-option" data-name="Soybean" data-icon="🫘">
-                                    <div class="crop-option-icon">🫘</div>
-                                    Soybean
-                                </div>
-
-
-                                <div class="crop-option" data-name="Cotton" data-icon="☁️">
-                                    <div class="crop-option-icon">☁️</div>
-                                    Cotton
-                                </div>
-
-
-                                <div class="crop-option" data-name="Sugarcane" data-icon="🎋">
-                                    <div class="crop-option-icon">🎋</div>
-                                    Sugarcane
-                                </div>
-
-
-                                <div class="crop-option" data-name="Maize" data-icon="🌽">
-                                    <div class="crop-option-icon">🌽</div>
-                                    Maize
-                                </div>
-
-
-                                <div class="crop-option" data-name="Turmeric" data-icon="🟠">
-                                    <div class="crop-option-icon">🟠</div>
-                                    Turmeric
-                                </div>
-
-
-                                <div class="crop-option" data-name="Groundnut" data-icon="🥜">
-                                    <div class="crop-option-icon">🥜</div>
-                                    Groundnut
-                                </div>
-
-
-                                <div class="crop-option" data-name="Chilli" data-icon="🌶️">
-                                    <div class="crop-option-icon">🌶️</div>
-                                    Chilli
-                                </div>
-
-
-                                <div class="crop-option" data-name="Tomato" data-icon="🍅">
+                                <div class="crop-option" data-name="Tomato" data-key="tomato" data-icon="🍅">
                                     <div class="crop-option-icon">🍅</div>
-                                    Tomato
+                                    <span data-i18n="tomato">Tomato</span>
                                 </div>
 
 
-                                <div class="crop-option" data-name="Garlic" data-icon="🧄">
-                                    <div class="crop-option-icon">🧄</div>
-                                    Garlic
-                                </div>
-
-
-                                <div class="crop-option" data-name="Potato" data-icon="🥔">
+                                <div class="crop-option" data-name="Potato" data-key="potato" data-icon="🥔">
                                     <div class="crop-option-icon">🥔</div>
-                                    Potato
+                                    <span data-i18n="potato">Potato</span>
                                 </div>
 
 
-                                <div class="crop-option" data-name="Gram" data-icon="🫘">
+                                <div class="crop-option" data-name="Wheat" data-key="wheat" data-icon="🌾">
+                                    <div class="crop-option-icon">🌾</div>
+                                    <span data-i18n="wheat">Wheat</span>
+                                </div>
+
+
+                                <div class="crop-option" data-name="Soybean" data-key="soybean" data-icon="🫘">
                                     <div class="crop-option-icon">🫘</div>
-                                    Gram
+                                    <span data-i18n="soybean">Soybean</span>
+                                </div>
+
+
+                                <div class="crop-option" data-name="Rice" data-key="rice" data-icon="🌾">
+                                    <div class="crop-option-icon">🌾</div>
+                                    <span data-i18n="rice">Rice</span>
+                                </div>
+
+
+                                <div class="crop-option" data-name="Cotton" data-key="cotton" data-icon="☁️">
+                                    <div class="crop-option-icon">☁️</div>
+                                    <span data-i18n="cotton">Cotton</span>
+                                </div>
+
+
+                                <div class="crop-option" data-name="Sugarcane" data-key="sugarcane" data-icon="🎋">
+                                    <div class="crop-option-icon">🎋</div>
+                                    <span data-i18n="sugarcane">Sugarcane</span>
+                                </div>
+
+
+                                <div class="crop-option" data-name="Maize" data-key="maize" data-icon="🌽">
+                                    <div class="crop-option-icon">🌽</div>
+                                    <span data-i18n="maize">Maize</span>
+                                </div>
+
+
+                                <div class="crop-option" data-name="Turmeric" data-key="turmeric" data-icon="🟠">
+                                    <div class="crop-option-icon">🟠</div>
+                                    <span data-i18n="turmeric">Turmeric</span>
+                                </div>
+
+
+                                <div class="crop-option" data-name="Groundnut" data-key="groundnut" data-icon="🥜">
+                                    <div class="crop-option-icon">🥜</div>
+                                    <span data-i18n="groundnut">Groundnut</span>
+                                </div>
+
+
+                                <div class="crop-option" data-name="Chilli" data-key="chili" data-icon="🌶️">
+                                    <div class="crop-option-icon">🌶️</div>
+                                    <span data-i18n="chili">Chilli</span>
+                                </div>
+
+
+                                <div class="crop-option" data-name="Garlic" data-key="garlic" data-icon="🧄">
+                                    <div class="crop-option-icon">🧄</div>
+                                    <span data-i18n="garlic">Garlic</span>
+                                </div>
+
+
+                                <div class="crop-option" data-name="Gram" data-key="gram" data-icon="🫘">
+                                    <div class="crop-option-icon">🫘</div>
+                                    <span data-i18n="gram">Gram</span>
                                 </div>
 
 
@@ -1199,36 +1408,36 @@
 
                     <label class="filter-label">
 
-                    <i class="bi bi-geo-alt-fill"></i>
+                        <i class="bi bi-geo-alt-fill"></i>
 
-                    Location
+                        <span data-i18n="selectLocationLabel">Location</span>
 
-                </label>
+                    </label>
 
 
-                    <select class="normal-select">
+                    <select class="normal-select" id="locationSelect">
 
-                    <option>
-                        Pune, Maharashtra
-                    </option>
+                        <option value="Pune" data-i18n="locPuneMh">
+                            Pune, Maharashtra
+                        </option>
 
-                    <option>
-                        Nashik, Maharashtra
-                    </option>
+                        <option value="Nashik" data-i18n="locNashikMh">
+                            Nashik, Maharashtra
+                        </option>
 
-                    <option>
-                        Ahmednagar, Maharashtra
-                    </option>
+                        <option value="Ahmednagar" data-i18n="locAhmednagarMh">
+                            Ahmednagar, Maharashtra
+                        </option>
 
-                    <option>
-                        Solapur, Maharashtra
-                    </option>
+                        <option value="Solapur" data-i18n="locSolapurMh">
+                            Solapur, Maharashtra
+                        </option>
 
-                    <option>
-                        Satara, Maharashtra
-                    </option>
+                        <option value="Satara" data-i18n="locSataraMh">
+                            Satara, Maharashtra
+                        </option>
 
-                </select>
+                    </select>
 
                 </div>
 
@@ -1240,32 +1449,40 @@
 
                     <label class="filter-label">
 
-                    <i class="bi bi-calendar3"></i>
+                        <i class="bi bi-calendar3"></i>
 
-                    Prediction Period
+                        <span data-i18n="predictionPeriodLabel">Prediction Period</span>
 
-                </label>
+                    </label>
 
 
-                    <select class="normal-select">
+                    <select class="normal-select" id="predictionPeriodSelect">
 
-                    <option>
-                        Next 3 Months
-                    </option>
+                        <option value="1" data-i18n="next1Month">
+                            Next 1 Month
+                        </option>
 
-                    <option selected>
-                        Next 5 Months
-                    </option>
+                        <option value="2" data-i18n="next2Months">
+                            Next 2 Months
+                        </option>
 
-                    <option>
-                        Next 6 Months
-                    </option>
+                        <option value="3" data-i18n="next3Months">
+                            Next 3 Months
+                        </option>
 
-                    <option>
-                        Next 12 Months
-                    </option>
+                        <option value="4" data-i18n="next4Months">
+                            Next 4 Months
+                        </option>
 
-                </select>
+                        <option value="5" selected data-i18n="next5Months">
+                            Next 5 Months
+                        </option>
+
+                        <option value="6" data-i18n="next6Months">
+                            Next 6 Months
+                        </option>
+
+                    </select>
 
                 </div>
 
@@ -1275,11 +1492,11 @@
 
                 <button class="predict-btn" onclick="generatePrediction()">
 
-                <i class="bi bi-graph-up-arrow"></i>
+                    <i class="bi bi-graph-up-arrow"></i>
 
-                Predict Price
+                    <span data-i18n="predictBtn">Predict Price</span>
 
-            </button>
+                </button>
 
 
             </div>
@@ -1311,8 +1528,9 @@
                             Onion Price Prediction
                         </h2>
 
-                        <p>
-                            Estimated market trend • Pune, Maharashtra
+                        <p id="resultSubtitle">
+                            <span data-i18n="estimatedTrendLabel">Estimated market trend</span> • <span
+                                id="resultDistrictLabel" data-i18n="locPuneMh">Pune, Maharashtra</span>
                         </p>
 
                     </div>
@@ -1322,7 +1540,8 @@
 
                 <div class="result-location">
 
-                    <i class="bi bi-geo-alt-fill"></i> Pune, Maharashtra
+                    <i class="bi bi-geo-alt-fill"></i> <span id="resultLocationText" data-i18n="locPuneMh">Pune,
+                        Maharashtra</span>
 
                 </div>
 
@@ -1337,7 +1556,7 @@
 
                 <div class="chart-box">
 
-                    <h3>
+                    <h3 data-i18n="futurePriceTrend">
                         Future Market Price Trend
                     </h3>
 
@@ -1368,17 +1587,17 @@
 
                             </div>
 
-                            <small>
-                            Highest Expected Price
-                        </small>
+                            <small data-i18n="kpiLatestModalPrice">
+                                Latest Modal Price (Actual)
+                            </small>
 
-                            <strong>
-                            ₹2,100
-                        </strong>
+                            <strong id="kpiHighestPrice">
+                                --
+                            </strong>
 
-                            <span>
-                            February
-                        </span>
+                            <span id="kpiHighestMonth">
+                                --
+                            </span>
 
                         </div>
 
@@ -1392,17 +1611,17 @@
 
                             </div>
 
-                            <small>
-                            Lowest Expected Price
-                        </small>
+                            <small data-i18n="kpiTwoMonthAvgLabel">
+                                Prev 2-Month Avg (Actual)
+                            </small>
 
-                            <strong>
-                            ₹1,200
-                        </strong>
+                            <strong id="kpiLowestPrice">
+                                --
+                            </strong>
 
-                            <span>
-                            November
-                        </span>
+                            <span id="kpiLowestMonth">
+                                --
+                            </span>
 
                         </div>
 
@@ -1416,17 +1635,17 @@
 
                             </div>
 
-                            <small>
-                            Average Price
-                        </small>
+                            <small data-i18n="kpiEstimatedFutureLabel">
+                                Estimated Future Price
+                            </small>
 
-                            <strong>
-                            ₹1,760
-                        </strong>
+                            <strong id="kpiAveragePrice">
+                                --
+                            </strong>
 
-                            <span>
-                            Next 5 Months
-                        </span>
+                            <span id="kpiAvgPeriod" data-i18n="next5Months">
+                                Next 5 Months
+                            </span>
 
                         </div>
 
@@ -1440,17 +1659,17 @@
 
                             </div>
 
-                            <small>
-                            Opportunity Score
-                        </small>
+                            <small data-i18n="kpiPriceChangeLabel">
+                                Price Change &amp; Trend
+                            </small>
 
-                            <strong>
-                            82%
-                        </strong>
+                            <strong id="kpiOpportunityScore">
+                                --
+                            </strong>
 
-                            <span>
-                            Good Opportunity
-                        </span>
+                            <span id="kpiOpportunityLabel" data-i18n="statusPriceStable">
+                                Price Stable
+                            </span>
 
                         </div>
 
@@ -1464,14 +1683,16 @@
 
                         <div class="insight-title">
 
-                            <i class="bi bi-lightbulb-fill"></i> Market Insight
+                            <i class="bi bi-lightbulb-fill"></i> <span data-i18n="marketInsightTitle">Market
+                                Insight</span>
 
                         </div>
 
 
-                        <p>
+                        <p id="kpiInsightSummary" data-i18n="marketInsightSummary">
 
-                            The estimated price shows an upward trend during the upcoming months. Lower expected supply and stable demand may create a better selling opportunity.
+                            The estimated price shows an upward trend during the upcoming months. Lower expected supply
+                            and stable demand may create a better selling opportunity.
 
                         </p>
 
@@ -1479,6 +1700,45 @@
 
                 </div>
 
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+         UNDERSTAND THE MARKET (FARMER-FRIENDLY INSIGHTS)
+    ================================================== -->
+
+        <section class="understand-market-card" id="understandMarketSection">
+
+            <div class="um-header">
+
+                <div class="um-title-wrap">
+
+                    <div class="um-icon-box">
+                        <i class="bi bi-journal-text"></i>
+                    </div>
+
+                    <div>
+                        <h2 data-i18n="understandMarketTitle">Understand the Market</h2>
+                        <p data-i18n="understandMarketSubtitle">Simple insights to help you understand crop price
+                            movements and market conditions.</p>
+                    </div>
+
+                </div>
+
+                <div class="um-badges">
+                    <span class="um-status-pill um-pill-muted" id="insightPriceBadge">--</span>
+                    <span class="um-status-pill um-pill-muted" id="insightDemandBadge">--</span>
+                </div>
+
+            </div>
+
+            <div id="understandMarketBody">
+                <div class="um-loading-box">
+                    <i class="bi bi-arrow-repeat"></i>
+                    <span data-i18n="insightsLoading">Analyzing real market price history and demand data...</span>
+                </div>
             </div>
 
         </section>
@@ -1498,27 +1758,27 @@
 
                 <div class="bottom-title">
 
-                    <i class="bi bi-clock-history"></i> Recent Searches
+                    <i class="bi bi-clock-history"></i> <span data-i18n="recentSearches">Recent Searches</span>
 
                 </div>
 
 
                 <div class="recent-list">
 
-                    <div class="recent-item">
-                        🧅 Onion
+                    <div class="recent-item" style="cursor:pointer;" onclick="selectCropByName('Onion')">
+                        🧅 <span data-i18n="onion">Onion</span>
                     </div>
 
-                    <div class="recent-item">
-                        🌾 Wheat
+                    <div class="recent-item" style="cursor:pointer;" onclick="selectCropByName('Wheat')">
+                        🌾 <span data-i18n="wheat">Wheat</span>
                     </div>
 
-                    <div class="recent-item">
-                        🫘 Soybean
+                    <div class="recent-item" style="cursor:pointer;" onclick="selectCropByName('Soybean')">
+                        🫘 <span data-i18n="soybean">Soybean</span>
                     </div>
 
-                    <div class="recent-item">
-                        🌶️ Chilli
+                    <div class="recent-item" style="cursor:pointer;" onclick="selectCropByName('Chilli')">
+                        🌶️ <span data-i18n="chili">Chilli</span>
                     </div>
 
                 </div>
@@ -1533,7 +1793,7 @@
 
                 <div class="bottom-title">
 
-                    <i class="bi bi-stars"></i> Market Opportunities
+                    <i class="bi bi-stars"></i> <span data-i18n="marketOpportunities">Market Opportunities</span>
 
                 </div>
 
@@ -1541,7 +1801,7 @@
                 <div class="recommend-list">
 
 
-                    <div class="recommend-item">
+                    <div class="recommend-item" style="cursor:pointer;" onclick="selectCropByName('Garlic')">
 
                         <div class="recommend-image">
                             🧄
@@ -1549,20 +1809,20 @@
 
                         <div>
 
-                            <strong>
-                            Garlic
-                        </strong>
+                            <strong data-i18n="garlic">
+                                Garlic
+                            </strong>
 
-                            <span>
-                            High Price
-                        </span>
+                            <span data-i18n="highPrice">
+                                High Price
+                            </span>
 
                         </div>
 
                     </div>
 
 
-                    <div class="recommend-item">
+                    <div class="recommend-item" style="cursor:pointer;" onclick="selectCropByName('Chilli')">
 
                         <div class="recommend-image">
                             🌶️
@@ -1570,20 +1830,20 @@
 
                         <div>
 
-                            <strong>
-                            Chilli
-                        </strong>
+                            <strong data-i18n="chili">
+                                Chilli
+                            </strong>
 
-                            <span>
-                            Rising
-                        </span>
+                            <span data-i18n="rising">
+                                Rising
+                            </span>
 
                         </div>
 
                     </div>
 
 
-                    <div class="recommend-item">
+                    <div class="recommend-item" style="cursor:pointer;" onclick="selectCropByName('Turmeric')">
 
                         <div class="recommend-image">
                             🟠
@@ -1591,13 +1851,13 @@
 
                         <div>
 
-                            <strong>
-                            Turmeric
-                        </strong>
+                            <strong data-i18n="turmeric">
+                                Turmeric
+                            </strong>
 
-                            <span>
-                            Good Demand
-                        </span>
+                            <span data-i18n="goodDemand">
+                                Good Demand
+                            </span>
 
                         </div>
 
@@ -1615,25 +1875,26 @@
 
                 <div class="bottom-title">
 
-                    <i class="bi bi-lightbulb"></i> What Should You Grow?
+                    <i class="bi bi-lightbulb"></i> <span data-i18n="whatShouldYouGrow">What Should You Grow?</span>
 
                 </div>
 
 
-                <p>
+                <p data-i18n="exploreBetterCropsDesc">
 
-                    Based on predicted market conditions, explore crops with better future price and demand opportunities.
+                    Based on predicted market conditions, explore crops with better future price and demand
+                    opportunities.
 
                 </p>
 
 
                 <a href="recommendation.html" class="recommendation-btn">
 
-                View Crop Recommendation
+                    <span data-i18n="viewCropRecBtn">View Crop Recommendation</span>
 
-                <i class="bi bi-arrow-right"></i>
+                    <i class="bi bi-arrow-right"></i>
 
-            </a>
+                </a>
 
             </div>
 
@@ -1649,6 +1910,9 @@
      JAVASCRIPT
 ===================================================== -->
 
+    <script src="../js/api.js"></script>
+    <script src="../js/farmer-common.js"></script>
+    <script src="../js/language.js"></script>
     <script>
         /* ================================
                                                        LOAD FARMER NAME
@@ -1697,7 +1961,7 @@
 
         cropSelector.addEventListener(
             "click",
-            function(event) {
+            function (event) {
 
                 event.stopPropagation();
 
@@ -1707,218 +1971,692 @@
         );
 
 
+        const cropKeyMap = {
+            "Onion": "onion",
+            "Wheat": "wheat",
+            "Rice": "rice",
+            "Soybean": "soybean",
+            "Cotton": "cotton",
+            "Sugarcane": "sugarcane",
+            "Maize": "maize",
+            "Turmeric": "turmeric",
+            "Groundnut": "groundnut",
+            "Chilli": "chili",
+            "Chili": "chili",
+            "Tomato": "tomato",
+            "Garlic": "garlic",
+            "Potato": "potato",
+            "Gram": "gram"
+        };
+
+        const districtLocKeyMap = {
+            "Pune": "locPuneMh",
+            "Nashik": "locNashikMh",
+            "Ahmednagar": "locAhmednagarMh",
+            "Solapur": "locSolapurMh",
+            "Satara": "locSataraMh"
+        };
+
+        const monthShortNames = {
+            en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+            mr: ["जाने", "फेब्रु", "मार्च", "एप्रिल", "मे", "जून", "जुलै", "ऑगस्ट", "सप्टें", "ऑक्टो", "नोव्हें", "डिसें"],
+            hi: ["जन", "फर", "मार्च", "अप्रैल", "मई", "जून", "जुल", "अगस्त", "सितं", "अक्टू", "नवं", "दिसं"]
+        };
+
+        let activeCropName = "Onion";
+        let latestMarketAnalysis = null;
+        let marketRequestSeq = 0;
+
+        function t(key, params) {
+            if (typeof window.getTranslation === "function") {
+                return window.getTranslation(key, params);
+            }
+            return key;
+        }
+
+        function formatRupee(val) {
+            if (val === null || val === undefined || isNaN(val)) return "--";
+            return "₹" + Math.round(Number(val)).toLocaleString("en-IN");
+        }
+
+        function getLocalizedCropName(cropName) {
+            const key = cropKeyMap[cropName] || (cropName || "").toLowerCase();
+            return t(key);
+        }
+
+        function formatIsoDate(isoDate) {
+            if (!isoDate || typeof isoDate !== "string") return "--";
+            const parts = isoDate.split("-");
+            if (parts.length !== 3) return isoDate;
+            const yr = parseInt(parts[0], 10);
+            const mo = parseInt(parts[1], 10);
+            const dy = parseInt(parts[2], 10);
+            const lang = localStorage.getItem("kisanSetuLanguage") || "en";
+            const monthsArr = monthShortNames[lang] || monthShortNames.en;
+            const mLabel = monthsArr[((mo || 1) - 1 + 12) % 12];
+            return dy + " " + mLabel + " " + yr;
+        }
+
+        function updateHeaderLabels(analysis) {
+            const districtSelect = document.getElementById("locationSelect");
+            const district = districtSelect ? districtSelect.value : "Pune";
+            const locText = t(districtLocKeyMap[district] || "locPuneMh");
+
+            const locEl1 = document.getElementById("resultDistrictLabel");
+            const locEl2 = document.getElementById("resultLocationText");
+
+            const actualMarketText = (analysis && analysis.marketName)
+                ? (analysis.marketName + (analysis.currentPriceDate ? " (" + t("reportingDateLabel") + ": " + formatIsoDate(analysis.currentPriceDate) + ")" : ""))
+                : locText;
+            const badgeLocText = (analysis && analysis.marketDistrict)
+                ? (t(districtLocKeyMap[analysis.marketDistrict] || "locPuneMh"))
+                : locText;
+
+            if (locEl1) locEl1.textContent = actualMarketText;
+            if (locEl2) locEl2.textContent = badgeLocText;
+
+            const locCrop = getLocalizedCropName(activeCropName);
+            const selectedCropEl = document.getElementById("selectedCrop");
+            if (selectedCropEl) selectedCropEl.textContent = locCrop;
+            if (resultTitle) {
+                resultTitle.textContent = locCrop + " " + t("pricePredictionTitleSuffix");
+            }
+        }
+
         /* Select crop */
-
-        cropOptions.forEach(function(option) {
-
-            option.addEventListener(
-                "click",
-                function(event) {
-
-                    event.stopPropagation();
-
-
-                    const name =
-                        option.getAttribute("data-name");
-
-                    const icon =
-                        option.getAttribute("data-icon");
-
-
-                    selectedCrop.textContent = name;
-
-                    selectedCropIcon.textContent = icon;
-
-                    resultCropIcon.textContent = icon;
-
-                    resultTitle.textContent =
-                        name + " Price Prediction";
-
-
-                    cropOptions.forEach(function(item) {
-
-                        item.classList.remove("active");
-
-                    });
-
-
-                    option.classList.add("active");
-
-                    cropDropdown.classList.remove("show");
-
-                }
-            );
-
+        cropOptions.forEach(function (option) {
+            option.addEventListener("click", function (event) {
+                event.stopPropagation();
+                const name = option.getAttribute("data-name");
+                const icon = option.getAttribute("data-icon");
+                selectCropOption(name, icon);
+                cropDropdown.classList.remove("show");
+            });
         });
 
+        function selectCropOption(name, icon) {
+            activeCropName = name;
+            if (selectedCropIcon && icon) selectedCropIcon.textContent = icon;
+            if (resultCropIcon && icon) resultCropIcon.textContent = icon;
+
+            cropOptions.forEach(function (item) {
+                if (item.getAttribute("data-name") === name) {
+                    item.classList.add("active");
+                    if (!icon && selectedCropIcon) {
+                        const ic = item.getAttribute("data-icon");
+                        selectedCropIcon.textContent = ic;
+                        if (resultCropIcon) resultCropIcon.textContent = ic;
+                    }
+                } else {
+                    item.classList.remove("active");
+                }
+            });
+
+            updateHeaderLabels();
+            loadMarketPredictionData();
+        }
+
+        window.selectCropByName = function (cropName) {
+            selectCropOption(cropName);
+        };
 
         /* Search crop */
-
-        cropSearch.addEventListener(
-            "input",
-            function() {
-
-                const search =
-                    cropSearch.value.toLowerCase();
-
-
-                cropOptions.forEach(
-                    function(option) {
-
-                        const name =
-                            option
-                            .getAttribute("data-name")
-                            .toLowerCase();
-
-
-                        if (name.includes(search)) {
-
-                            option.style.display =
-                                "flex";
-
-                        } else {
-
-                            option.style.display =
-                                "none";
-
-                        }
-
-                    }
-                );
-
-            }
-        );
-
+        cropSearch.addEventListener("input", function () {
+            const search = cropSearch.value.toLowerCase();
+            cropOptions.forEach(function (option) {
+                const rawName = (option.getAttribute("data-name") || "").toLowerCase();
+                const displayText = option.textContent.toLowerCase();
+                option.style.display = (rawName.includes(search) || displayText.includes(search)) ? "flex" : "none";
+            });
+        });
 
         /* Close dropdown */
+        document.addEventListener("click", function () {
+            cropDropdown.classList.remove("show");
+        });
 
-        document.addEventListener(
-            "click",
-            function() {
+        const locationEl = document.getElementById("locationSelect");
+        if (locationEl) {
+            locationEl.addEventListener("change", function () {
+                updateHeaderLabels();
+                loadMarketPredictionData();
+            });
+        }
 
-                cropDropdown.classList.remove("show");
-
-            }
-        );
-
-
+        const periodEl = document.getElementById("predictionPeriodSelect");
+        if (periodEl) {
+            periodEl.addEventListener("change", function () {
+                loadMarketPredictionData();
+            });
+        }
 
         /* ================================
            MARKET CHART
         ================================= */
-
-        const chart =
-            document.getElementById("marketChart");
-
-
-        new Chart(
-            chart, {
-
-                type: "line",
-
-                data: {
-
-                    labels: [
-                        "Nov",
-                        "Dec",
-                        "Jan",
-                        "Feb",
-                        "Mar"
-                    ],
-
-                    datasets: [
-
-                        {
-
-                            label: "Estimated Price",
-
-                            data: [
-                                1200,
-                                1450,
-                                1800,
-                                2100,
-                                1950
-                            ],
-
-                            borderColor: "#08a85a",
-
-                            backgroundColor: "rgba(8,168,90,0.12)",
-
-                            borderWidth: 3,
-
-                            pointRadius: 5,
-
-                            pointBackgroundColor: "#08a85a",
-
-                            fill: true,
-
-                            tension: 0.35
-
-                        }
-
-                    ]
-
-                },
-
-                options: {
-
-                    responsive: true,
-
-                    maintainAspectRatio: false,
-
-                    plugins: {
-
-                        legend: {
-                            display: false
-                        }
-
+        const chartEl = document.getElementById("marketChart");
+        window.chartMetaPoints = [];
+        window.marketPredictionChart = (chartEl && typeof Chart !== "undefined") ? new Chart(chartEl, {
+            type: "line",
+            data: {
+                labels: [],
+                datasets: [
+                    {
+                        label: t("actualPriceSeries"),
+                        data: [],
+                        borderColor: "#08a85a",
+                        backgroundColor: "rgba(8,168,90,0.12)",
+                        borderWidth: 2.8,
+                        pointRadius: 2.5,
+                        pointHoverRadius: 5,
+                        pointBackgroundColor: "#08a85a",
+                        fill: true,
+                        spanGaps: false,
+                        tension: 0.25
                     },
-
-                    scales: {
-
-                        y: {
-
-                            ticks: {
-
-                                callback: function(value) {
-
-                                    return "₹" + value;
-
-                                }
-
-                            }
-
-                        }
-
+                    {
+                        label: t("estimatedPriceSeries"),
+                        data: [],
+                        borderColor: "#0284c7",
+                        backgroundColor: "rgba(2,132,199,0.08)",
+                        borderWidth: 3,
+                        borderDash: [6, 5],
+                        pointRadius: 5,
+                        pointHoverRadius: 6,
+                        pointBackgroundColor: "#0284c7",
+                        fill: false,
+                        spanGaps: false,
+                        tension: 0.25
                     }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: "index",
+                    intersect: false
+                },
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: "top",
+                        labels: {
+                            boxWidth: 18,
+                            usePointStyle: false,
+                            font: { size: 12, weight: "600" }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: function (items) {
+                                if (!items || !items.length) return "";
+                                const idx = items[0].dataIndex;
+                                const meta = window.chartMetaPoints[idx];
+                                return meta && meta.date ? formatIsoDate(meta.date) : items[0].label;
+                            },
+                            label: function (ctx) {
+                                if (ctx.parsed.y === null || ctx.parsed.y === undefined) return null;
+                                const meta = window.chartMetaPoints[ctx.dataIndex] || {};
+                                const locCrop = getLocalizedCropName((latestMarketAnalysis && latestMarketAnalysis.cropName) || activeCropName);
+                                const mktName = (latestMarketAnalysis && latestMarketAnalysis.marketName) || "";
+                                const statusTxt = ctx.datasetIndex === 0 ? t("actualStatusLabel") : t("estimatedStatusLabel");
+                                const lines = [
+                                    ctx.dataset.label + ": " + formatRupee(ctx.parsed.y) + t("perQuintal"),
+                                    locCrop + (mktName ? " • " + mktName : ""),
+                                    statusTxt
+                                ];
+                                if (ctx.datasetIndex === 1 && meta.lowEstimate && meta.highEstimate) {
+                                    lines.push(t("estimatedRangeLabel") + ": " + formatRupee(meta.lowEstimate) + " – " + formatRupee(meta.highEstimate) + t("perQuintal"));
+                                } else if (ctx.datasetIndex === 0 && meta.minPrice && meta.maxPrice) {
+                                    lines.push("Min–Max: " + formatRupee(meta.minPrice) + " – " + formatRupee(meta.maxPrice));
+                                }
+                                return lines;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: {
+                            maxTicksLimit: 9,
+                            autoSkip: true,
+                            maxRotation: 0
+                        }
+                    },
+                    y: {
+                        ticks: {
+                            callback: function (value) {
+                                return "₹" + Number(value).toLocaleString("en-IN");
+                            }
+                        }
+                    }
+                }
+            }
+        }) : null;
 
+        /* ================================
+           RENDER REAL DATA + INSIGHTS
+        ================================= */
+        function renderChartAndKpis(analysis) {
+            const lang = localStorage.getItem("kisanSetuLanguage") || "en";
+            const monthsArr = monthShortNames[lang] || monthShortNames.en;
+            const periodSelect = document.getElementById("predictionPeriodSelect");
+            const monthsCount = periodSelect ? (parseInt(periodSelect.value, 10) || 5) : 5;
+            const periodKey = monthsCount === 1 ? "next1Month" : ("next" + monthsCount + "Months");
+
+            const avgPeriodEl = document.getElementById("kpiAvgPeriod");
+            const locCrop = getLocalizedCropName((analysis && analysis.cropName) || activeCropName);
+
+            const histSeries = (analysis && Array.isArray(analysis.historicalSeries)) ? analysis.historicalSeries : [];
+            const fcSeries = (analysis && Array.isArray(analysis.forecastSeries)) ? analysis.forecastSeries : [];
+
+            if (!analysis || (!analysis.dataAvailable && histSeries.length === 0 && fcSeries.length === 0)) {
+                window.chartMetaPoints = [];
+                if (window.marketPredictionChart) {
+                    window.marketPredictionChart.data.labels = [];
+                    window.marketPredictionChart.data.datasets[0].data = [];
+                    window.marketPredictionChart.data.datasets[1].data = [];
+                    window.marketPredictionChart.update();
                 }
 
+                document.getElementById("kpiHighestPrice").textContent = "--";
+                document.getElementById("kpiHighestMonth").textContent = t("insufficientDataLabel");
+                document.getElementById("kpiLowestPrice").textContent = "--";
+                document.getElementById("kpiLowestMonth").textContent = t("insufficientDataLabel");
+                document.getElementById("kpiAveragePrice").textContent = "--";
+                if (avgPeriodEl) avgPeriodEl.textContent = t(periodKey);
+                document.getElementById("kpiOpportunityScore").textContent = "--";
+                document.getElementById("kpiOpportunityLabel").textContent = t("insufficientDataLabel");
+                document.getElementById("kpiInsightSummary").textContent = (analysis && analysis.offlineOrError)
+                    ? t("marketBackendOffline")
+                    : t("insightForecastHintNoData", { crop: locCrop });
+                return;
             }
-        );
 
+            // Build unified X-axis timeline: Actual 365-day observations + Dashed 1-6 Month Statistical Estimates
+            const labels = [];
+            const actualValues = [];
+            const estimateValues = [];
+            const metaPts = [];
 
+            histSeries.forEach(function (pt, i) {
+                let shortLabel = pt.date || "";
+                if (pt.date && pt.date.indexOf("-") > 0) {
+                    const p = pt.date.split("-");
+                    const mIdx = (parseInt(p[1], 10) - 1 + 12) % 12;
+                    shortLabel = parseInt(p[2], 10) + " " + monthsArr[mIdx];
+                }
+                labels.push(shortLabel);
+                actualValues.push(Math.round(pt.modalPrice));
+                // Anchor dashed line cleanly at the exact final actual trading date so cutoff point is visible
+                const isLastActual = (i === histSeries.length - 1) && fcSeries.length > 0;
+                estimateValues.push(isLastActual ? Math.round(pt.modalPrice) : null);
+                metaPts.push({ date: pt.date, minPrice: pt.minPrice, maxPrice: pt.maxPrice, type: "ACTUAL" });
+            });
+
+            fcSeries.forEach(function (pt) {
+                const idx = ((pt.monthNumber || 1) - 1 + 12) % 12;
+                const yrSuffix = pt.date ? (" '" + pt.date.slice(2, 4)) : "";
+                labels.push(t("estLabelShort") + " " + monthsArr[idx] + yrSuffix);
+                actualValues.push(null);
+                estimateValues.push(Math.round(pt.expectedPrice));
+                metaPts.push({
+                    date: pt.date,
+                    lowEstimate: pt.lowEstimate,
+                    highEstimate: pt.highEstimate,
+                    type: "ESTIMATE"
+                });
+            });
+
+            window.chartMetaPoints = metaPts;
+
+            if (window.marketPredictionChart) {
+                window.marketPredictionChart.data.labels = labels;
+                window.marketPredictionChart.data.datasets[0].label = t("actualPriceSeries");
+                window.marketPredictionChart.data.datasets[0].data = actualValues;
+                window.marketPredictionChart.data.datasets[0].pointRadius = histSeries.length > 90 ? 1.2 : 3;
+                window.marketPredictionChart.data.datasets[1].label = t("estimatedPriceSeries");
+                window.marketPredictionChart.data.datasets[1].data = estimateValues;
+                window.marketPredictionChart.update();
+                if (typeof window.marketPredictionChart.resize === "function") {
+                    window.marketPredictionChart.resize();
+                }
+            }
+
+            // Card 1 (Green): Latest Actual Modal Price + Exact Reporting Date
+            document.getElementById("kpiHighestPrice").textContent = analysis.currentPrice != null
+                ? formatRupee(analysis.currentPrice)
+                : "--";
+            document.getElementById("kpiHighestMonth").textContent = analysis.currentPriceDate
+                ? (t("actualLabelShort") + " • " + formatIsoDate(analysis.currentPriceDate))
+                : t("insufficientDataLabel");
+
+            // Card 2 (Blue): Previous 2-Month Avg (Actual) + Previous Month Avg
+            document.getElementById("kpiLowestPrice").textContent = analysis.twoMonthAverage != null
+                ? formatRupee(analysis.twoMonthAverage)
+                : "--";
+            document.getElementById("kpiLowestMonth").textContent = analysis.previousMonthAverage != null
+                ? (t("prevMonthShort") + ": " + formatRupee(analysis.previousMonthAverage))
+                : t("insufficientDataLabel");
+
+            // Card 3 (Yellow): Estimated Future Price + Horizon & Uncertainty Range
+            if (analysis.forecastAvailable && analysis.averageExpectedPrice != null) {
+                document.getElementById("kpiAveragePrice").textContent = formatRupee(analysis.averageExpectedPrice);
+                const rangeSuffix = (analysis.forecastLowBound && analysis.forecastHighBound)
+                    ? (" • " + formatRupee(analysis.forecastLowBound) + "–" + formatRupee(analysis.forecastHighBound))
+                    : "";
+                if (avgPeriodEl) avgPeriodEl.textContent = t("estLabelShort") + " " + t(periodKey) + rangeSuffix;
+            } else {
+                document.getElementById("kpiAveragePrice").textContent = "--";
+                if (avgPeriodEl) avgPeriodEl.textContent = t("insufficientForecastShort");
+            }
+
+            // Card 4 (Purple): Percentage Price Change & Trend Classification
+            const pctVal = analysis.percentageChange;
+            if (pctVal != null && !isNaN(pctVal)) {
+                const sign = pctVal > 0 ? "+" : "";
+                document.getElementById("kpiOpportunityScore").textContent = sign + pctVal.toFixed(1) + "%";
+            } else {
+                document.getElementById("kpiOpportunityScore").textContent = "--";
+            }
+
+            let statusKey = "statusDataUnavailable";
+            if (analysis.priceStatusCode === "INCREASING") statusKey = "statusPriceIncreasing";
+            else if (analysis.priceStatusCode === "DECREASING") statusKey = "statusPriceDecreasing";
+            else if (analysis.priceStatusCode === "STABLE") statusKey = "statusPriceStable";
+            document.getElementById("kpiOpportunityLabel").textContent = t(statusKey);
+
+            // Top KPI summary insight
+            const marketLabel = analysis.marketName || (analysis.district || "APMC");
+            const absPct = pctVal != null ? Math.abs(pctVal) : 0;
+            let summaryKey = "insightForecastHintStable";
+            if (!analysis.sufficientHistory) summaryKey = "insightForecastHintNoData";
+            else if (analysis.priceStatusCode === "INCREASING") summaryKey = "insightForecastHintUp";
+            else if (analysis.priceStatusCode === "DECREASING") summaryKey = "insightForecastHintDown";
+
+            document.getElementById("kpiInsightSummary").textContent = t(summaryKey, {
+                crop: locCrop,
+                pct: absPct,
+                twoMonthAvg: formatRupee(analysis.twoMonthAverage),
+                current: formatRupee(analysis.currentPrice),
+                market: marketLabel
+            });
+        }
+
+        function renderUnderstandTheMarket(analysis) {
+            const bodyEl = document.getElementById("understandMarketBody");
+            const priceBadgeEl = document.getElementById("insightPriceBadge");
+            const demandBadgeEl = document.getElementById("insightDemandBadge");
+            const locCrop = getLocalizedCropName((analysis && analysis.cropName) || activeCropName);
+            const isOffline = Boolean(analysis && analysis.offlineOrError);
+
+            const hasCurrentPrice = Boolean(analysis && analysis.currentPrice != null && analysis.currentPrice > 0);
+            const hasTwoMonth = Boolean(analysis && analysis.twoMonthAverage != null && analysis.twoMonthAverage > 0 && analysis.priceStatusCode && analysis.priceStatusCode !== "UNAVAILABLE");
+            const hasTrend = Boolean(analysis && analysis.recentTrendCode && analysis.recentTrendCode !== "UNAVAILABLE" && analysis.previousMonthAverage != null);
+            const hasDemand = Boolean(analysis && analysis.demandStatusCode && analysis.demandStatusCode !== "UNAVAILABLE");
+
+            // 1. Price Status Badge
+            let priceBadgeKey = "statusDataUnavailable";
+            let priceBadgeCls = "um-pill-muted";
+            if (hasTwoMonth) {
+                if (analysis.priceStatusCode === "INCREASING") {
+                    priceBadgeKey = "statusPriceIncreasing";
+                    priceBadgeCls = "um-pill-up";
+                } else if (analysis.priceStatusCode === "DECREASING") {
+                    priceBadgeKey = "statusPriceDecreasing";
+                    priceBadgeCls = "um-pill-down";
+                } else if (analysis.priceStatusCode === "STABLE") {
+                    priceBadgeKey = "statusPriceStable";
+                    priceBadgeCls = "um-pill-stable";
+                }
+            }
+            if (priceBadgeEl) {
+                priceBadgeEl.className = "um-status-pill " + priceBadgeCls;
+                priceBadgeEl.textContent = t(priceBadgeKey);
+            }
+
+            // 2. Demand Status Badge (strictly real arrivals/demand only)
+            let demandBadgeKey = "demandUnavailable";
+            let demandBadgeCls = "um-pill-muted";
+            if (hasDemand) {
+                if (analysis.demandStatusCode === "HIGH") {
+                    demandBadgeKey = "demandHigh";
+                    demandBadgeCls = "um-pill-up";
+                } else if (analysis.demandStatusCode === "MODERATE") {
+                    demandBadgeKey = "demandModerate";
+                    demandBadgeCls = "um-pill-stable";
+                } else if (analysis.demandStatusCode === "LOW") {
+                    demandBadgeKey = "demandLow";
+                    demandBadgeCls = "um-pill-down";
+                }
+            }
+            if (demandBadgeEl) {
+                demandBadgeEl.className = "um-status-pill " + demandBadgeCls;
+                demandBadgeEl.textContent = t(demandBadgeKey);
+            }
+
+            const marketLabel = (analysis && analysis.marketName) || t("locPuneMh");
+            const currentStr = hasCurrentPrice ? formatRupee(analysis.currentPrice) : "--";
+            const twoMonthStr = (analysis && analysis.twoMonthAverage != null) ? formatRupee(analysis.twoMonthAverage) : "--";
+            const oneMonthStr = (analysis && analysis.previousMonthAverage != null) ? formatRupee(analysis.previousMonthAverage) : "--";
+
+            // Price Status sentence
+            let priceSentence;
+            if (isOffline) priceSentence = t("marketBackendOffline");
+            else if (!hasCurrentPrice) priceSentence = t("insightPriceNoData", { crop: locCrop });
+            else if (!hasTwoMonth) priceSentence = t("insightPriceNoHistory", { crop: locCrop, current: currentStr });
+            else if (analysis.priceStatusCode === "INCREASING") priceSentence = t("insightPriceHigher", { crop: locCrop, current: currentStr, twoMonthAvg: twoMonthStr });
+            else if (analysis.priceStatusCode === "DECREASING") priceSentence = t("insightPriceLower", { crop: locCrop, current: currentStr, twoMonthAvg: twoMonthStr });
+            else priceSentence = t("insightPriceSame", { crop: locCrop, current: currentStr, twoMonthAvg: twoMonthStr });
+
+            // Moving Averages & 365d Extremes sentence
+            let maSentence;
+            if (isOffline || !analysis || !analysis.dataAvailable || (!analysis.ma7 && !analysis.ma30)) {
+                maSentence = t("insightMovingAvgNoData", { crop: locCrop });
+            } else if (analysis.ma60 != null && analysis.ma90 != null) {
+                maSentence = t("insightMovingAvgDetail", {
+                    ma7: formatRupee(analysis.ma7),
+                    ma30: formatRupee(analysis.ma30),
+                    ma60: formatRupee(analysis.ma60),
+                    ma90: formatRupee(analysis.ma90),
+                    highPrice: formatRupee(analysis.highestRecordedPrice),
+                    highDate: formatIsoDate(analysis.highestRecordedDate),
+                    lowPrice: formatRupee(analysis.lowestRecordedPrice),
+                    lowDate: formatIsoDate(analysis.lowestRecordedDate)
+                });
+            } else {
+                maSentence = t("insightMovingAvgPartial", {
+                    ma7: formatRupee(analysis.ma7),
+                    ma30: formatRupee(analysis.ma30),
+                    highPrice: formatRupee(analysis.highestRecordedPrice),
+                    highDate: formatIsoDate(analysis.highestRecordedDate),
+                    lowPrice: formatRupee(analysis.lowestRecordedPrice),
+                    lowDate: formatIsoDate(analysis.lowestRecordedDate)
+                });
+            }
+
+            // Recent short-term trend sentence
+            let trendSentence;
+            if (isOffline || !hasTrend) trendSentence = t("insightTrendNoData", { crop: locCrop });
+            else if (analysis.recentTrendCode === "UPWARD") trendSentence = t("insightTrendUp", { crop: locCrop, oneMonthAvg: oneMonthStr });
+            else if (analysis.recentTrendCode === "DOWNWARD") trendSentence = t("insightTrendDown", { crop: locCrop, oneMonthAvg: oneMonthStr });
+            else trendSentence = t("insightTrendFlat", { crop: locCrop, oneMonthAvg: oneMonthStr });
+
+            // Multi-year seasonal pattern sentence (never invented when <= 1 year!)
+            let seasonalSentence;
+            if (isOffline || !analysis || !analysis.dataAvailable) {
+                seasonalSentence = t("insightSeasonalLimited", { crop: locCrop, years: 0 });
+            } else if (analysis.seasonalAnalysisAvailable && analysis.peakSeasonalMonth && analysis.lowSeasonalMonth) {
+                seasonalSentence = t("insightSeasonalAvailable", {
+                    years: analysis.distinctYearsCount || 2,
+                    peakMonth: t("month" + analysis.peakSeasonalMonth),
+                    lowMonth: t("month" + analysis.lowSeasonalMonth)
+                });
+            } else {
+                seasonalSentence = t("insightSeasonalLimited", {
+                    crop: locCrop,
+                    years: (analysis && analysis.distinctYearsCount) ? analysis.distinctYearsCount : 1
+                });
+            }
+
+            // Demand sentence (strictly honest)
+            let demandSentence;
+            const hasArrivals = analysis && analysis.arrivalQuintals !== null && analysis.arrivalQuintals !== undefined;
+            const arrivalsStr = hasArrivals ? Math.round(analysis.arrivalQuintals).toLocaleString("en-IN") : "";
+            if (isOffline || !hasDemand) {
+                demandSentence = t("insightDemandUnavailable", { crop: locCrop });
+            } else if (analysis.demandStatusCode === "HIGH") {
+                demandSentence = t(hasArrivals ? "insightDemandHighWithArrivals" : "insightDemandHighNoArrivals", { crop: locCrop, arrivals: arrivalsStr, market: marketLabel });
+            } else if (analysis.demandStatusCode === "MODERATE") {
+                demandSentence = t(hasArrivals ? "insightDemandModWithArrivals" : "insightDemandModNoArrivals", { crop: locCrop, arrivals: arrivalsStr, market: marketLabel });
+            } else {
+                demandSentence = t(hasArrivals ? "insightDemandLowWithArrivals" : "insightDemandLowNoArrivals", { crop: locCrop, arrivals: arrivalsStr, market: marketLabel });
+            }
+
+            // Statistical Forecast sentence (withheld cleanly when insufficient history)
+            const periodSel = document.getElementById("predictionPeriodSelect");
+            const monthsCount = periodSel ? (parseInt(periodSel.value, 10) || 5) : 5;
+            let forecastSentence;
+            if (isOffline) {
+                forecastSentence = t("marketBackendOffline");
+            } else if (analysis && analysis.forecastAvailable && analysis.averageExpectedPrice != null) {
+                forecastSentence = t("insightStatForecastAvailable", {
+                    crop: locCrop,
+                    months: monthsCount,
+                    estAvg: formatRupee(analysis.averageExpectedPrice),
+                    lowEst: formatRupee(analysis.forecastLowBound),
+                    highEst: formatRupee(analysis.forecastHighBound)
+                });
+            } else {
+                forecastSentence = t("insightStatForecastLimited", {
+                    crop: locCrop,
+                    obs: (analysis && analysis.observationCount) ? analysis.observationCount : 0,
+                    spanDays: (analysis && analysis.historySpanDays) ? analysis.historySpanDays : 0
+                });
+            }
+
+            const items = [
+                { icon: "bi-cash-stack", title: t("insightLabelPriceStatus"), badge: t(priceBadgeKey), badgeCls: priceBadgeCls, text: priceSentence },
+                { icon: "bi-sliders", title: t("insightLabelMovingAvg"), text: maSentence },
+                { icon: "bi-graph-up-arrow", title: t("insightLabelPriceTrend"), text: trendSentence },
+                { icon: "bi-calendar2-range", title: t("insightLabelSeasonal"), text: seasonalSentence },
+                { icon: "bi-bag-check", title: t("insightLabelDemandStatus"), badge: t(demandBadgeKey), badgeCls: demandBadgeCls, text: demandSentence },
+                { icon: "bi-calculator", title: t("insightLabelStatForecast"), text: forecastSentence, fullRow: true }
+            ];
+
+            bodyEl.innerHTML = "";
+            const grid = document.createElement("div");
+            grid.className = "um-insights-grid";
+
+            items.forEach(function (item) {
+                const card = document.createElement("div");
+                card.className = "um-insight-item" + (item.fullRow ? " full-row" : "");
+
+                const iconDiv = document.createElement("div");
+                iconDiv.className = "um-bullet-icon";
+                iconDiv.innerHTML = `<i class="bi ${item.icon}"></i>`;
+
+                const contentDiv = document.createElement("div");
+                contentDiv.className = "um-insight-content";
+
+                const heading = document.createElement("strong");
+                heading.textContent = item.title;
+                if (item.badge) {
+                    const tag = document.createElement("span");
+                    tag.className = "um-inline-tag " + (item.badgeCls || "um-pill-muted");
+                    tag.textContent = item.badge;
+                    heading.appendChild(tag);
+                }
+
+                const para = document.createElement("p");
+                para.textContent = item.text;
+
+                contentDiv.appendChild(heading);
+                contentDiv.appendChild(para);
+                card.appendChild(iconDiv);
+                card.appendChild(contentDiv);
+                grid.appendChild(card);
+            });
+
+            bodyEl.appendChild(grid);
+        }
+
+        async function loadMarketPredictionData() {
+            const reqId = ++marketRequestSeq;
+            const locSel = document.getElementById("locationSelect");
+            const district = locSel ? locSel.value : "Pune";
+            const periodSel = document.getElementById("predictionPeriodSelect");
+            const months = periodSel ? (parseInt(periodSel.value, 10) || 5) : 5;
+
+            const bodyEl = document.getElementById("understandMarketBody");
+            if (bodyEl) {
+                bodyEl.innerHTML = `<div class="um-loading-box"><i class="bi bi-arrow-repeat"></i><span>${t("insightsLoading")}</span></div>`;
+            }
+
+            let result;
+            if (window.KisanSetuAPI && window.KisanSetuAPI.markets && window.KisanSetuAPI.markets.getAnalysis) {
+                result = await window.KisanSetuAPI.markets.getAnalysis(activeCropName, district, months);
+            } else {
+                result = {
+                    cropName: activeCropName,
+                    district: district,
+                    dataAvailable: false,
+                    sufficientHistory: false,
+                    forecastAvailable: false,
+                    seasonalAnalysisAvailable: false,
+                    priceStatusCode: "UNAVAILABLE",
+                    recentTrendCode: "UNAVAILABLE",
+                    demandStatusCode: "UNAVAILABLE",
+                    historicalSeries: [],
+                    forecastSeries: [],
+                    offlineOrError: true
+                };
+            }
+
+            if (reqId !== marketRequestSeq) return;
+            latestMarketAnalysis = result;
+
+            updateHeaderLabels(latestMarketAnalysis);
+            renderChartAndKpis(latestMarketAnalysis);
+            renderUnderstandTheMarket(latestMarketAnalysis);
+        }
+
+        window.addEventListener("kisansetu-language-changed", function () {
+            updateHeaderLabels(latestMarketAnalysis);
+            if (latestMarketAnalysis) {
+                renderChartAndKpis(latestMarketAnalysis);
+                renderUnderstandTheMarket(latestMarketAnalysis);
+            }
+        });
 
         /* ================================
            PREDICT BUTTON
         ================================= */
+        async function generatePrediction() {
+            await loadMarketPredictionData();
+            const locCrop = getLocalizedCropName(activeCropName);
+            const periodSel = document.getElementById("predictionPeriodSelect");
+            const months = periodSel ? (parseInt(periodSel.value, 10) || 5) : 5;
+            const periodKey = months === 1 ? "next1Month" : ("next" + months + "Months");
+            if (latestMarketAnalysis && latestMarketAnalysis.dataAvailable && latestMarketAnalysis.forecastAvailable) {
+                const msg = t("pricePredictionTitleSuffix") + ": " + locCrop + " — " + t("actualLabelShort") + ": " + formatRupee(latestMarketAnalysis.currentPrice) + t("perQuintal") + " | " + t("estLabelShort") + " (" + t(periodKey) + "): " + formatRupee(latestMarketAnalysis.averageExpectedPrice) + t("perQuintal");
+                alert(msg);
+            }
+        }
 
-        function generatePrediction() {
-
-            const crop =
-                selectedCrop.textContent;
-
-
-            alert(
-                "Prediction generated for " +
-                crop +
-                "!"
-            );
-
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", function () {
+                updateHeaderLabels();
+                loadMarketPredictionData();
+            });
+        } else {
+            updateHeaderLabels();
+            loadMarketPredictionData();
         }
     </script>
-    <script src="../js/farmer-common.js"></script>
-    <script src="../js/language.js"></script>
+
+
+
 
 
 </body>
