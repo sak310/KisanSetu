@@ -1,1 +1,5 @@
+com\kisansetu\config\FlywayMigrationTest.class
 com\kisansetu\service\StatisticalForecastServiceTest.class
+com\kisansetu\exception\GlobalExceptionHandlerTest.class
+com\kisansetu\service\HistoricalDataWarehouseServiceTest.class
+com\kisansetu\service\CropRecommendationEngineServiceTest.class

@@ -9,7 +9,7 @@
 (function(window) {
     "use strict";
 
-    const API_BASE_URL = "http://localhost:8080/api/v1";
+    const API_BASE_URL = (window.KISANSETU_API_BASE_URL || "http://localhost:8080/api/v1").replace(/\/+$/, "");
     const TOKEN_KEY = "kisanSetuToken";
     const USER_KEY = "kisanSetuUser";
 
@@ -73,9 +73,12 @@
         localStorage.removeItem("farmerProfilePhoto");
     }
 
+    const inFlightGets = new Map();
+
     // Core HTTP request wrapper
     async function request(endpoint, options = {}) {
         const url = endpoint.startsWith("http") ? endpoint : `${API_BASE_URL}${endpoint}`;
+        const method = ((options.method) || "GET").toUpperCase();
         const headers = {
             "Content-Type": "application/json",
             "Accept": "application/json",
@@ -87,30 +90,50 @@
             headers["Authorization"] = `Bearer ${token}`;
         }
 
-        try {
-            const response = await fetch(url, {
-                ...options,
-                headers
-            });
-
-            if (response.status === 401) {
-                // Token expired or invalid
-                console.warn("[KisanSetu API] Unauthorized (401). Clearing session.");
-                // clearAuth();
-            }
-
-            const data = await response.json().catch(() => null);
-
-            if (!response.ok) {
-                const message = (data && (data.message || data.error)) || `HTTP error! Status: ${response.status}`;
-                throw new Error(message);
-            }
-
-            return data;
-        } catch (error) {
-            console.warn(`[KisanSetu API] Request failed for ${endpoint}:`, error.message);
-            throw error;
+        const dedupKey = (method === "GET" && !options.signal) ? `${token || ""}|${url}` : null;
+        if (dedupKey && inFlightGets.has(dedupKey)) {
+            return inFlightGets.get(dedupKey);
         }
+
+        const execFetch = (async () => {
+            const controller = (!options.signal && typeof AbortController !== "undefined") ? new AbortController() : null;
+            const timeoutMs = options.timeoutMs || 25000;
+            const timerId = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+            try {
+                const response = await fetch(url, {
+                    ...options,
+                    headers,
+                    signal: options.signal || (controller ? controller.signal : undefined)
+                });
+
+                if (response.status === 401) {
+                    // Token expired or invalid
+                    console.warn("[KisanSetu API] Unauthorized (401).");
+                }
+
+                const data = await response.json().catch(() => null);
+
+                if (!response.ok) {
+                    const message = (data && (data.message || data.error)) || `HTTP error! Status: ${response.status}`;
+                    throw new Error(message);
+                }
+
+                return data;
+            } catch (error) {
+                if (!error || error.name !== "AbortError") {
+                    console.warn(`[KisanSetu API] Request failed for ${endpoint}:`, error ? error.message : "Unknown error");
+                }
+                throw error;
+            } finally {
+                if (timerId !== null) clearTimeout(timerId);
+            }
+        })();
+
+        if (dedupKey) {
+            inFlightGets.set(dedupKey, execFetch);
+            execFetch.finally(() => inFlightGets.delete(dedupKey)).catch(() => {});
+        }
+        return execFetch;
     }
 
     // Public API Object
@@ -120,6 +143,16 @@
         setAuth,
         clearAuth,
         isAuthenticated: () => !!getToken(),
+        isLoggedIn: () => {
+            const tok = getToken();
+            return !!(tok && tok !== "demo-token-offline");
+        },
+        unwrap: (res) => {
+            if (!res) return null;
+            if (res.ok === true && res.data !== undefined) return res.data;
+            if (res.ok === false || res.offlineOrError) return null;
+            return res;
+        },
 
         // 1. Authentication
         auth: {
@@ -256,33 +289,56 @@
             }
         },
 
-        // 3. Farm Information
+        // 3. Farm Information & Personalized Predictions
         farm: {
             getFarm: async () => {
                 try {
-                    return await request("/farmer/farm");
+                    const data = await request("/farmer/farm");
+                    if (data) {
+                        if (data.farmerName) localStorage.setItem("farmerName", data.farmerName);
+                        if (data.mobile) localStorage.setItem("farmerMobile", data.mobile);
+                        if (data.district) localStorage.setItem("farmerDistrict", data.district);
+                        if (data.taluka) localStorage.setItem("farmerTaluka", data.taluka);
+                        if (data.village) localStorage.setItem("farmerVillage", data.village);
+                        if (data.farmName) localStorage.setItem("farmName", data.farmName);
+                        if (data.totalArea != null) localStorage.setItem("farmArea", String(data.totalArea));
+                        localStorage.setItem("kisanSetuFarmCache", JSON.stringify(data));
+                    }
+                    return data;
                 } catch (err) {
-                    return {
-                        farmName: "Patil Krishi Farm",
-                        totalArea: 5.0,
-                        cultivatedArea: 4.5,
-                        ownershipType: "Owned",
-                        landType: "Agricultural Land",
-                        soilType: "Medium Black Soil",
-                        irrigationType: "Drip System",
-                        waterSource: "Open Well",
-                        tractorAvailable: true,
-                        dripAvailable: true,
-                        storageAvailable: false
-                    };
+                    const cached = localStorage.getItem("kisanSetuFarmCache");
+                    if (cached) {
+                        try { return JSON.parse(cached); } catch (e) {}
+                    }
+                    return { offlineOrError: true, error: err.message };
                 }
             },
 
             saveFarm: async (farmData) => {
-                return request("/farmer/farm", {
+                const saved = await request("/farmer/farm", {
                     method: "POST",
                     body: JSON.stringify(farmData)
                 });
+                if (saved) {
+                    if (saved.farmerName) localStorage.setItem("farmerName", saved.farmerName);
+                    if (saved.mobile) localStorage.setItem("farmerMobile", saved.mobile);
+                    if (saved.district) localStorage.setItem("farmerDistrict", saved.district);
+                    if (saved.taluka) localStorage.setItem("farmerTaluka", saved.taluka);
+                    if (saved.village) localStorage.setItem("farmerVillage", saved.village);
+                    if (saved.farmName) localStorage.setItem("farmName", saved.farmName);
+                    if (saved.totalArea != null) localStorage.setItem("farmArea", String(saved.totalArea));
+                    localStorage.setItem("kisanSetuFarmCache", JSON.stringify(saved));
+                    window.dispatchEvent(new CustomEvent("kisansetu-farm-updated", { detail: saved }));
+                }
+                return saved;
+            },
+
+            getPredictions: async (crop = "", months = null) => {
+                const qp = new URLSearchParams();
+                if (crop) qp.set("crop", crop);
+                if (months) qp.set("months", String(months));
+                const qs = qp.toString() ? `?${qp.toString()}` : "";
+                return request(`/farmer/farm/predictions${qs}`);
             }
         },
 
@@ -328,11 +384,14 @@
                 }
             },
 
-            getAnalysis: async (crop = "Onion", district = "Pune", months = 5, variety = "") => {
+            getAnalysis: async (crop = "Onion", district = "Pune", months = 5, variety = "", sowingDate = "") => {
                 try {
                     let query = `/market/analysis?crop=${encodeURIComponent(crop)}&district=${encodeURIComponent(district)}&months=${encodeURIComponent(months)}`;
                     if (variety) {
                         query += `&variety=${encodeURIComponent(variety)}`;
+                    }
+                    if (sowingDate) {
+                        query += `&sowingDate=${encodeURIComponent(sowingDate)}`;
                     }
                     return await request(query);
                 } catch (err) {
@@ -347,6 +406,7 @@
                         priceStatusCode: "UNAVAILABLE",
                         recentTrendCode: "UNAVAILABLE",
                         demandStatusCode: "UNAVAILABLE",
+                        supplyStatusCode: "INSUFFICIENT_DATA",
                         historicalSeries: [],
                         forecastSeries: [],
                         offlineOrError: true
@@ -359,6 +419,24 @@
                     return await request("/market/sync/status");
                 } catch (err) {
                     return null;
+                }
+            },
+
+            getAllWarehouseCrops: async () => {
+                try {
+                    return await request("/market/crops-all");
+                } catch (err) {
+                    return [];
+                }
+            },
+
+            getDistrictProduction: async (district = "Pune", crop = "") => {
+                try {
+                    let q = `/market/production?district=${encodeURIComponent(district)}`;
+                    if (crop) q += `&crop=${encodeURIComponent(crop)}`;
+                    return await request(q);
+                } catch (err) {
+                    return [];
                 }
             }
         },
@@ -417,24 +495,13 @@
         // 8. Crop Recommendation & Prediction
         recommendation: {
             getRecommendation: async (params = {}) => {
-                try {
-                    const searchParams = new URLSearchParams(params).toString();
-                    return await request(`/recommendation?${searchParams}`);
-                } catch (err) {
-                    return {
-                        primaryCrop: "Onion",
-                        localNameMr: "कांदा",
-                        localNameHi: "प्याज",
-                        confidenceScore: 92.8,
-                        estimatedModalPrice: 2400.0,
-                        expectedYieldPerAcre: 85.0,
-                        estimatedGrossRevenue: 204000.0,
-                        demandOutlook: "HIGH",
-                        riskLevel: "MEDIUM",
-                        reasoning: "Favorable cold night temperatures and high projected wholesale market demand across Western Maharashtra APMCs.",
-                        alternativeCrops: ["Wheat", "Gram (Chana)", "Garlic"]
-                    };
-                }
+                const searchParams = new URLSearchParams();
+                Object.keys(params).forEach(function(k) {
+                    if (params[k] !== undefined && params[k] !== null && String(params[k]).trim() !== "") {
+                        searchParams.set(k, String(params[k]));
+                    }
+                });
+                return await request(`/recommendation?${searchParams.toString()}`);
             },
 
             predictPrice: async (crop = "Onion", district = "Pune", monthsAhead = 5) => {
@@ -444,6 +511,20 @@
                     return { predictedModalPrice: 2400.0 };
                 }
             }
+        },
+        // 7. Live Weather
+        weather: {
+            async getByDistrict(district) {
+                const q = district ? `?district=${encodeURIComponent(district)}` : "";
+                return await request(`/weather${q}`);
+            }
+        },
+
+        // 8. Admin Data Management (Authenticated backend queries)
+        adminData: {
+            getCoverage: async () => request("/admin/data/coverage"),
+            getImports: async () => request("/admin/data/imports"),
+            retrySync: async (pages = 3) => request(`/admin/data/retry-sync?pages=${encodeURIComponent(pages)}`, { method: "POST" })
         }
     };
 

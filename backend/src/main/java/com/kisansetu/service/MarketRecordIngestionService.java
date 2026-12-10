@@ -206,6 +206,7 @@ public class MarketRecordIngestionService {
 
         if (!toPersist.isEmpty()) {
             marketPriceRepository.saveAll(toPersist);
+            MarketService.invalidateAnalysisCache();
         }
         result.inserted = toPersist.size();
         log.info("Ingested market batch: fetched={}, inserted={}, duplicates={}, rejected={}",

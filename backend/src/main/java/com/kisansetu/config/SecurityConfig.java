@@ -69,6 +69,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .antMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .antMatchers("/api/v1/auth/**").permitAll()
                 .antMatchers("/api/v1/health/**").permitAll()
+                .antMatchers(HttpMethod.GET, "/api/v1/weather/**").permitAll()
                 .antMatchers(HttpMethod.GET, "/api/v1/crops/**").permitAll()
                 .antMatchers(HttpMethod.GET, "/api/v1/markets/**").permitAll()
                 .antMatchers(HttpMethod.GET, "/api/v1/market/**").permitAll()

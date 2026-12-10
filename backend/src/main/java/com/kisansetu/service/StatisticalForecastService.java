@@ -4,6 +4,7 @@ import com.kisansetu.dto.MarketAnalysisDto;
 import com.kisansetu.entity.Market;
 import com.kisansetu.entity.MarketPrice;
 import com.kisansetu.entity.MarketSyncStatus;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -18,6 +19,12 @@ public class StatisticalForecastService {
     private static final double TREND_DAMPING_PHI = 0.76;
     private static final double STABLE_THRESHOLD_PCT = 3.0;
     private static final double SHORT_TREND_THRESHOLD_PCT = 2.0;
+
+    @Value("${kisansetu.market.demand.high-threshold-pct:5.0}")
+    private double demandHighThresholdPct = 5.0;
+
+    @Value("${kisansetu.market.demand.low-threshold-pct:-5.0}")
+    private double demandLowThresholdPct = -5.0;
 
     private static class DailyPoint {
         LocalDate date;
@@ -114,10 +121,8 @@ public class StatisticalForecastService {
                 .collect(Collectors.toSet());
         dto.setDistinctYearsCount(distinctYears.size());
 
-        // Real demand & arrivals (NEVER inferred from price trend)
-        dto.setSupplyLevel(latest.supplyLevel);
-        dto.setArrivalQuintals(latest.arrivalQuintals);
-        dto.setDemandStatusCode(mapRealDemand(latest.demandLevel));
+        // Real supply & demand analysis (NEVER treats missing arrivals as 0 or price increases alone as demand)
+        computeRealSupplyAndDemand(dto, recent365, latestDate, latest);
 
         // Populate actual 365-day historical series (retaining gaps cleanly)
         List<MarketAnalysisDto.PricePointDto> histDtos = new ArrayList<>();
@@ -183,6 +188,9 @@ public class StatisticalForecastService {
         dto.setMonthOverMonthChangePct(round1OrNull(computePctChange(curMonthAvg, prevMonthAvg)));
         dto.setSufficientHistory(recent365.size() >= 6 && prev60ExclToday != null);
 
+        // Shared Price-Based Demand Indicator across Supply Chain & Market Prediction
+        computePriceBasedDemandIndicator(dto, recent365, latest, ma7, prevMa7, ma30, prevMa30, prevMonthAvg);
+
         DailyPoint highPt = recent365.get(0);
         DailyPoint lowPt = recent365.get(0);
         for (DailyPoint pt : recent365) {
@@ -201,6 +209,188 @@ public class StatisticalForecastService {
         computeStatisticalForecast(dto, recent365, latestDate, horizon, ma7, ma30, ma60, ma90, seasonalIndices);
 
         return dto;
+    }
+
+    public MarketAnalysisDto analyzeForHarvestWindow(
+            String requestedCropName,
+            String requestedDistrict,
+            String requestedVariety,
+            LocalDate expectedSowingDate,
+            int cropDurationDays,
+            Integer horizonOverride,
+            List<MarketPrice> allForCrop,
+            MarketSyncStatus latestSync) {
+
+        LocalDate sow = expectedSowingDate != null ? expectedSowingDate : LocalDate.now();
+        int duration = cropDurationDays > 0 ? cropDurationDays : 120;
+        LocalDate estHarvestDate = sow.plusDays(duration);
+        int monthsUntilHarvest = (int) Math.max(1, Math.min(6, Math.round(ChronoUnit.DAYS.between(LocalDate.now(), estHarvestDate) / 30.0)));
+        int horizon = (horizonOverride != null && horizonOverride >= 1 && horizonOverride <= 6) ? horizonOverride : monthsUntilHarvest;
+
+        MarketAnalysisDto dto = analyzeAndForecast(requestedCropName, requestedDistrict, requestedVariety, horizon, allForCrop, latestSync);
+        dto.setHarvestDateEstimated(estHarvestDate);
+        int targetMonth = estHarvestDate.getMonthValue();
+        dto.setHarvestMonth(targetMonth);
+
+        if (dto.isDataAvailable() && allForCrop != null && !allForCrop.isEmpty()) {
+            // Compute actual historical prices & arrivals specifically for the target harvest month
+            List<MarketPrice> sameMonthRows = allForCrop.stream()
+                    .filter(mp -> mp.getMarket() != null && (dto.getMarketName() == null || dto.getMarketName().equalsIgnoreCase(mp.getMarket().getName())))
+                    .filter(mp -> mp.getPriceDate() != null && mp.getPriceDate().getMonthValue() == targetMonth && mp.getModalPrice() != null && mp.getModalPrice() > 0)
+                    .collect(Collectors.toList());
+
+            if (!sameMonthRows.isEmpty()) {
+                double histMonthAvg = sameMonthRows.stream().mapToDouble(MarketPrice::getModalPrice).average().orElse(0.0);
+                dto.setHarvestMonthHistoricalAvgPrice(roundOrNull(histMonthAvg > 0 ? histMonthAvg : null));
+                List<Double> arrList = sameMonthRows.stream()
+                        .map(MarketPrice::getArrivalQuintals)
+                        .filter(a -> a != null && a > 0)
+                        .collect(Collectors.toList());
+                if (!arrList.isEmpty()) {
+                    double histMonthArr = arrList.stream().mapToDouble(Double::doubleValue).average().orElse(0.0);
+                    dto.setHarvestMonthHistoricalArrivals(roundOrNull(histMonthArr));
+                    Double overallArr = dto.getAvgArrival30d() != null ? dto.getAvgArrival30d() : dto.getArrivalQuintals();
+                    if (overallArr != null && overallArr > 0) {
+                        if (histMonthArr >= overallArr * 1.15) dto.setExpectedHarvestSupplyCode("HIGH_ARRIVALS");
+                        else if (histMonthArr <= overallArr * 0.85) dto.setExpectedHarvestSupplyCode("LOW_ARRIVALS");
+                        else dto.setExpectedHarvestSupplyCode("MODERATE_ARRIVALS");
+                    } else {
+                        dto.setExpectedHarvestSupplyCode("MODERATE_ARRIVALS");
+                    }
+                } else {
+                    dto.setExpectedHarvestSupplyCode("INSUFFICIENT_DATA");
+                }
+            } else {
+                dto.setExpectedHarvestSupplyCode("INSUFFICIENT_DATA");
+            }
+
+            if (dto.isForecastAvailable() && dto.getForecastSeries() != null && !dto.getForecastSeries().isEmpty()) {
+                MarketAnalysisDto.ForecastPointDto match = dto.getForecastSeries().stream()
+                        .filter(fp -> fp.getMonthNumber() != null && fp.getMonthNumber() == targetMonth)
+                        .findFirst()
+                        .orElse(dto.getForecastSeries().get(dto.getForecastSeries().size() - 1));
+                dto.setHarvestMonthExpectedPrice(match.getExpectedPrice());
+                dto.setHarvestMonthExpectedLow(match.getLowEstimate());
+                dto.setHarvestMonthExpectedHigh(match.getHighEstimate());
+            }
+        } else {
+            dto.setExpectedHarvestSupplyCode("INSUFFICIENT_DATA");
+        }
+        return dto;
+    }
+
+    private void computeRealSupplyAndDemand(MarketAnalysisDto dto, List<DailyPoint> recent365, LocalDate latestDate, DailyPoint latest) {
+        dto.setSupplyLevel(latest.supplyLevel);
+        dto.setArrivalQuintals(latest.arrivalQuintals);
+
+        Double arr7 = windowArrivalAverage(recent365, latestDate.minusDays(6), latestDate, 2);
+        Double arr30 = windowArrivalAverage(recent365, latestDate.minusDays(29), latestDate, 3);
+        YearMonth prevYm = YearMonth.from(latestDate).minusMonths(1);
+        Double prevMonthArr = calendarMonthArrivalAverage(recent365, prevYm);
+
+        dto.setAvgArrival7d(roundOrNull(arr7));
+        dto.setAvgArrival30d(roundOrNull(arr30));
+        dto.setPrevMonthAvgArrival(roundOrNull(prevMonthArr));
+
+        Double curArrRef = arr7 != null ? arr7 : (latest.arrivalQuintals != null ? latest.arrivalQuintals : arr30);
+        Double prevArrRef = prevMonthArr != null ? prevMonthArr : windowArrivalAverage(recent365, latestDate.minusDays(59), latestDate.minusDays(30), 2);
+        Double supplyChg = computePctChange(curArrRef, prevArrRef);
+        dto.setSupplyChangePct(round1OrNull(supplyChg));
+
+        if (supplyChg != null) {
+            if (supplyChg >= 8.0) dto.setSupplyStatusCode("INCREASING");
+            else if (supplyChg <= -8.0) dto.setSupplyStatusCode("DECREASING");
+            else dto.setSupplyStatusCode("STABLE");
+        } else if (curArrRef != null) {
+            dto.setSupplyStatusCode("STABLE");
+        } else {
+            dto.setSupplyStatusCode("INSUFFICIENT_DATA");
+        }
+    }
+
+    private void computePriceBasedDemandIndicator(
+            MarketAnalysisDto dto,
+            List<DailyPoint> recent365,
+            DailyPoint latest,
+            Double ma7,
+            Double prevMa7,
+            Double ma30,
+            Double prevMa30,
+            Double prevMonthAvg) {
+
+        dto.setDemandIsEstimated(true);
+
+        if (recent365 == null || recent365.size() < 4 || latest == null || latest.modalPrice <= 0) {
+            dto.setDemandStatusCode("INSUFFICIENT_DATA");
+            dto.setDemandReasonCode("INSUFFICIENT_PRICE_HISTORY");
+            dto.setDemandPriceChangePct(null);
+            dto.setDemandComparisonBasis("INSUFFICIENT_DATA");
+            return;
+        }
+
+        // Compare latest modal / 7d price against historical baselines (30d / prev month / prior 7d)
+        Double baseline = null;
+        String basis = "INSUFFICIENT_DATA";
+        Double currentRef = (ma7 != null && ma7 > 0) ? ((latest.modalPrice + ma7) / 2.0) : latest.modalPrice;
+
+        if (prevMa30 != null && prevMa30 > 0) {
+            baseline = prevMa30;
+            basis = "LATEST_VS_30D_AVG";
+        } else if (prevMonthAvg != null && prevMonthAvg > 0) {
+            baseline = prevMonthAvg;
+            basis = "LATEST_VS_PREV_MONTH";
+        } else if (ma30 != null && ma30 > 0) {
+            baseline = ma30;
+            basis = "LATEST_VS_30D_AVG";
+        } else if (prevMa7 != null && prevMa7 > 0) {
+            baseline = prevMa7;
+            basis = "LATEST_VS_7D_AVG";
+        }
+
+        Double changePct = computePctChange(currentRef, baseline);
+        dto.setDemandComparisonBasis(basis);
+        if (changePct == null) {
+            dto.setDemandStatusCode("INSUFFICIENT_DATA");
+            dto.setDemandReasonCode("INSUFFICIENT_PRICE_HISTORY");
+            dto.setDemandPriceChangePct(null);
+            return;
+        }
+
+        dto.setDemandPriceChangePct(round1OrNull(changePct));
+        if (changePct >= demandHighThresholdPct) {
+            dto.setDemandStatusCode("HIGH");
+            dto.setDemandReasonCode("PRICE_TREND_UP");
+        } else if (changePct <= demandLowThresholdPct) {
+            dto.setDemandStatusCode("LOW");
+            dto.setDemandReasonCode("PRICE_TREND_DOWN");
+        } else {
+            dto.setDemandStatusCode("MODERATE");
+            dto.setDemandReasonCode("PRICE_TREND_STABLE");
+        }
+    }
+
+    private Double windowArrivalAverage(List<DailyPoint> series, LocalDate startIncl, LocalDate endIncl, int minObs) {
+        double sum = 0.0;
+        int cnt = 0;
+        for (DailyPoint pt : series) {
+            if (!pt.date.isBefore(startIncl) && !pt.date.isAfter(endIncl) && pt.arrivalQuintals != null && pt.arrivalQuintals > 0) {
+                sum += pt.arrivalQuintals;
+                cnt++;
+            }
+        }
+        return cnt >= minObs ? sum / cnt : null;
+    }
+
+    private Double calendarMonthArrivalAverage(List<DailyPoint> series, YearMonth ym) {
+        double sum = 0.0;
+        int cnt = 0;
+        for (DailyPoint pt : series) {
+            if (YearMonth.from(pt.date).equals(ym) && pt.arrivalQuintals != null && pt.arrivalQuintals > 0) {
+                sum += pt.arrivalQuintals;
+                cnt++;
+            }
+        }
+        return cnt >= 1 ? sum / cnt : null;
     }
 
     private List<MarketPrice> selectPrimaryMarketEntries(List<MarketPrice> entries, String district) {
@@ -551,7 +741,12 @@ public class StatisticalForecastService {
         dto.setSeasonalLimitationCode("SEASONAL_INSUFFICIENT_YEARS");
         dto.setPriceStatusCode("UNAVAILABLE");
         dto.setRecentTrendCode("UNAVAILABLE");
-        dto.setDemandStatusCode("UNAVAILABLE");
+        dto.setDemandStatusCode("INSUFFICIENT_DATA");
+        dto.setDemandIsEstimated(true);
+        dto.setSupplyStatusCode("INSUFFICIENT_DATA");
+        dto.setExpectedHarvestSupplyCode("INSUFFICIENT_DATA");
+        dto.setDemandReasonCode("INSUFFICIENT_PRICE_HISTORY");
+        dto.setDemandComparisonBasis("INSUFFICIENT_DATA");
         dto.setHistoricalSeries(Collections.emptyList());
         dto.setForecastSeries(Collections.emptyList());
         return dto;

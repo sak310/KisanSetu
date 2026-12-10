@@ -1138,7 +1138,7 @@
                         Irrigation
                     </small>
 
-                    <strong data-i18n="dripSystem">
+                    <strong id="irrigationTypeDisplay" data-i18n="dripSystem">
                         Drip
                     </strong>
 
@@ -1159,7 +1159,7 @@
                         Current Crop
                     </small>
 
-                    <strong data-i18n="onion">
+                    <strong id="currentCropDisplay" data-i18n="onion">
                         Onion
                     </strong>
 
@@ -1190,12 +1190,13 @@
 
                     </div>
 
-                    <span class="card-link" data-i18n="maharashtra">
+                    <span class="card-link" id="farmStateBadge" data-i18n="maharashtra">
                         Maharashtra
                     </span>
 
                 </div>
 
+                <div id="farmSaveAlert" class="ks-change-banner" style="display:none;margin-bottom:12px;"></div>
 
                 <div class="detail-grid">
 
@@ -1270,7 +1271,7 @@
                             Land Ownership
                         </small>
 
-                        <strong data-i18n="owned">
+                        <strong id="farmOwnershipDisplay" data-i18n="owned">
                             Owned
                         </strong>
 
@@ -1283,8 +1284,21 @@
                             Land Type
                         </small>
 
-                        <strong data-i18n="agriculturalLand">
+                        <strong id="farmLandTypeDisplay" data-i18n="agriculturalLand">
                             Agricultural Land
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <small data-i18n="soilType">
+                            Soil Type
+                        </small>
+
+                        <strong id="farmSoilDisplay">
+                            Black
                         </strong>
 
                     </div>
@@ -1297,7 +1311,111 @@
                         </small>
 
                         <strong id="cultivatedArea" data-i18n="acres5">
-                            5 Acres
+                            4.5 Acres
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <small data-i18n="irrigatedAreaLabel">
+                            Irrigated Area
+                        </small>
+
+                        <strong id="irrigatedAreaDisplay">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <small data-i18n="rainfedAreaLabel">
+                            Rain-fed Area
+                        </small>
+
+                        <strong id="rainfedAreaDisplay">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <small data-i18n="soilFertilityLabel">
+                            Soil Fertility
+                        </small>
+
+                        <strong id="soilFertilityDisplay">
+                            Medium
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <small data-i18n="landSlopeLabel">
+                            Land Slope
+                        </small>
+
+                        <strong id="landSlopeDisplay">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <small data-i18n="preferredCropsLabel">
+                            Preferred Crops
+                        </small>
+
+                        <strong id="preferredCropsDisplay">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <small data-i18n="cropRotationLabel">
+                            Crop Rotation History
+                        </small>
+
+                        <strong id="cropRotationDisplay">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <small data-i18n="machineryDetailsLabel">
+                            Machinery Tools
+                        </small>
+
+                        <strong id="machineryToolsDisplay">
+                            --
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <small data-i18n="constraintsLabel">
+                            Farming Constraints
+                        </small>
+
+                        <strong id="constraintsDisplay">
+                            --
                         </strong>
 
                     </div>
@@ -1305,115 +1423,286 @@
                 </div>
 
 
-                <!-- EDIT PANEL -->
+                <!-- EDIT PANEL (COMPLETE EDITABLE PROFILE A-E) -->
 
                 <div class="edit-panel" id="editPanel">
 
+                    <div id="farmFormError" style="display:none;padding:10px 12px;margin-bottom:12px;border-radius:10px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-size:12px;font-weight:600;"></div>
+
+                    <!-- A. FARMER INFORMATION -->
+                    <h4 style="margin:6px 0 10px;font-size:13px;color:#079150;font-weight:800;" data-i18n="sectionFarmerInfo">A. Farmer Information</h4>
                     <div class="form-grid">
-
                         <div class="form-group">
-
-                            <label data-i18n="farmName">
-                                Farm Name
-                            </label>
-
-                            <input type="text" id="editFarmName" value="My Green Farm">
-
+                            <label><span data-i18n="fullName">Full Name</span> *</label>
+                            <input type="text" id="editFarmerName" placeholder="Farmer full name">
                         </div>
-
-
                         <div class="form-group">
-
-                            <label data-i18n="farmArea">
-                                Farm Area
-                            </label>
-
-                            <input type="number" id="editFarmArea" value="5">
-
+                            <label><span data-i18n="mobileNumber">Mobile Number</span> *</label>
+                            <input type="tel" id="editFarmerMobile" maxlength="10" placeholder="10-digit mobile">
                         </div>
-
-
                         <div class="form-group">
-
-                            <label data-i18n="village">
-                                Village
-                            </label>
-
-                            <input type="text" id="editVillage" placeholder="Enter village" data-i18n-placeholder="enterVillage">
-
+                            <label data-i18n="stateLabel">State</label>
+                            <input type="text" id="editFarmerState" value="Maharashtra" readonly style="background:#f1f5f3;color:#52695d;">
                         </div>
-
-
                         <div class="form-group">
-
-                            <label data-i18n="taluka">
-                                Taluka
-                            </label>
-
-                            <input type="text" id="editFarmTaluka" placeholder="Enter taluka" data-i18n-placeholder="enterTaluka">
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label data-i18n="district">
-                                District
-                            </label>
-
+                            <label><span data-i18n="district">District</span> *</label>
                             <select id="editFarmDistrict">
-
-                                <option>Pune</option>
-                                <option>Nashik</option>
-                                <option>Ahmednagar</option>
-                                <option>Solapur</option>
-                                <option>Satara</option>
-                                <option>Sangli</option>
-                                <option>Kolhapur</option>
-                                <option>Latur</option>
-                                <option>Nagpur</option>
-
+                                <option value="Pune">Pune</option>
+                                <option value="Nashik">Nashik</option>
+                                <option value="Ahmednagar">Ahmednagar</option>
+                                <option value="Solapur">Solapur</option>
+                                <option value="Satara">Satara</option>
+                                <option value="Sangli">Sangli</option>
+                                <option value="Kolhapur">Kolhapur</option>
+                                <option value="Latur">Latur</option>
+                                <option value="Nagpur">Nagpur</option>
                             </select>
-
                         </div>
-
-
                         <div class="form-group">
-
-                            <label data-i18n="landOwnership">
-                                Land Ownership
-                            </label>
-
-                            <select>
-
-                                <option data-i18n="owned">
-                                    Owned
-                                </option>
-
-                                <option data-i18n="leased">
-                                    Leased
-                                </option>
-
-                                <option data-i18n="shared">
-                                    Shared
-                                </option>
-
-                            </select>
-
+                            <label><span data-i18n="taluka">Taluka</span> *</label>
+                            <input type="text" id="editFarmTaluka" placeholder="Enter taluka" data-i18n-placeholder="enterTaluka">
                         </div>
-
+                        <div class="form-group">
+                            <label><span data-i18n="village">Village</span> *</label>
+                            <input type="text" id="editVillage" placeholder="Enter village" data-i18n-placeholder="enterVillage">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="preferredLanguageLabel">Preferred Language</label>
+                            <select id="editPreferredLang">
+                                <option value="en">English</option>
+                                <option value="mr">मराठी</option>
+                                <option value="hi">हिन्दी</option>
+                            </select>
+                        </div>
                     </div>
 
+                    <!-- B. LAND INFORMATION -->
+                    <h4 style="margin:18px 0 10px;font-size:13px;color:#079150;font-weight:800;" data-i18n="sectionLandInfo">B. Land &amp; Soil Information</h4>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label><span data-i18n="farmName">Farm Name</span> *</label>
+                            <input type="text" id="editFarmName" value="Patil Krishi Farm">
+                        </div>
+                        <div class="form-group">
+                            <label><span data-i18n="landUnitLabel">Land Measurement Unit</span> *</label>
+                            <select id="editLandUnit" onchange="updateConvertedAreaPreview()">
+                                <option value="ACRE" data-i18n="acresUnit">Acres</option>
+                                <option value="HECTARE" data-i18n="hectaresUnit">Hectares (1 Ha = 2.47 Acres)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label title="Total farm holding area"><span data-i18n="totalFarmArea">Total Land Area</span> *</label>
+                            <input type="number" step="0.01" min="0.1" id="editFarmArea" value="5" oninput="updateConvertedAreaPreview()">
+                            <small id="unitConvHint" style="display:block;font-size:10px;color:#657d70;margin-top:3px;"></small>
+                        </div>
+                        <div class="form-group">
+                            <label title="Area actively cultivated this season"><span data-i18n="cultivatedArea">Cultivable Land Area</span> *</label>
+                            <input type="number" step="0.01" min="0.1" id="editCultivatedArea" value="4.5">
+                        </div>
+                        <div class="form-group">
+                            <label><span data-i18n="irrigatedAreaLabel">Irrigated Area</span> <small>(<span data-i18n="optionalTag">Optional</span>)</small></label>
+                            <input type="number" step="0.01" min="0" id="editIrrigatedArea" value="3.5">
+                        </div>
+                        <div class="form-group">
+                            <label><span data-i18n="rainfedAreaLabel">Rain-fed Area</span> <small>(<span data-i18n="optionalTag">Optional</span>)</small></label>
+                            <input type="number" step="0.01" min="0" id="editRainfedArea" value="1.5">
+                        </div>
+                        <div class="form-group">
+                            <label><span data-i18n="soilType">Soil Type</span> *</label>
+                            <select id="editSoilType">
+                                <option value="Black" data-i18n="soilBlackDesc">Black Soil (Regur – holds moisture well)</option>
+                                <option value="Red" data-i18n="soilRedDesc">Red Soil (Well-drained lighter soil)</option>
+                                <option value="Alluvial" data-i18n="soilAlluvialDesc">Alluvial Soil (Fertile river/plain soil)</option>
+                                <option value="Sandy" data-i18n="soilSandyDesc">Sandy Soil (Light, fast-draining soil)</option>
+                                <option value="Clay" data-i18n="soilClayDesc">Clay Soil (Heavy, water-holding soil)</option>
+                                <option value="Other" data-i18n="otherCrop">Other</option>
+                                <option value="Unknown" data-i18n="dontKnowOption">Don't Know</option>
+                            </select>
+                            <small style="display:block;font-size:10px;color:#527362;margin-top:4px;" data-i18n="soilTypeHelperNote">Pick the soil color/feel you see on your field, or choose Don't Know.</small>
+                        </div>
+                        <div class="form-group">
+                            <label><span data-i18n="soilFertilityLabel">Soil Fertility</span> <small>(<span data-i18n="optionalTag">Optional</span>)</small></label>
+                            <select id="editSoilFertility">
+                                <option value="Low" data-i18n="lowLabel">Low</option>
+                                <option value="Medium" selected data-i18n="medium">Medium</option>
+                                <option value="High" data-i18n="high">High</option>
+                                <option value="Unknown" data-i18n="dontKnowOption">Don't Know</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><span data-i18n="landSlopeLabel">Land Slope</span> <small>(<span data-i18n="optionalTag">Optional</span>)</small></label>
+                            <select id="editLandSlope">
+                                <option value="Flat" data-i18n="slopeFlat">Flat / Level</option>
+                                <option value="Gentle" data-i18n="slopeGentle">Gentle Slope</option>
+                                <option value="Moderate" data-i18n="slopeModerate">Moderate Slope</option>
+                                <option value="Steep" data-i18n="slopeSteep">Steep Slope</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="landOwnership">Land Ownership</label>
+                            <select id="editOwnership">
+                                <option value="Owned" data-i18n="owned">Owned</option>
+                                <option value="Leased" data-i18n="leased">Leased</option>
+                                <option value="Shared" data-i18n="shared">Shared</option>
+                            </select>
+                        </div>
+                    </div>
 
-                    <button class="save-btn" onclick="saveFarmDetails()">
+                    <!-- C. IRRIGATION INFORMATION -->
+                    <h4 style="margin:18px 0 10px;font-size:13px;color:#079150;font-weight:800;" data-i18n="sectionIrrigationInfo">C. Irrigation &amp; Water Information</h4>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label><span data-i18n="irrigationType">Irrigation Type</span> *</label>
+                            <select id="editIrrigationType">
+                                <option value="Drip" data-i18n="dripSystem">Drip</option>
+                                <option value="Sprinkler" data-i18n="sprinklerSystem">Sprinkler</option>
+                                <option value="Canal" data-i18n="canalSystem">Canal</option>
+                                <option value="Borewell" data-i18n="borewell">Borewell</option>
+                                <option value="Rain-fed" data-i18n="rainfedSystem">Rain-fed Only</option>
+                                <option value="Other" data-i18n="otherCrop">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label title="Water adequacy across crop cycle"><span data-i18n="waterAvailability">Water Availability</span> *</label>
+                            <select id="editWaterAvailability">
+                                <option value="Low" data-i18n="lowLabel">Low</option>
+                                <option value="Medium" selected data-i18n="medium">Medium</option>
+                                <option value="High" data-i18n="high">High</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="waterSource">Water Source</label>
+                            <select id="editWaterSource">
+                                <option value="Open Well" data-i18n="openWell">Open Well</option>
+                                <option value="Borewell" data-i18n="borewell">Borewell</option>
+                                <option value="Canal" data-i18n="canalSystem">Canal</option>
+                                <option value="Farm Pond" data-i18n="farmPond">Farm Pond</option>
+                                <option value="Rainfall" data-i18n="rainfall">Rainfall</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><span data-i18n="irrigationFrequency">Irrigation Cycles / Schedule</span> <small>(<span data-i18n="optionalTag">Optional</span>)</small></label>
+                            <input type="text" id="editIrrigationCycles" placeholder="e.g. Every 2 Days / 2x week">
+                        </div>
+                    </div>
 
-                        <i class="bi bi-check2"></i>
+                    <!-- D. FARMING INFORMATION -->
+                    <h4 style="margin:18px 0 10px;font-size:13px;color:#079150;font-weight:800;" data-i18n="sectionFarmingInfo">D. Farming &amp; Cropping Plan</h4>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label data-i18n="currentCrop">Current Crop(s)</label>
+                            <select id="editCurrentCrops">
+                                <option value="Onion">Onion</option>
+                                <option value="Tomato">Tomato</option>
+                                <option value="Soybean">Soybean</option>
+                                <option value="Wheat">Wheat</option>
+                                <option value="Cotton">Cotton</option>
+                                <option value="Potato">Potato</option>
+                                <option value="Garlic">Garlic</option>
+                                <option value="Maize">Maize</option>
+                                <option value="Gram">Gram</option>
+                                <option value="Groundnut">Groundnut</option>
+                                <option value="Chili">Chilli</option>
+                                <option value="Turmeric">Turmeric</option>
+                                <option value="Rice">Rice</option>
+                                <option value="Sugarcane">Sugarcane</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="previousCrops">Previous Crops Cultivated</label>
+                            <input type="text" id="editPreviousCrops" placeholder="e.g. Soybean, Wheat">
+                        </div>
+                        <div class="form-group">
+                            <label><span data-i18n="preferredCropsLabel">Preferred Crops</span> <small>(<span data-i18n="optionalTag">Optional</span>)</small></label>
+                            <input type="text" id="editPreferredCrops" placeholder="e.g. Onion, Tomato, Gram">
+                        </div>
+                        <div class="form-group">
+                            <label><span data-i18n="cropRotationLabel">Crop Rotation History</span> <small>(<span data-i18n="optionalTag">Optional</span>)</small></label>
+                            <input type="text" id="editCropRotation" placeholder="e.g. Kharif Soybean -> Rabi Onion">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="farmingMethodLabel">Farming Method</label>
+                            <select id="editFarmingMethod">
+                                <option value="Modern" data-i18n="methodModern">Modern</option>
+                                <option value="Traditional" data-i18n="methodTraditional">Traditional</option>
+                                <option value="Organic" data-i18n="methodOrganic">Organic</option>
+                                <option value="Natural" data-i18n="methodNatural">Natural</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><span data-i18n="farmingExperienceLabel">Experience (Years)</span> <small>(<span data-i18n="optionalTag">Optional</span>)</small></label>
+                            <input type="number" min="0" max="80" id="editFarmingExp" placeholder="e.g. 12">
+                        </div>
+                        <div class="form-group">
+                            <label><span data-i18n="sowingSeasonLabel">Sowing Season</span> *</label>
+                            <select id="editSowingSeason">
+                                <option value="Rabi" data-i18n="seasonRabi">Rabi</option>
+                                <option value="Kharif" data-i18n="seasonKharif">Kharif</option>
+                                <option value="Zaid" data-i18n="seasonZaid">Zaid / Summer</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label title="Determines harvest month and market forecast window" data-i18n="sowingDate">Expected Sowing Date</label>
+                            <input type="date" id="editSowingDate">
+                        </div>
+                    </div>
 
-                        <span data-i18n="saveFarm">
-                            Save Farm Details
-                        </span>
+                    <!-- E. ADDITIONAL INFORMATION -->
+                    <h4 style="margin:18px 0 10px;font-size:13px;color:#079150;font-weight:800;" data-i18n="sectionAdditionalInfo">E. Inputs, Machinery &amp; Constraints (Optional)</h4>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label data-i18n="fertilizerAvailLabel">Fertilizer Availability</label>
+                            <select id="editFertilizerAvail">
+                                <option value="Available" data-i18n="available">Available</option>
+                                <option value="Limited" data-i18n="limitedLabel">Limited</option>
+                                <option value="None" data-i18n="noneLabel">Not Available</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="organicManureLabel">Organic Manure Available</label>
+                            <select id="editOrganicManure">
+                                <option value="true" data-i18n="yes">Yes</option>
+                                <option value="false" data-i18n="no">No</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="tractorAvailableLabel">Tractor / Machinery Access</label>
+                            <select id="editTractorAvail">
+                                <option value="true" data-i18n="available">Available</option>
+                                <option value="false" data-i18n="no">No</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="storageAvailableLabel">On-Farm Storage</label>
+                            <select id="editStorageAvail">
+                                <option value="false" data-i18n="no">No</option>
+                                <option value="true" data-i18n="available">Available</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="machineryDetailsLabel">Machinery Tools</label>
+                            <input type="text" id="editMachineryAccess" placeholder="e.g. Tractor, Sprayer, Rotavator">
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="constraintsLabel">Major Farming Constraints</label>
+                            <input type="text" id="editFarmingConstraints" placeholder="e.g. Irregular electricity, labour shortage">
+                        </div>
+                        <div class="form-group" style="grid-column:1 / -1;">
+                            <label data-i18n="soilTestUploadLabel">Optional Soil Test Report Upload (PDF / Image / TXT)</label>
+                            <input type="file" id="editSoilTestFile" accept=".pdf,image/*,.txt">
+                            <small id="soilReportExistingNote" style="display:block;font-size:10px;color:#527362;margin-top:4px;"></small>
+                        </div>
+                    </div>
 
-                    </button>
+                    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px;">
+                        <button class="save-btn" id="saveFarmBtn" onclick="saveFarmDetails()" style="margin-top:0;">
+                            <i class="bi bi-check2"></i>
+                            <span data-i18n="saveFarm">Save Farm Details</span>
+                        </button>
+                        <button type="button" class="ks-params-btn" onclick="toggleEdit()" style="padding:10px 14px;">
+                            <span data-i18n="cancel">Cancel</span>
+                        </button>
+                    </div>
 
                 </div>
 
@@ -1455,20 +1744,20 @@
 
                             <div>
 
-                                <strong data-i18n="onion">
+                                <strong id="curCropNameDisplay" data-i18n="onion">
                                     Onion
                                 </strong>
 
-                                <small data-i18n="nashikRedVariety">
-                                    Nashik Red Variety
+                                <small id="curCropMethodDisplay">
+                                    Modern
                                 </small>
 
                             </div>
 
                         </div>
 
-                        <span class="crop-status" data-i18n="growing">
-                            Growing
+                        <span class="crop-status" id="curCropSeasonDisplay" data-i18n="seasonRabi">
+                            Rabi
                         </span>
 
                     </div>
@@ -1476,19 +1765,19 @@
 
                     <div class="progress-title">
 
-                        <span data-i18n="cropGrowth">
-                            Crop Growth
+                        <span data-i18n="expectedNetProfitLabel">
+                            Expected Net Profit (Farm Scale)
                         </span>
 
-                        <strong>
-                            68%
+                        <strong id="curCropProfitPreview">
+                            --
                         </strong>
 
                     </div>
 
                     <div class="progress">
 
-                        <div class="progress-bar" style="width:68%">
+                        <div class="progress-bar" id="curCropSuitBar" style="width:0%">
                         </div>
 
                     </div>
@@ -1502,8 +1791,8 @@
                                 Sowing Date
                             </small>
 
-                            <strong data-i18n="july15_2026">
-                                15 July 2026
+                            <strong id="curCropSowDateDisplay">
+                                --
                             </strong>
 
                         </div>
@@ -1515,8 +1804,8 @@
                                 Expected Harvest
                             </small>
 
-                            <strong data-i18n="nov2026">
-                                Nov 2026
+                            <strong id="curCropHarvestDisplay">
+                                --
                             </strong>
 
                         </div>
@@ -1528,8 +1817,8 @@
                                 Area
                             </small>
 
-                            <strong data-i18n="acres3">
-                                3 Acres
+                            <strong id="curCropAreaDisplay">
+                                --
                             </strong>
 
                         </div>
@@ -1541,8 +1830,8 @@
                                 Crop Duration
                             </small>
 
-                            <strong data-i18n="days120">
-                                120 Days
+                            <strong id="curCropDurationDisplay">
+                                --
                             </strong>
 
                         </div>
@@ -1601,7 +1890,7 @@
 
                         </div>
 
-                        <span class="irrigation-value" data-i18n="dripSystem">
+                        <span class="irrigation-value" id="irrTypeVal" data-i18n="dripSystem">
                             Drip
                         </span>
 
@@ -1630,7 +1919,7 @@
 
                         </div>
 
-                        <span class="irrigation-value" data-i18n="medium">
+                        <span class="irrigation-value" id="irrWaterAvailVal" data-i18n="medium">
                             Medium
                         </span>
 
@@ -1659,8 +1948,8 @@
 
                         </div>
 
-                        <span class="irrigation-value" data-i18n="borewell">
-                            Borewell
+                        <span class="irrigation-value" id="irrWaterSourceVal" data-i18n="borewell">
+                            Open Well
                         </span>
 
                     </div>
@@ -1688,7 +1977,7 @@
 
                         </div>
 
-                        <span class="irrigation-value" data-i18n="every2Days">
+                        <span class="irrigation-value" id="irrCyclesVal">
                             Every 2 Days
                         </span>
 
@@ -1734,7 +2023,7 @@
                             Tractor
                         </span>
 
-                        <small class="resource-status" data-i18n="available">
+                        <small class="resource-status" id="resTractorStatus" data-i18n="available">
                             Available
                         </small>
 
@@ -1749,7 +2038,7 @@
                             Drip System
                         </span>
 
-                        <small class="resource-status" data-i18n="active">
+                        <small class="resource-status" id="resDripStatus" data-i18n="active">
                             Active
                         </small>
 
@@ -1764,8 +2053,8 @@
                             Storage
                         </span>
 
-                        <small class="resource-status" data-i18n="available">
-                            Available
+                        <small class="resource-status" id="resStorageStatus" data-i18n="no">
+                            No
                         </small>
 
                     </div>
@@ -1775,42 +2064,42 @@
 
                         <i class="bi bi-box-seam-fill"></i>
 
-                        <span data-i18n="equipment">
-                            Equipment
+                        <span data-i18n="fertilizerAvailLabel">
+                            Fertilizer
                         </span>
 
-                        <small class="resource-status" data-i18n="items6">
-                            6 Items
-                        </small>
-
-                    </div>
-
-
-                    <div class="resource">
-
-                        <i class="bi bi-snow"></i>
-
-                        <span data-i18n="coldStorage">
-                            Cold Storage
-                        </span>
-
-                        <small class="resource-status" data-i18n="no">
-                            No
-                        </small>
-
-                    </div>
-
-
-                    <div class="resource">
-
-                        <i class="bi bi-people-fill"></i>
-
-                        <span data-i18n="labour">
-                            Labour
-                        </span>
-
-                        <small class="resource-status" data-i18n="available">
+                        <small class="resource-status" id="resFertilizerStatus" data-i18n="available">
                             Available
+                        </small>
+
+                    </div>
+
+
+                    <div class="resource">
+
+                        <i class="bi bi-flower3"></i>
+
+                        <span data-i18n="organicManureLabel">
+                            Organic Manure
+                        </span>
+
+                        <small class="resource-status" id="resOrganicStatus" data-i18n="available">
+                            Available
+                        </small>
+
+                    </div>
+
+
+                    <div class="resource">
+
+                        <i class="bi bi-file-earmark-medical"></i>
+
+                        <span data-i18n="soilReportShort">
+                            Soil Report
+                        </span>
+
+                        <small class="resource-status" id="resSoilTestStatus" data-i18n="optionalTag">
+                            Optional
                         </small>
 
                     </div>
@@ -1831,7 +2120,7 @@
                         <i class="bi bi-bar-chart-fill"></i>
 
                         <h3 data-i18n="farmPerformance">
-                            Farm Performance
+                            Estimated Farm Economics
                         </h3>
 
                     </div>
@@ -1843,16 +2132,16 @@
 
                     <div class="performance">
 
-                        <small data-i18n="avgYield">
-                            Avg. Yield
+                        <small data-i18n="expectedYieldLabel">
+                            Est. Yield Range
                         </small>
 
-                        <strong data-i18n="qPerAcre18">
-                            18 Q/Acre
+                        <strong id="perfEstYield">
+                            --
                         </strong>
 
-                        <span>
-                            ↑ 8.4%
+                        <span id="perfYieldSub">
+                            --
                         </span>
 
                     </div>
@@ -1860,16 +2149,16 @@
 
                     <div class="performance">
 
-                        <small data-i18n="lastRevenue">
-                            Last Revenue
+                        <small data-i18n="expectedNetProfitLabel">
+                            Est. Net Profit
                         </small>
 
-                        <strong>
-                            ₹1.85L
+                        <strong id="perfEstProfit">
+                            --
                         </strong>
 
-                        <span>
-                            ↑ 12.2%
+                        <span id="perfProfitSub">
+                            --
                         </span>
 
                     </div>
@@ -1877,16 +2166,16 @@
 
                     <div class="performance">
 
-                        <small data-i18n="farmScore">
-                            Farm Score
+                        <small data-i18n="suitabilityLabel">
+                            Crop Suitability
                         </small>
 
-                        <strong>
-                            86%
+                        <strong id="perfSuitScore">
+                            --
                         </strong>
 
-                        <span data-i18n="excellent">
-                            Excellent
+                        <span id="perfSuitSub">
+                            --
                         </span>
 
                     </div>
@@ -1898,9 +2187,14 @@
         </section>
 
 
+        <!-- ================= FARM PROFILE IMPACT ================= -->
+
+        <div id="farmImpactContainer"></div>
+
+
         <!-- ================= PREVIOUS CROPS ================= -->
 
-        <section class="farm-card previous-crops-section">
+        <section class="farm-card previous-crops-section" style="margin-top:22px;">
 
             <div class="card-title">
 
@@ -1954,56 +2248,10 @@
                     </thead>
 
 
-                    <tbody>
+                    <tbody id="prevCropsTbody">
 
                         <tr>
-
-                            <td data-i18n="seasonKharif">Kharif</td>
-
-                            <td>
-                                <strong data-i18n="soybean">Soybean</strong>
-                            </td>
-
-                            <td>2025</td>
-
-                            <td data-i18n="acres3">3 Acres</td>
-
-                            <td data-i18n="qPerAcre17">17 Q/Acre</td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td data-i18n="seasonRabi">Rabi</td>
-
-                            <td>
-                                <strong data-i18n="wheat">Wheat</strong>
-                            </td>
-
-                            <td>2025</td>
-
-                            <td data-i18n="acres2">2 Acres</td>
-
-                            <td data-i18n="qPerAcre19">19 Q/Acre</td>
-
-                        </tr>
-
-
-                        <tr>
-
-                            <td data-i18n="seasonKharif">Kharif</td>
-
-                            <td>
-                                <strong data-i18n="onion">Onion</strong>
-                            </td>
-
-                            <td>2024</td>
-
-                            <td data-i18n="acres3">3 Acres</td>
-
-                            <td data-i18n="qPerAcre20">20 Q/Acre</td>
-
+                            <td colspan="5" style="text-align:center;color:#688073;" data-i18n="loadingDataLabel">Loading saved farm crop history...</td>
                         </tr>
 
                     </tbody>
@@ -2018,264 +2266,445 @@
 
 
     <!-- ================= JAVASCRIPT ================= -->
-
-    <script>
-        // Translations are managed centrally in js/language.js
-        function initializeLanguage() { /* Handled by js/language.js */ }
-
-
-        /* ================= MOBILE MENU ================= */
-
-        document
-            .getElementById("menuBtn")
-            .addEventListener("click", function() {
-
-                document
-                    .getElementById("sidebar")
-                    .classList.toggle("open");
-
-            });
-
-
-        /* ================= LOAD FARMER DATA ================= */
-
-        function loadFarmerData() {
-
-            const name =
-                localStorage.getItem("farmerName") ||
-                "Farmer";
-
-            const district =
-                localStorage.getItem("farmerDistrict") ||
-                "Pune";
-
-            const taluka =
-                localStorage.getItem("farmerTaluka") ||
-                "Your Taluka";
-
-            const farmName =
-                localStorage.getItem("farmName") ||
-                "My Green Farm";
-
-            const farmArea =
-                localStorage.getItem("farmArea") ||
-                "5";
-
-            const village =
-                localStorage.getItem("farmVillage") ||
-                "Your Village";
-
-
-            document
-                .getElementById("sidebarName")
-                .textContent = name;
-
-            document
-                .getElementById("farmDistrict")
-                .textContent = district;
-
-            document
-                .getElementById("farmTaluka")
-                .textContent = taluka;
-
-            document
-                .getElementById("farmNameDisplay")
-                .textContent = farmName;
-
-            document
-                .getElementById("farmAreaDisplay")
-                .textContent = farmArea + " Acres";
-
-            document
-                .getElementById("farmAreaDetail")
-                .textContent = farmArea + " Acres";
-
-            document
-                .getElementById("cultivatedArea")
-                .textContent = farmArea + " Acres";
-
-            document
-                .getElementById("farmVillage")
-                .textContent = village;
-
-
-            const activeUser = localStorage.getItem("farmerUsername") || "";
-            const savedPhoto =
-                localStorage.getItem("farmerProfilePhoto") ||
-                (activeUser ? localStorage.getItem("kisanSetuPhoto_" + activeUser) : null);
-
-            if (window.applyFarmerProfilePhoto) {
-                window.applyFarmerProfilePhoto(savedPhoto, name);
-            }
-
-        }
-
-
-        /* ================= EDIT ================= */
-
-        function toggleEdit() {
-
-            const panel =
-                document.getElementById("editPanel");
-
-            panel.classList.toggle("show");
-
-            if (panel.classList.contains("show")) {
-
-                panel.scrollIntoView({
-                    behavior: "smooth",
-                    block: "center"
-                });
-
-            }
-
-        }
-
-
-        /* ================= SAVE ================= */
-
-        function saveFarmDetails() {
-
-            const farmName =
-                document
-                .getElementById("editFarmName")
-                .value
-                .trim();
-
-            const farmArea =
-                document
-                .getElementById("editFarmArea")
-                .value
-                .trim();
-
-            const village =
-                document
-                .getElementById("editVillage")
-                .value
-                .trim();
-
-            const taluka =
-                document
-                .getElementById("editFarmTaluka")
-                .value
-                .trim();
-
-            const district =
-                document
-                .getElementById("editFarmDistrict")
-                .value;
-
-
-            if (
-                farmName === "" ||
-                farmArea === "" ||
-                village === "" ||
-                taluka === ""
-            ) {
-
-                alert(
-                    typeof window.getTranslation === "function"
-                        ? window.getTranslation("msgFillRequired", "Please fill all farm details.")
-                        : "Please fill all farm details."
-                );
-
-                return;
-            }
-
-
-            localStorage.setItem(
-                "farmName",
-                farmName
-            );
-
-            localStorage.setItem(
-                "farmArea",
-                farmArea
-            );
-
-            localStorage.setItem(
-                "farmVillage",
-                village
-            );
-
-            localStorage.setItem(
-                "farmerTaluka",
-                taluka
-            );
-
-            localStorage.setItem(
-                "farmerDistrict",
-                district
-            );
-
-            if (window.KisanSetuAPI && window.KisanSetuAPI.farm) {
-                window.KisanSetuAPI.farm.saveFarm({
-                    farmName: farmName,
-                    totalArea: parseFloat(farmArea) || 5.0,
-                    cultivatedArea: (parseFloat(farmArea) || 5.0) * 0.9
-                }).catch(console.warn);
-            }
-
-            loadFarmerData();
-
-
-            document
-                .getElementById("editPanel")
-                .classList.remove("show");
-
-
-            alert(
-                typeof window.getTranslation === "function"
-                    ? window.getTranslation("farmSavedMsg", "Farm details updated successfully!")
-                    : "Farm details updated successfully!"
-            );
-
-        }
-
-
-        /* ================= CURRENT CROP ================= */
-
-        function scrollToCrop() {
-
-            document
-                .getElementById("currentCrop")
-                .scrollIntoView({
-                    behavior: "smooth",
-                    block: "center"
-                });
-
-        }
-
-
-        /* ================= SUPPORT ================= */
-
-        function getSupport() {
-
-            alert(
-                typeof window.getTranslation === "function"
-                    ? window.getTranslation("supportHotlineMsg", "KisanSetu Support Team will help you.")
-                    : "KisanSetu Support Team will help you."
-            );
-
-        }
-
-
-        /* ================= INITIALIZE ================= */
-
-        document.addEventListener(
-            "DOMContentLoaded",
-            function() {
-
-                loadFarmerData();
-
-                initializeLanguage();
-
-            }
-        );
-    </script>
     <script src="../js/api.js"></script>
     <script src="../js/farmer-common.js"></script>
     <script src="../js/language.js"></script>
+    <script>
+        function initializeLanguage() { /* Handled by js/language.js */ }
+
+        const t = window.ksTranslate;
+        let currentSavedFarm = null;
+        let latestFarmBundle = null;
+        let pendingSoilReportData = null;
+        let pendingSoilReportName = null;
+
+        function locCropName(name) {
+            if (!name) return "--";
+            const k = name.trim().toLowerCase().replace("chilli", "chili");
+            return t(k, null, name.trim());
+        }
+
+        function formatAreaUnit(val, unit) {
+            if (val === null || val === undefined || isNaN(val)) return "--";
+            const isHa = (unit || "").toUpperCase() === "HECTARE";
+            const unitTxt = t(isHa ? "hectaresShort" : "acresUnit", null, isHa ? "Ha" : "Acres");
+            return Number(val).toFixed(2).replace(/\.00$/, "") + " " + unitTxt;
+        }
+
+        function updateConvertedAreaPreview() {
+            const val = parseFloat(document.getElementById("editFarmArea").value);
+            const unit = document.getElementById("editLandUnit").value;
+            const hint = document.getElementById("unitConvHint");
+            if (!hint) return;
+            if (isNaN(val) || val <= 0) {
+                hint.textContent = "";
+                return;
+            }
+            if (unit === "HECTARE") {
+                hint.textContent = "≈ " + (val * 2.47105).toFixed(2) + " " + t("acresUnit", null, "Acres");
+            } else {
+                hint.textContent = "≈ " + (val / 2.47105).toFixed(2) + " " + t("hectaresShort", null, "Ha");
+            }
+        }
+
+        function bindSoilReportUpload() {
+            const input = document.getElementById("editSoilTestFile");
+            if (!input) return;
+            input.addEventListener("change", function() {
+                const file = input.files && input.files[0];
+                if (!file) return;
+                if (file.size > 512000) {
+                    alert(t("soilFileTooLargeMsg", null, "Please select a soil report file under 500 KB."));
+                    input.value = "";
+                    return;
+                }
+                pendingSoilReportName = file.name;
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    pendingSoilReportData = ev.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderFarmDisplay(farm) {
+            if (!farm || farm.offlineOrError) return;
+            currentSavedFarm = farm;
+            const unit = farm.landUnit || "ACRE";
+            const activeCrop = (farm.currentCrops || "Onion").split(",")[0].trim();
+
+            document.getElementById("sidebarName").textContent = farm.farmerName || localStorage.getItem("farmerName") || "Farmer";
+            if (document.getElementById("topbarFarmerName")) {
+                document.getElementById("topbarFarmerName").textContent = farm.farmerName || localStorage.getItem("farmerName") || "Farmer";
+            }
+
+            document.getElementById("farmAreaDisplay").textContent = formatAreaUnit(farm.totalArea, unit);
+            document.getElementById("irrigationTypeDisplay").textContent = farm.irrigationType || "--";
+            document.getElementById("currentCropDisplay").textContent = locCropName(activeCrop);
+
+            document.getElementById("farmNameDisplay").textContent = farm.farmName || "--";
+            document.getElementById("farmAreaDetail").textContent = formatAreaUnit(farm.totalArea, unit);
+            document.getElementById("farmVillage").textContent = farm.village || "--";
+            document.getElementById("farmTaluka").textContent = farm.taluka || "--";
+            document.getElementById("farmDistrict").textContent = farm.district || "--";
+            const np = t("notProvidedShort", null, "Not provided");
+            document.getElementById("farmOwnershipDisplay").textContent = farm.ownershipType || "Owned";
+            if (document.getElementById("farmLandTypeDisplay")) {
+                document.getElementById("farmLandTypeDisplay").textContent = farm.landType || "Agricultural Land";
+            }
+            const dispSoil = farm.soilType === "Unknown" ? t("dontKnowOption", null, "Don't Know") : (t("soil" + (farm.soilType || "Black"), null, farm.soilType) || farm.soilType || np);
+            const dispFert = farm.soilFertility === "Unknown" ? t("dontKnowOption", null, "Don't Know") : (farm.soilFertility || np);
+            document.getElementById("farmSoilDisplay").textContent = dispSoil;
+            document.getElementById("cultivatedArea").textContent = formatAreaUnit(farm.cultivatedArea, unit);
+            if (document.getElementById("irrigatedAreaDisplay")) {
+                document.getElementById("irrigatedAreaDisplay").textContent = farm.irrigatedArea != null ? formatAreaUnit(farm.irrigatedArea, unit) : np;
+            }
+            if (document.getElementById("rainfedAreaDisplay")) {
+                document.getElementById("rainfedAreaDisplay").textContent = farm.rainfedArea != null ? formatAreaUnit(farm.rainfedArea, unit) : np;
+            }
+            if (document.getElementById("soilFertilityDisplay")) {
+                document.getElementById("soilFertilityDisplay").textContent = dispFert;
+            }
+            if (document.getElementById("landSlopeDisplay")) {
+                document.getElementById("landSlopeDisplay").textContent = farm.landSlope || np;
+            }
+            if (document.getElementById("preferredCropsDisplay")) {
+                document.getElementById("preferredCropsDisplay").textContent = farm.preferredCrops || np;
+            }
+            if (document.getElementById("cropRotationDisplay")) {
+                document.getElementById("cropRotationDisplay").textContent = farm.cropRotationHistory || np;
+            }
+            if (document.getElementById("machineryToolsDisplay")) {
+                document.getElementById("machineryToolsDisplay").textContent = farm.machineryAccess || np;
+            }
+            if (document.getElementById("constraintsDisplay")) {
+                document.getElementById("constraintsDisplay").textContent = farm.farmingConstraints || np;
+            }
+
+            if (document.getElementById("farmStateBadge")) {
+                document.getElementById("farmStateBadge").textContent = farm.state || "Maharashtra";
+            }
+
+            // Current Crop card
+            document.getElementById("curCropNameDisplay").textContent = locCropName(activeCrop);
+            document.getElementById("curCropMethodDisplay").textContent =
+                (farm.farmingMethod || "Modern") + (farm.farmingExperienceYears != null ? " • " + farm.farmingExperienceYears + " yrs" : "");
+            document.getElementById("curCropSeasonDisplay").textContent = farm.sowingSeason || "Rabi";
+            document.getElementById("curCropSowDateDisplay").textContent = farm.expectedSowingDate || t("notProvidedShort", null, "Not set");
+            document.getElementById("curCropAreaDisplay").textContent = formatAreaUnit(farm.cultivatedArea, unit);
+
+            // Irrigation card
+            document.getElementById("irrTypeVal").textContent = farm.irrigationType || "--";
+            document.getElementById("irrWaterAvailVal").textContent = farm.waterAvailability || "--";
+            document.getElementById("irrWaterSourceVal").textContent = farm.waterSource || "--";
+            document.getElementById("irrCyclesVal").textContent = farm.irrigationCycles || t("notProvidedShort", null, "Optional");
+
+            // Resources card
+            document.getElementById("resTractorStatus").textContent = farm.tractorAvailable ? t("available", null, "Available") : t("no", null, "No");
+            document.getElementById("resDripStatus").textContent = (farm.dripAvailable || (farm.irrigationType || "").toLowerCase().includes("drip")) ? t("active", null, "Active") : t("no", null, "No");
+            document.getElementById("resStorageStatus").textContent = farm.storageAvailable ? t("available", null, "Available") : t("no", null, "No");
+            document.getElementById("resFertilizerStatus").textContent = farm.fertilizerAvailability || "Available";
+            document.getElementById("resOrganicStatus").textContent = farm.organicManureAvailable ? t("available", null, "Available") : t("no", null, "No");
+            document.getElementById("resSoilTestStatus").textContent = farm.soilTestReportName ? farm.soilTestReportName.slice(0, 14) : t("notProvidedShort", null, "Not uploaded");
+
+            // Previous crops table from saved farm previousCrops CSV
+            const tbody = document.getElementById("prevCropsTbody");
+            if (tbody) {
+                const prevItems = (farm.previousCrops || "").split(",").map(s => s.trim()).filter(Boolean);
+                if (prevItems.length > 0) {
+                    tbody.innerHTML = prevItems.map(function(cropName, idx) {
+                        return `<tr>
+                            <td>${idx % 2 === 0 ? t("seasonKharif", null, "Kharif") : t("seasonRabi", null, "Rabi")}</td>
+                            <td><strong>${locCropName(cropName)}</strong></td>
+                            <td>${new Date().getFullYear() - (idx === 0 ? 0 : 1)}</td>
+                            <td>${formatAreaUnit(farm.cultivatedArea, unit)}</td>
+                            <td>${t("recordedInProfile", null, "From Farm History")}</td>
+                        </tr>`;
+                    }).join("");
+                } else {
+                    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#688073;">${t("noPrevCropsRecorded", null, "No previous crops entered yet.")}</td></tr>`;
+                }
+            }
+
+            populateEditForm(farm);
+        }
+
+        function populateEditForm(farm) {
+            if (!farm) return;
+            const setVal = function(id, val) {
+                const el = document.getElementById(id);
+                if (el && val !== undefined && val !== null) el.value = String(val);
+            };
+            setVal("editFarmerName", farm.farmerName || localStorage.getItem("farmerName") || "");
+            setVal("editFarmerMobile", farm.mobile || localStorage.getItem("farmerMobile") || "");
+            setVal("editFarmerState", farm.state || "Maharashtra");
+            setVal("editFarmDistrict", farm.district || "Pune");
+            setVal("editFarmTaluka", farm.taluka || "");
+            setVal("editVillage", farm.village || "");
+            setVal("editPreferredLang", farm.preferredLanguage || localStorage.getItem("kisanSetuLanguage") || "en");
+
+            setVal("editFarmName", farm.farmName || "");
+            setVal("editLandUnit", farm.landUnit || "ACRE");
+            setVal("editFarmArea", farm.totalArea != null ? farm.totalArea : 5);
+            setVal("editCultivatedArea", farm.cultivatedArea != null ? farm.cultivatedArea : 4.5);
+            setVal("editIrrigatedArea", farm.irrigatedArea != null ? farm.irrigatedArea : "");
+            setVal("editRainfedArea", farm.rainfedArea != null ? farm.rainfedArea : "");
+            setVal("editOwnership", farm.ownershipType || "Owned");
+            setVal("editSoilType", normalizeSelectMatch("editSoilType", farm.soilType, "Black"));
+            setVal("editSoilFertility", farm.soilFertility || "Medium");
+            setVal("editLandSlope", farm.landSlope || "Flat");
+
+            setVal("editIrrigationType", normalizeSelectMatch("editIrrigationType", farm.irrigationType, "Drip"));
+            setVal("editWaterAvailability", farm.waterAvailability || "Medium");
+            setVal("editWaterSource", farm.waterSource || "Open Well");
+            setVal("editIrrigationCycles", farm.irrigationCycles || "");
+
+            const activeCrop = (farm.currentCrops || "Onion").split(",")[0].trim();
+            setVal("editCurrentCrops", normalizeSelectMatch("editCurrentCrops", activeCrop, "Onion"));
+            setVal("editPreviousCrops", farm.previousCrops || "");
+            setVal("editPreferredCrops", farm.preferredCrops || "");
+            setVal("editCropRotation", farm.cropRotationHistory || "");
+            setVal("editFarmingMethod", farm.farmingMethod || "Modern");
+            setVal("editFarmingExp", farm.farmingExperienceYears != null ? farm.farmingExperienceYears : "");
+            setVal("editSowingSeason", farm.sowingSeason || "Rabi");
+            setVal("editSowingDate", farm.expectedSowingDate || "");
+
+            setVal("editFertilizerAvail", farm.fertilizerAvailability || "Available");
+            setVal("editOrganicManure", farm.organicManureAvailable === false ? "false" : "true");
+            setVal("editTractorAvail", farm.tractorAvailable === false ? "false" : "true");
+            setVal("editStorageAvail", farm.storageAvailable === true ? "true" : "false");
+            setVal("editMachineryAccess", farm.machineryAccess || "");
+            setVal("editFarmingConstraints", farm.farmingConstraints || "");
+
+            const noteEl = document.getElementById("soilReportExistingNote");
+            if (noteEl) {
+                noteEl.textContent = farm.soilTestReportName
+                    ? (t("uploadedReportLabel", null, "Saved report") + ": " + farm.soilTestReportName)
+                    : "";
+            }
+            updateConvertedAreaPreview();
+        }
+
+        function normalizeSelectMatch(selectId, rawVal, fallback) {
+            if (!rawVal) return fallback;
+            const sel = document.getElementById(selectId);
+            if (!sel) return rawVal;
+            const lower = rawVal.toLowerCase();
+            for (let i = 0; i < sel.options.length; i++) {
+                const ov = sel.options[i].value.toLowerCase();
+                if (ov === lower || lower.includes(ov) || ov.includes(lower)) {
+                    return sel.options[i].value;
+                }
+            }
+            return fallback;
+        }
+
+        function renderRecalculatedFarmBundle(bundle) {
+            if (!bundle) return;
+            latestFarmBundle = bundle;
+
+            if (window.renderFarmProfileImpactSection) {
+                window.renderFarmProfileImpactSection("farmImpactContainer", bundle);
+            }
+
+            const active = bundle.currentCropAssessment;
+            if (active) {
+                document.getElementById("curCropHarvestDisplay").textContent = active.expectedHarvestDate || "--";
+                document.getElementById("curCropDurationDisplay").textContent = (active.cultivationDurationDays || "--") + " " + t("daysShort", null, "Days");
+                document.getElementById("curCropSuitBar").style.width = Math.min(100, Math.round(active.suitabilityScore || 0)) + "%";
+
+                if (active.priceDataAvailable && active.estimatedNetProfitMid != null) {
+                    document.getElementById("curCropProfitPreview").textContent =
+                        window.ksFormatRupee(active.estimatedNetProfitMin) + " – " + window.ksFormatRupee(active.estimatedNetProfitMax);
+                    document.getElementById("perfEstProfit").textContent = window.ksFormatRupee(active.estimatedNetProfitMid);
+                    document.getElementById("perfProfitSub").textContent = active.marketName || "";
+                } else {
+                    document.getElementById("curCropProfitPreview").textContent = t("marketDataNeededLabel", null, "Market data unavailable");
+                    document.getElementById("perfEstProfit").textContent = "--";
+                    document.getElementById("perfProfitSub").textContent = t("insufficientDataLabel", null, "Unavailable");
+                }
+
+                document.getElementById("perfEstYield").textContent =
+                    active.expectedTotalYieldMin + "–" + active.expectedTotalYieldMax + " q";
+                document.getElementById("perfYieldSub").textContent =
+                    active.expectedYieldPerAcreMin + "–" + active.expectedYieldPerAcreMax + " q/acre";
+                document.getElementById("perfSuitScore").textContent = Math.round(active.suitabilityScore) + "%";
+                document.getElementById("perfSuitSub").textContent = t("suitability_" + active.suitabilityStatus, null, active.suitabilityStatus);
+            }
+        }
+
+        async function loadFarmerData() {
+            const name = localStorage.getItem("farmerName") || "Farmer";
+            document.getElementById("sidebarName").textContent = name;
+            const activeUser = localStorage.getItem("farmerUsername") || "";
+            const savedPhoto = localStorage.getItem("farmerProfilePhoto") ||
+                (activeUser ? localStorage.getItem("kisanSetuPhoto_" + activeUser) : null);
+            if (window.applyFarmerProfilePhoto) window.applyFarmerProfilePhoto(savedPhoto, name);
+
+            if (window.KisanSetuAPI && window.KisanSetuAPI.farm) {
+                try {
+                    const bundle = await window.KisanSetuAPI.farm.getPredictions();
+                    if (bundle && bundle.farmProfile) {
+                        renderFarmDisplay(bundle.farmProfile);
+                        renderRecalculatedFarmBundle(bundle);
+                        return;
+                    }
+                } catch (err) {
+                    console.warn("Could not load farm predictions bundle, trying basic farm GET:", err);
+                }
+                const farm = await window.KisanSetuAPI.farm.getFarm();
+                if (farm && !farm.offlineOrError) {
+                    renderFarmDisplay(farm);
+                }
+            }
+        }
+
+        function toggleEdit() {
+            const panel = document.getElementById("editPanel");
+            panel.classList.toggle("show");
+            if (panel.classList.contains("show")) {
+                panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
+        }
+
+        function showFormError(msg) {
+            const errBox = document.getElementById("farmFormError");
+            if (errBox) {
+                errBox.textContent = msg;
+                errBox.style.display = "block";
+                errBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            } else {
+                alert(msg);
+            }
+        }
+
+        async function saveFarmDetails() {
+            const errBox = document.getElementById("farmFormError");
+            if (errBox) errBox.style.display = "none";
+
+            const farmerName = document.getElementById("editFarmerName").value.trim();
+            const mobile = document.getElementById("editFarmerMobile").value.trim();
+            const district = document.getElementById("editFarmDistrict").value;
+            const taluka = document.getElementById("editFarmTaluka").value.trim();
+            const village = document.getElementById("editVillage").value.trim();
+            const preferredLanguage = document.getElementById("editPreferredLang").value;
+            const farmName = document.getElementById("editFarmName").value.trim();
+            const landUnit = document.getElementById("editLandUnit").value;
+            const totalArea = parseFloat(document.getElementById("editFarmArea").value);
+            const cultivatedArea = parseFloat(document.getElementById("editCultivatedArea").value);
+            const irrigatedVal = document.getElementById("editIrrigatedArea").value.trim();
+            const rainfedVal = document.getElementById("editRainfedArea").value.trim();
+            const irrigatedArea = irrigatedVal !== "" ? parseFloat(irrigatedVal) : null;
+            const rainfedArea = rainfedVal !== "" ? parseFloat(rainfedVal) : null;
+            const expVal = document.getElementById("editFarmingExp").value.trim();
+            const farmingExperienceYears = expVal !== "" ? parseInt(expVal, 10) : null;
+
+            if (!farmerName || farmerName.length < 2) return showFormError(t("errFarmerNameReq", null, "Please enter farmer full name."));
+            if (!/^[6-9]\d{9}$/.test(mobile)) return showFormError(t("errMobileInvalid", null, "Please enter a valid 10-digit mobile number."));
+            if (!farmName || !taluka || !village) return showFormError(t("msgFillRequired", null, "Please fill all required farm and location details."));
+            if (isNaN(totalArea) || totalArea <= 0) return showFormError(t("errLandAreaPositive", null, "Total land area must be greater than 0."));
+            if (isNaN(cultivatedArea) || cultivatedArea <= 0 || cultivatedArea > totalArea + 0.01) {
+                return showFormError(t("errCultivatedAreaExceeds", null, "Cultivable area must be positive and cannot exceed total area."));
+            }
+            if (irrigatedArea !== null && rainfedArea !== null && (irrigatedArea + rainfedArea > totalArea + 0.05)) {
+                return showFormError(t("errIrrigatedRainfedExceeds", null, "Irrigated + Rain-fed area cannot exceed total farm area."));
+            }
+
+            const payload = {
+                farmerName: farmerName,
+                mobile: mobile,
+                state: document.getElementById("editFarmerState").value || "Maharashtra",
+                district: district,
+                taluka: taluka,
+                village: village,
+                preferredLanguage: preferredLanguage,
+                farmName: farmName,
+                landUnit: landUnit,
+                totalArea: totalArea,
+                cultivatedArea: cultivatedArea,
+                irrigatedArea: irrigatedArea,
+                rainfedArea: rainfedArea,
+                ownershipType: document.getElementById("editOwnership").value,
+                soilType: document.getElementById("editSoilType").value,
+                soilFertility: document.getElementById("editSoilFertility").value,
+                landSlope: document.getElementById("editLandSlope").value,
+                irrigationType: document.getElementById("editIrrigationType").value,
+                waterAvailability: document.getElementById("editWaterAvailability").value,
+                waterSource: document.getElementById("editWaterSource").value,
+                irrigationCycles: document.getElementById("editIrrigationCycles").value.trim() || null,
+                currentCrops: document.getElementById("editCurrentCrops").value,
+                previousCrops: document.getElementById("editPreviousCrops").value.trim(),
+                preferredCrops: document.getElementById("editPreferredCrops").value.trim(),
+                cropRotationHistory: document.getElementById("editCropRotation").value.trim() || null,
+                farmingMethod: document.getElementById("editFarmingMethod").value,
+                farmingExperienceYears: farmingExperienceYears,
+                sowingSeason: document.getElementById("editSowingSeason").value,
+                expectedSowingDate: document.getElementById("editSowingDate").value || null,
+                fertilizerAvailability: document.getElementById("editFertilizerAvail").value,
+                organicManureAvailable: document.getElementById("editOrganicManure").value === "true",
+                tractorAvailable: document.getElementById("editTractorAvail").value === "true",
+                dripAvailable: document.getElementById("editIrrigationType").value.toLowerCase().includes("drip"),
+                storageAvailable: document.getElementById("editStorageAvail").value === "true",
+                machineryAccess: document.getElementById("editMachineryAccess").value.trim() || null,
+                farmingConstraints: document.getElementById("editFarmingConstraints").value.trim() || null,
+                soilTestReportName: pendingSoilReportName || (currentSavedFarm ? currentSavedFarm.soilTestReportName : null),
+                soilTestReportData: pendingSoilReportData || (currentSavedFarm ? currentSavedFarm.soilTestReportData : null)
+            };
+
+            const saveBtn = document.getElementById("saveFarmBtn");
+            if (saveBtn) saveBtn.disabled = true;
+
+            try {
+                const saved = await window.KisanSetuAPI.farm.saveFarm(payload);
+                renderFarmDisplay(saved);
+                document.getElementById("editPanel").classList.remove("show");
+
+                if (preferredLanguage && preferredLanguage !== (localStorage.getItem("kisanSetuLanguage") || "en") && typeof window.changeLanguage === "function") {
+                    window.changeLanguage(preferredLanguage);
+                }
+
+                // Trigger live dependency-based recalculation across recommendations & profit
+                const bundle = await window.KisanSetuAPI.farm.getPredictions();
+                if (bundle) {
+                    bundle.changedParameters = saved.changedParameters || [];
+                    bundle.affectedModules = saved.affectedModules || [];
+                    renderRecalculatedFarmBundle(bundle);
+                }
+
+                const alertEl = document.getElementById("farmSaveAlert");
+                if (alertEl) {
+                    const changedList = (saved.changedParameters && saved.changedParameters.length > 0)
+                        ? (" (" + t("updatedFieldsLabel", null, "Updated") + ": " + saved.changedParameters.join(", ") + ")")
+                        : "";
+                    const stamp = saved.updatedAt ? new Date(saved.updatedAt).toLocaleString() : new Date().toLocaleString();
+                    alertEl.innerHTML = `<i class="bi bi-check-circle-fill"></i> ${t("farmSavedMsg", null, "Farm details saved & predictions recalculated!")}${changedList} • ${stamp}`;
+                    alertEl.style.display = "block";
+                }
+            } catch (err) {
+                showFormError(err.message || t("farmSaveErrorMsg", null, "Failed to save farm details to server."));
+            } finally {
+                if (saveBtn) saveBtn.disabled = false;
+            }
+        }
+
+        function scrollToCrop() {
+            document.getElementById("currentCrop").scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        function getSupport() {
+            alert(t("supportHotlineMsg", null, "KisanSetu Support Team will help you."));
+        }
+
+        window.addEventListener("kisansetu-language-changed", function() {
+            if (currentSavedFarm) renderFarmDisplay(currentSavedFarm);
+            if (latestFarmBundle) renderRecalculatedFarmBundle(latestFarmBundle);
+        });
+
+        document.addEventListener("DOMContentLoaded", function() {
+            bindSoilReportUpload();
+            loadFarmerData();
+        });
+    </script>
 
 </body>
 

@@ -1,5 +1,8 @@
 package com.kisansetu.exception;
 
+import org.apache.catalina.connector.ClientAbortException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
@@ -7,13 +10,18 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.context.request.async.AsyncRequestTimeoutException;
 
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
+
+    private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ErrorDetails> handleResourceNotFoundException(ResourceNotFoundException ex, WebRequest request) {
@@ -69,16 +77,59 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
     }
 
+    /**
+     * Graceful handler for client-initiated socket aborts / request cancellations (navigation, reload, cancelled fetch).
+     * Returns null so Spring MVC does not attempt to write a JSON body onto a closed response socket.
+     */
+    @ExceptionHandler({ ClientAbortException.class, AsyncRequestTimeoutException.class })
+    public ResponseEntity<Void> handleClientAbortException(Exception ex, WebRequest request) {
+        String uri = request != null ? request.getDescription(false).replace("uri=", "") : "unknown";
+        log.debug("Client connection closed/aborted before response completed for {}: {}", uri, ex.getMessage());
+        return null;
+    }
+
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorDetails> handleGlobalException(Exception ex, WebRequest request) {
+    public ResponseEntity<ErrorDetails> handleGlobalException(
+            Exception ex,
+            WebRequest request,
+            HttpServletResponse response) {
+        String uri = request != null ? request.getDescription(false).replace("uri=", "") : "unknown";
+
+        if (isClientDisconnectException(ex) || (response != null && response.isCommitted())) {
+            log.debug("Ignoring exception after client disconnect or committed response for {}: {}", uri, ex.getMessage());
+            return null;
+        }
+
+        log.error("Unhandled exception at {}: {}", uri, ex.getMessage(), ex);
         ErrorDetails errorDetails = new ErrorDetails(
                 LocalDateTime.now(),
                 HttpStatus.INTERNAL_SERVER_ERROR.value(),
                 "Internal Server Error",
                 ex.getMessage(),
-                request.getDescription(false).replace("uri=", "")
+                uri
         );
         return new ResponseEntity<>(errorDetails, HttpStatus.INTERNAL_SERVER_ERROR);
     }
-}
 
+    public static boolean isClientDisconnectException(Throwable ex) {
+        Throwable cur = ex;
+        int depth = 0;
+        while (cur != null && depth < 12) {
+            if (cur instanceof ClientAbortException || cur instanceof AsyncRequestTimeoutException) {
+                return true;
+            }
+            if (cur instanceof IOException) {
+                String msg = cur.getMessage() != null ? cur.getMessage().toLowerCase() : "";
+                if (msg.contains("connection was aborted")
+                        || msg.contains("broken pipe")
+                        || msg.contains("connection reset by peer")
+                        || msg.contains("forcibly closed by the remote host")) {
+                    return true;
+                }
+            }
+            cur = cur.getCause();
+            depth++;
+        }
+        return false;
+    }
+}

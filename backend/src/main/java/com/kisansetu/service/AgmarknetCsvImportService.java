@@ -33,9 +33,15 @@ public class AgmarknetCsvImportService {
 
     public void importBundledDatasetIfNeeded() {
         long existingCount = marketPriceRepository.count();
-        if (existingCount > 0) {
-            log.info("Skipping bundled AGMARKNET CSV import; {} market price records already present.", existingCount);
+        long distinctCrops = marketPriceRepository.countDistinctCrops();
+        if (existingCount > 0 && distinctCrops >= 10) {
+            log.info("Skipping bundled AGMARKNET CSV import; {} market price records across {} crops already present.",
+                    existingCount, distinctCrops);
             return;
+        }
+        if (existingCount > 0) {
+            log.info("Existing database has {} records across only {} crops; running idempotent CSV backfill.",
+                    existingCount, distinctCrops);
         }
 
         ClassPathResource resource = new ClassPathResource(BUNDLED_DATASET_PATH);

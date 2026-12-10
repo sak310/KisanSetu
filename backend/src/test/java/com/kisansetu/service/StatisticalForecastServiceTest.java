@@ -91,7 +91,30 @@ class StatisticalForecastServiceTest {
         assertEquals("DAMPED_WEIGHTED_MA_TREND", res.getForecastMethod());
         assertNull(res.getPeakSeasonalMonth());
         assertNull(res.getLowSeasonalMonth());
-        assertEquals("UNAVAILABLE", res.getDemandStatusCode()); // Never infer demand from price rising
+        assertTrue(Boolean.TRUE.equals(res.getDemandIsEstimated()));
+        // +4.5% move over 45 days lies inside configurable +-5% band -> MODERATE
+        assertEquals("MODERATE", res.getDemandStatusCode());
+        assertEquals("PRICE_TREND_STABLE", res.getDemandReasonCode());
+    }
+
+    @Test
+    void classifiesPriceBasedDemandAcrossThresholdsAndInsufficientData() {
+        Crop onion = new Crop("Onion", "कांदा", "प्याज", "Vegetable", 120);
+        Market pune = new Market("APMC Pune", "Pune", "Maharashtra", "MH-PUN");
+        pune.setId(20L);
+
+        // Strong downward movement (<= -5%) -> LOW demand indicator
+        List<MarketPrice> falling = buildSeries(onion, pune, LocalDate.now().minusDays(90), 91, 3000.0, -8.0, 0.0);
+        MarketAnalysisDto lowRes = service.analyzeAndForecast("Onion", "Pune", null, 3, falling, null);
+        assertEquals("LOW", lowRes.getDemandStatusCode());
+        assertEquals("PRICE_TREND_DOWN", lowRes.getDemandReasonCode());
+        assertTrue(lowRes.getDemandPriceChangePct() <= -5.0);
+
+        // Only 2 days -> INSUFFICIENT_DATA (never fabricated!)
+        List<MarketPrice> tooFew = buildSeries(onion, pune, LocalDate.now().minusDays(3), 2, 2200.0, 10.0, 0.0);
+        MarketAnalysisDto insRes = service.analyzeAndForecast("Onion", "Pune", null, 3, tooFew, null);
+        assertEquals("INSUFFICIENT_DATA", insRes.getDemandStatusCode());
+        assertEquals("INSUFFICIENT_PRICE_HISTORY", insRes.getDemandReasonCode());
     }
 
     @Test

@@ -963,12 +963,12 @@
                         My Farm Area
                     </small>
 
-                    <h3 data-i18n="acres5">
-                        5 Acres
+                    <h3 id="dashFarmArea" data-i18n="acres5">
+                        --
                     </h3>
 
-                    <p data-i18n="trendSeasonUp12">
-                        ↗ +12% from last season
+                    <p id="dashFarmSoilSub">
+                        --
                     </p>
 
                 </div>
@@ -990,12 +990,12 @@
                         Current Crop
                     </small>
 
-                    <h3 data-i18n="onion">
-                        Onion
+                    <h3 id="dashCurrentCrop" data-i18n="onion">
+                        --
                     </h3>
 
-                    <p style="color:#6e7e77;" data-i18n="harvest45">
-                        Harvest in 45 days
+                    <p id="dashHarvestSub" style="color:#6e7e77;">
+                        --
                     </p>
 
                 </div>
@@ -1017,12 +1017,12 @@
                         Expected Price
                     </small>
 
-                    <h3>
-                        ₹2,400
+                    <h3 id="dashExpectedPrice">
+                        --
                     </h3>
 
-                    <p data-i18n="trendMonthUp18">
-                        ↗ +18% from last month
+                    <p id="dashPriceChangeSub">
+                        --
                     </p>
 
                 </div>
@@ -1044,12 +1044,12 @@
                         Market Opportunity
                     </small>
 
-                    <h3 data-i18n="high">
-                        High
+                    <h3 id="dashMarketOpp">
+                        --
                     </h3>
 
-                    <p style="color:#7951bd;" data-i18n="goodDemand">
-                        Good demand expected
+                    <p id="dashDemandSub" style="color:#7951bd;">
+                        --
                     </p>
 
                 </div>
@@ -1079,7 +1079,7 @@
 
                     </h3>
 
-                    <select class="select">
+                    <select class="select" id="dashTrendCropSelect" onchange="loadDashboardChartForCrop(this.value)">
 
                         <option value="Onion" data-i18n="onion">
                             Onion
@@ -1129,7 +1129,7 @@
 
                         <i class="bi bi-geo-alt-fill"></i>
 
-                        <span data-i18n="locPuneMh">Pune, Maharashtra</span>
+                        <span id="dashWeatherLocation" data-i18n="locPuneMh">Pune, Maharashtra</span>
 
                     </span>
 
@@ -1138,17 +1138,19 @@
 
                 <div class="weather-main">
 
-                    <i class="bi bi-cloud-sun-fill"></i>
+                    <i class="bi bi-cloud-sun-fill" id="dashWeatherIcon"></i>
 
                     <div>
 
-                        <strong>
-                            28°C
+                        <strong id="dashWeatherTemp">
+                            --°C
                         </strong>
 
-                        <span data-i18n="partlyCloudy">
-                            Partly Cloudy
+                        <span id="dashWeatherCondition" data-i18n="partlyCloudy">
+                            Loading...
                         </span>
+
+                        <div id="dashWeatherMinMax" style="font-size:11px;color:#5a7064;font-weight:600;margin-top:2px;"></div>
 
                     </div>
 
@@ -1161,8 +1163,8 @@
                                 💧 Humidity
                             </span>
 
-                            <strong>
-                                65%
+                            <strong id="dashWeatherHumidity">
+                                --%
                             </strong>
 
                         </div>
@@ -1173,8 +1175,8 @@
                                 💨 Wind
                             </span>
 
-                            <strong data-i18n="wind12Kmh">
-                                12 km/h
+                            <strong id="dashWeatherWind">
+                                -- km/h
                             </strong>
 
                         </div>
@@ -1185,8 +1187,8 @@
                                 🌧 Rain Chance
                             </span>
 
-                            <strong>
-                                20%
+                            <strong id="dashWeatherRain">
+                                --
                             </strong>
 
                         </div>
@@ -1194,6 +1196,9 @@
                     </div>
 
                 </div>
+
+                <div id="dashWeatherForecastRow" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;"></div>
+                <div id="dashWeatherUpdatedAt" style="font-size:10.5px;color:#6c7d74;margin-top:6px;"></div>
 
             </div>
 
@@ -1233,145 +1238,16 @@
                 </div>
 
 
-                <div class="crop-list">
+                <div class="crop-list" id="dashRecommendedCropList">
 
-                    <!-- TOMATO -->
-
-                    <div class="crop-card">
-
-                        <div class="crop-img">
-
-                            <img src="../assets/images/tomato.png" alt="Tomato">
-
-                        </div>
-
-                        <strong data-i18n="tomato">
-                            Tomato
-                        </strong>
-
-                        <br>
-
-                        <span class="badge-green" data-i18n="highDemand">
-                            High Demand
-                        </span>
-
-                        <div class="crop-price">
-                            ₹2,500 - ₹3,500
-                        </div>
-
-                        <button class="details-btn" data-i18n="viewDetails">
-
-                            View Details
-
-                        </button>
-
-                    </div>
-
-
-                    <!-- CHILI -->
-
-                    <div class="crop-card">
-
-                        <div class="crop-img">
-
-                            <img src="../assets/images/chili.png" alt="Chili">
-
-                        </div>
-
-                        <strong data-i18n="chili">
-                            Chili
-                        </strong>
-
-                        <br>
-
-                        <span class="badge-green" data-i18n="goodProfit">
-                            Good Profit
-                        </span>
-
-                        <div class="crop-price">
-                            ₹1,800 - ₹2,400
-                        </div>
-
-                        <button class="details-btn" data-i18n="viewDetails">
-
-                            View Details
-
-                        </button>
-
-                    </div>
-
-
-                    <!-- WHEAT -->
-
-                    <div class="crop-card">
-
-                        <div class="crop-img">
-
-                            <img src="../assets/images/wheat.png" alt="Wheat">
-
-                        </div>
-
-                        <strong data-i18n="wheat">
-                            Wheat
-                        </strong>
-
-                        <br>
-
-                        <span class="badge-green" data-i18n="stable">
-                            Stable
-                        </span>
-
-                        <div class="crop-price">
-                            ₹2,000 - ₹2,200
-                        </div>
-
-                        <button class="details-btn" data-i18n="viewDetails">
-
-                            View Details
-
-                        </button>
-
-                    </div>
-
-
-                    <!-- SOYBEAN -->
-
-                    <div class="crop-card">
-
-                        <div class="crop-img">
-
-                            <img src="../assets/images/soybean.png" alt="Soybean">
-
-                        </div>
-
-                        <strong data-i18n="soybean">
-                            Soyabean
-                        </strong>
-
-                        <br>
-
-                        <span class="badge-green" data-i18n="growing">
-                            Growing
-                        </span>
-
-                        <div class="crop-price">
-                            ₹3,500 - ₹4,200
-                        </div>
-
-                        <button class="details-btn" data-i18n="viewDetails">
-
-                            View Details
-
-                        </button>
-
-                    </div>
+                    <!-- Dynamic farm-specific recommended crops rendered here -->
 
                 </div>
 
             </div>
 
 
-            <!-- ONION PREDICTION -->
+            <!-- ACTIVE CROP PREDICTION -->
 
             <div class="panel">
 
@@ -1382,7 +1258,7 @@
                         <i class="bi bi-droplet-fill" style="color:#a93a8c;">
                         </i>
 
-                        <span data-i18n="onionPrediction">
+                        <span id="dashPredTitle">
                             Onion Price Prediction
                         </span>
 
@@ -1397,22 +1273,22 @@
 
                         <div>
 
-                            <strong>
-                                ₹2,400
+                            <strong id="dashPredPriceCircle">
+                                --
                             </strong>
 
                             <small data-i18n="perQuintal">
                                 /Quintal
                             </small>
 
-                            <div style="
+                            <div id="dashPredPctCircle" style="
                                 color:#159753;
                                 font-weight:800;
                                 font-size:11px;
                                 margin-top:4px;
                             ">
 
-                                ↗ +18%
+                                --
 
                             </div>
 
@@ -1423,14 +1299,12 @@
 
                     <div class="prediction-text">
 
-                        <span data-i18n="priceLikely">
-                            Price likely to increase ↗
+                        <span id="dashPredStatusHeading" data-i18n="priceLikely">
+                            Price Outlook
                         </span>
 
-                        <p data-i18n="predictionText">
-
-                            Based on market trends, the onion price is expected to increase in the next 2–3 months.
-
+                        <p id="dashPredSummaryText" data-i18n="insightsLoading">
+                            Analyzing real market price history and demand data...
                         </p>
 
                     </div>
@@ -1441,152 +1315,449 @@
 
         </section>
 
+        <div id="dashFarmImpactContainer" style="margin-top:20px;"></div>
+
     </main>
 
 
     <!-- ================= JAVASCRIPT ================= -->
-
-    <script>
-        /* ================= FARMER NAME ================= */
-
-        const farmerName =
-            localStorage.getItem("farmerName") || "Farmer";
-
-        document.getElementById(
-            "farmerNameDisplay"
-        ).textContent = farmerName;
-
-        document.getElementById(
-            "profileName"
-        ).textContent = farmerName;
-
-
-        /* ================= MOBILE SIDEBAR ================= */
-
-        document.getElementById(
-            "menuBtn"
-        ).onclick = function() {
-
-            document
-                .getElementById("sidebar")
-                .classList.toggle("open");
-
-        };
-
-
-        /* ================= MARKET CHART ================= */
-
-        const initialMonthLabels = {
-            en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
-            mr: ["जाने", "फेब्रु", "मार्च", "एप्रि", "मे", "जून"],
-            hi: ["जन", "फर", "मार्च", "अप्रै", "मई", "जून"]
-        };
-        const activeLang = localStorage.getItem("kisanSetuLanguage") || "en";
-
-        window.dashboardPriceChart = new Chart(
-            document.getElementById("priceChart"), {
-
-                type: "line",
-
-                data: {
-
-                    labels: initialMonthLabels[activeLang] || initialMonthLabels.en,
-
-                    datasets: [
-
-                        {
-
-                            data: [
-                                1500,
-                                1750,
-                                2000,
-                                1800,
-                                2150,
-                                2400
-                            ],
-
-                            borderColor: "#159447",
-
-                            backgroundColor: "rgba(21,148,71,.12)",
-
-                            borderWidth: 3,
-
-                            tension: 0.4,
-
-                            fill: true,
-
-                            pointRadius: 4,
-
-                            pointBackgroundColor: "#159447"
-
-                        }
-
-                    ]
-
-                },
-
-                options: {
-
-                    responsive: true,
-
-                    plugins: {
-
-                        legend: {
-                            display: false
-                        }
-
-                    },
-
-                    scales: {
-
-                        y: {
-
-                            grid: {
-                                color: "#edf3ef"
-                            },
-
-                            ticks: {
-
-                                callback: function(value) {
-
-                                    return "₹" + value;
-
-                                }
-
-                            }
-
-                        },
-
-                        x: {
-
-                            grid: {
-                                display: false
-                            }
-
-                        }
-
-                    }
-
-                }
-
-            }
-        );
-
-        window.addEventListener("kisansetu-language-changed", function(e) {
-            const lang = e.detail.language;
-            if (window.dashboardPriceChart) {
-                window.dashboardPriceChart.data.labels = initialMonthLabels[lang] || initialMonthLabels.en;
-                window.dashboardPriceChart.update();
-            }
-        });
-
-
-        // Multilingual translations handled centrally in js/language.js
-    </script>
     <script src="../js/api.js"></script>
     <script src="../js/farmer-common.js"></script>
     <script src="../js/language.js"></script>
 
-</body>
+    <script>
+        /* ================= FARMER NAME ================= */
+        const farmerName = localStorage.getItem("farmerName") || "Farmer";
+        const fDisp = document.getElementById("farmerNameDisplay");
+        const pDisp = document.getElementById("profileName");
+        if (fDisp) fDisp.textContent = farmerName;
+        if (pDisp) pDisp.textContent = farmerName;
+
+        /* ================= MOBILE SIDEBAR ================= */
+        const menuBtnEl = document.getElementById("menuBtn");
+        if (menuBtnEl) {
+            menuBtnEl.onclick = function() {
+                document.getElementById("sidebar").classList.toggle("open");
+            };
+        }
+
+        const dashMonthNames = {
+            en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+            mr: ["जाने", "फेब्रु", "मार्च", "एप्रि", "मे", "जून", "जुलै", "ऑग", "सप्टें", "ऑक्टो", "नोव्हें", "डिसें"],
+            hi: ["जन", "फर", "मार्च", "अप्रै", "मई", "जून", "जुल", "अग", "सितं", "अक्टू", "नवं", "दिसं"]
+        };
+
+        let dashBundleState = null;
+        let dashChartAnalysis = null;
+        let dashActiveDistrict = "Pune";
+
+        function dashT(key, params) {
+            if (typeof window.ksTranslate === "function") return window.ksTranslate(key, params);
+            if (typeof window.getTranslation === "function") return window.getTranslation(key, params);
+            return key;
+        }
+
+        function dashLocalCrop(name) {
+            if (!name) return "--";
+            const k = name.toLowerCase() === "chilli" ? "chili" : name.toLowerCase();
+            const tr = dashT(k);
+            return tr !== k ? tr : name;
+        }
+
+        window.dashboardPriceChart = new Chart(
+            document.getElementById("priceChart"), {
+                type: "line",
+                data: {
+                    labels: [],
+                    datasets: [{
+                        label: dashT("actualPriceSeries"),
+                        data: [],
+                        borderColor: "#159447",
+                        backgroundColor: "rgba(21,148,71,.12)",
+                        borderWidth: 3,
+                        tension: 0.3,
+                        fill: true,
+                        pointRadius: 3,
+                        pointBackgroundColor: "#159447"
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: {
+                            grid: { color: "#edf3ef" },
+                            ticks: {
+                                callback: function(value) {
+                                    return "₹" + Number(value).toLocaleString("en-IN");
+                                }
+                            }
+                        },
+                        x: { grid: { display: false } }
+                    }
+                }
+            }
+        );
+
+        function renderDashboardChart(analysis) {
+            dashChartAnalysis = analysis;
+            if (!window.dashboardPriceChart) return;
+            const lang = localStorage.getItem("kisanSetuLanguage") || "en";
+            const months = dashMonthNames[lang] || dashMonthNames.en;
+            const hist = (analysis && Array.isArray(analysis.historicalSeries)) ? analysis.historicalSeries.slice(-14) : [];
+            const fc = (analysis && Array.isArray(analysis.forecastSeries)) ? analysis.forecastSeries.slice(0, 3) : [];
+            const labels = [];
+            const values = [];
+
+            hist.forEach(function(pt) {
+                if (pt.date && pt.date.indexOf("-") > 0) {
+                    const p = pt.date.split("-");
+                    const mIdx = (parseInt(p[1], 10) - 1 + 12) % 12;
+                    labels.push(parseInt(p[2], 10) + " " + months[mIdx]);
+                } else {
+                    labels.push(pt.date || "");
+                }
+                values.push(Math.round(pt.modalPrice));
+            });
+
+            fc.forEach(function(pt) {
+                const idx = ((pt.monthNumber || 1) - 1 + 12) % 12;
+                labels.push(dashT("estLabelShort") + " " + months[idx]);
+                values.push(Math.round(pt.expectedPrice));
+            });
+
+            window.dashboardPriceChart.data.labels = labels;
+            window.dashboardPriceChart.data.datasets[0].data = values;
+            window.dashboardPriceChart.update();
+        }
+
+        async function loadDashboardChartForCrop(cropName) {
+            if (!window.KisanSetuAPI || !window.KisanSetuAPI.markets) return;
+            const sowingDate = (dashBundleState && dashBundleState.farmProfile && dashBundleState.farmProfile.expectedSowingDate) || "";
+            const analysis = await window.KisanSetuAPI.markets.getAnalysis(cropName || "Onion", dashActiveDistrict || "Pune", 3, "", sowingDate);
+            renderDashboardChart(analysis);
+        }
+
+        function weatherIconClass(code) {
+            if (code === "SUNNY") return "bi bi-sun-fill";
+            if (code === "RAINY" || code === "STORM") return "bi bi-cloud-rain-fill";
+            if (code === "FOGGY") return "bi bi-cloud-fog-fill";
+            if (code === "UNAVAILABLE") return "bi bi-cloud-slash";
+            return "bi bi-cloud-sun-fill";
+        }
+
+        function weatherCondText(code) {
+            if (code === "SUNNY") return dashT("weatherSunny");
+            if (code === "RAINY") return dashT("weatherRainy");
+            if (code === "STORM") return dashT("weatherStorm");
+            if (code === "FOGGY") return dashT("weatherFoggy");
+            if (code === "PARTLY_CLOUDY") return dashT("partlyCloudy");
+            return dashT("weatherUnavailable");
+        }
+
+        function renderDashboardWeather(weather, district) {
+            const locEl = document.getElementById("dashWeatherLocation");
+            const iconEl = document.getElementById("dashWeatherIcon");
+            const tempEl = document.getElementById("dashWeatherTemp");
+            const minMaxEl = document.getElementById("dashWeatherMinMax");
+            const condEl = document.getElementById("dashWeatherCondition");
+            const humEl = document.getElementById("dashWeatherHumidity");
+            const windEl = document.getElementById("dashWeatherWind");
+            const rainEl = document.getElementById("dashWeatherRain");
+            const fcEl = document.getElementById("dashWeatherForecastRow");
+            const updEl = document.getElementById("dashWeatherUpdatedAt");
+
+            const dName = (weather && weather.district) || district || "Pune";
+            if (locEl) locEl.textContent = dName + ", " + dashT("maharashtraState");
+
+            if (!weather || (!weather.liveAvailable && weather.temperatureC == null)) {
+                if (iconEl) iconEl.className = "bi bi-cloud-slash";
+                if (tempEl) tempEl.textContent = "--°C";
+                if (minMaxEl) minMaxEl.textContent = (weather && weather.annualRainfallBaselineMm) ? (dashT("rainfall") + ": ~" + Math.round(weather.annualRainfallBaselineMm) + " mm/yr") : "";
+                if (condEl) condEl.textContent = dashT("weatherUnavailable");
+                if (humEl) humEl.textContent = "--%";
+                if (windEl) windEl.textContent = "-- km/h";
+                if (rainEl) rainEl.textContent = "--";
+                if (fcEl) fcEl.innerHTML = "";
+                if (updEl) updEl.textContent = (weather && weather.errorMessage) ? dashT("weatherRetryHint") : "";
+                return;
+            }
+
+            const cc = weather.conditionCode || "PARTLY_CLOUDY";
+            if (iconEl) iconEl.className = weatherIconClass(cc);
+            if (tempEl) tempEl.textContent = (weather.temperatureC != null ? Math.round(weather.temperatureC) : "--") + "°C";
+            if (minMaxEl) {
+                minMaxEl.textContent = (weather.minTempC != null && weather.maxTempC != null)
+                    ? (dashT("minMaxTempLabel") + ": " + Math.round(weather.minTempC) + "° / " + Math.round(weather.maxTempC) + "°C")
+                    : "";
+            }
+            if (condEl) condEl.textContent = weatherCondText(cc);
+            if (humEl) humEl.textContent = (weather.humidityPct != null ? Math.round(weather.humidityPct) + "%" : "--%");
+            if (windEl) windEl.textContent = (weather.windKmh != null ? Math.round(weather.windKmh) + " km/h" : "-- km/h");
+            if (rainEl) {
+                const prob = weather.precipitationProbabilityPct != null ? (weather.precipitationProbabilityPct + "%") : "";
+                const mm = weather.precipitationMm != null ? (weather.precipitationMm.toFixed(1) + " mm") : "";
+                rainEl.textContent = (prob && mm) ? (prob + " (" + mm + ")") : (mm || prob || "--");
+            }
+            if (fcEl) {
+                const fc = Array.isArray(weather.forecast) ? weather.forecast : [];
+                fcEl.innerHTML = fc.slice(0, 3).map(function(df) {
+                    const dtLabel = df.date ? df.date.slice(5) : "";
+                    const tRange = (df.minTempC != null && df.maxTempC != null) ? (Math.round(df.minTempC) + "°/" + Math.round(df.maxTempC) + "°") : "--";
+                    const pProb = df.precipProbabilityPct != null ? (df.precipProbabilityPct + "%") : "";
+                    return '<div style="flex:1;min-width:78px;padding:6px 8px;background:#f5faf7;border:1px solid #e1efe7;border-radius:10px;text-align:center;font-size:11px;">'
+                        + '<div style="font-weight:700;color:#173b2b;">' + dtLabel + '</div>'
+                        + '<div style="color:#0b7a44;font-weight:700;">' + tRange + '</div>'
+                        + (pProb ? '<div style="color:#4f6b5c;font-size:10px;">🌧 ' + pProb + '</div>' : '')
+                        + '</div>';
+                }).join("");
+            }
+            if (updEl) {
+                const stamp = weather.fetchedAt ? new Date(weather.fetchedAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+                updEl.textContent = dashT("weatherUpdatedLabel") + ": " + stamp + (weather.cached ? (" (" + dashT("cachedLabel") + ")") : "");
+            }
+        }
+
+        function renderDashboardFromBundle(bundle) {
+            dashBundleState = bundle;
+            const farm = bundle && bundle.farmProfile ? bundle.farmProfile : null;
+            const recs = (bundle && Array.isArray(bundle.recommendations)) ? bundle.recommendations : [];
+            const curAssess = bundle ? bundle.currentCropAssessment : null;
+            const curMarket = bundle ? bundle.currentCropMarketAnalysis : null;
+
+            if (farm) {
+                dashActiveDistrict = farm.district || "Pune";
+                if (farm.farmerName) {
+                    if (fDisp) fDisp.textContent = farm.farmerName;
+                    if (pDisp) pDisp.textContent = farm.farmerName;
+                }
+
+                // KPI 1: Farm Area
+                const areaEl = document.getElementById("dashFarmArea");
+                const soilSubEl = document.getElementById("dashFarmSoilSub");
+                if (areaEl) {
+                    const u = (farm.landUnit === "HECTARE") ? dashT("hectaresShort") : dashT("acresUnit");
+                    areaEl.textContent = (farm.totalArea != null ? Number(farm.totalArea).toFixed(1) : "--") + " " + u;
+                }
+                if (soilSubEl) {
+                    const soilTxt = farm.soilType ? (dashT("soil" + farm.soilType) || farm.soilType) : "--";
+                    const irrigTxt = farm.irrigationType ? (dashT("irrig" + farm.irrigationType) || farm.irrigationType) : "--";
+                    soilSubEl.textContent = soilTxt + " • " + irrigTxt;
+                }
+
+                // KPI 2: Current Crop & Harvest Window
+                const cropEl = document.getElementById("dashCurrentCrop");
+                const harvEl = document.getElementById("dashHarvestSub");
+                const activeCrop = (curAssess && curAssess.cropName) || (farm.currentCrops ? farm.currentCrops.split(",")[0].trim() : "");
+                if (cropEl) cropEl.textContent = activeCrop ? dashLocalCrop(activeCrop) : dashT("notProvidedShort");
+                if (harvEl) {
+                    if (curMarket && curMarket.harvestMonth) {
+                        const hm = dashT("month" + curMarket.harvestMonth) || ("M" + curMarket.harvestMonth);
+                        harvEl.textContent = dashT("expectedHarvestLabel") + ": " + hm + (curAssess && curAssess.cultivationDurationDays ? (" (" + curAssess.cultivationDurationDays + " " + dashT("daysShort") + ")") : "");
+                    } else if (curAssess && curAssess.cultivationDurationDays) {
+                        harvEl.textContent = dashT("growthDurationLabel") + ": " + curAssess.cultivationDurationDays + " " + dashT("daysShort");
+                    } else {
+                        harvEl.textContent = dashT("notProvidedShort");
+                    }
+                }
+            }
+
+            // KPI 3 & 4: Expected Price & Opportunity
+            const expPriceEl = document.getElementById("dashExpectedPrice");
+            const priceSubEl = document.getElementById("dashPriceChangeSub");
+            const oppEl = document.getElementById("dashMarketOpp");
+            const demandSubEl = document.getElementById("dashDemandSub");
+
+            if (curMarket && curMarket.dataAvailable) {
+                const displayPrice = (curMarket.averageExpectedPrice != null) ? curMarket.averageExpectedPrice : curMarket.currentPrice;
+                if (expPriceEl) expPriceEl.textContent = displayPrice != null ? window.ksFormatRupee(displayPrice) : "--";
+                if (priceSubEl) {
+                    if (curMarket.percentageChange != null) {
+                        const sign = curMarket.percentageChange > 0 ? "+" : "";
+                        priceSubEl.textContent = (curMarket.forecastAvailable ? dashT("estLabelShort") : dashT("actualLabelShort")) + " " + sign + curMarket.percentageChange.toFixed(1) + "%";
+                    } else {
+                        priceSubEl.textContent = curMarket.marketName || dashActiveDistrict;
+                    }
+                }
+                if (oppEl) {
+                    const ps = curMarket.priceStatusCode;
+                    oppEl.textContent = ps === "INCREASING" ? dashT("statusPriceIncreasing") : (ps === "DECREASING" ? dashT("statusPriceDecreasing") : (ps === "STABLE" ? dashT("statusPriceStable") : dashT("insufficientDataLabel")));
+                }
+                if (demandSubEl) {
+                    const ds = curMarket.demandStatusCode;
+                    const dpct = curMarket.demandPriceChangePct != null ? (" (" + (curMarket.demandPriceChangePct > 0 ? "+" : "") + curMarket.demandPriceChangePct.toFixed(1) + "%)") : "";
+                    if (ds === "HIGH" || ds === "MODERATE" || ds === "LOW") {
+                        demandSubEl.textContent = dashT("priceBasedDemandShort") + ": " + dashT("demandStatus_" + ds) + dpct;
+                    } else {
+                        demandSubEl.textContent = dashT("priceBasedDemandShort") + ": " + dashT("insufficientDataLabel");
+                    }
+                }
+            } else {
+                if (expPriceEl) expPriceEl.textContent = "--";
+                if (priceSubEl) priceSubEl.textContent = dashT("insufficientDataLabel");
+                if (oppEl) oppEl.textContent = "--";
+                if (demandSubEl) demandSubEl.textContent = dashT("insufficientDataLabel");
+            }
+
+            // Weather
+            renderDashboardWeather(bundle ? bundle.weather : null, dashActiveDistrict);
+
+            // Top 4 Recommended Crop Opportunities (aligned cleanly with Crop Recommendation engine)
+            const listEl = document.getElementById("dashRecommendedCropList");
+            if (listEl) {
+                if (recs.length === 0) {
+                    const reasonMsg = (bundle && bundle.backendOffline)
+                        ? dashT("marketBackendOffline")
+                        : dashT("noSuitableRecReason");
+                    listEl.innerHTML = '<div style="grid-column:1/-1;padding:18px;text-align:center;color:#5b7467;font-size:13px;">' + reasonMsg + '</div>';
+                } else {
+                    const top4 = recs.filter(function(r) { return r.suitabilityStatus !== "NOT_SUITABLE"; }).slice(0, 4);
+                    const renderList = top4.length > 0 ? top4 : recs.slice(0, 4);
+                    listEl.innerHTML = renderList.map(function(c) {
+                        const cLoc = dashLocalCrop(c.cropName);
+                        const img = typeof window.ksCropImagePath === "function" ? window.ksCropImagePath(c.imageFile || c.cropName) : "../assets/images/onion.png";
+                        const suitKey = "suitability_" + (c.suitabilityStatus || "MODERATELY_SUITABLE");
+                        const yieldTxt = (c.expectedYieldPerAcreMin != null && c.expectedYieldPerAcreMax != null)
+                            ? (Math.round(c.expectedYieldPerAcreMin) + "–" + Math.round(c.expectedYieldPerAcreMax) + " q/ac")
+                            : "--";
+                        let priceTxt = dashT("marketDataNeededLabel");
+                        if (c.expectedPriceLow != null && c.expectedPriceHigh != null) {
+                            priceTxt = window.ksFormatRupee(c.expectedPriceLow) + "–" + window.ksFormatRupee(c.expectedPriceHigh) + dashT("perQuintal");
+                        } else if (c.expectedModalPrice != null) {
+                            priceTxt = window.ksFormatRupee(c.expectedModalPrice) + dashT("perQuintal");
+                        }
+                        const profitTxt = c.estimatedNetProfitMid != null ? (dashT("expectedNetProfitLabel") + ": " + window.ksFormatRupee(c.estimatedNetProfitMid)) : "";
+                        return '<div class="crop-card">'
+                            + '<div class="crop-img"><img src="' + img + '" alt="' + cLoc + '"></div>'
+                            + '<strong>' + cLoc + '</strong><br>'
+                            + '<span class="badge-green">' + dashT(suitKey) + ' (' + Math.round(c.suitabilityScore || 0) + '%)</span>'
+                            + '<div style="font-size:11px;color:#4f695c;margin-top:5px;">' + dashT("expectedYieldLabel") + ': <b>' + yieldTxt + '</b></div>'
+                            + '<div class="crop-price">' + priceTxt + '</div>'
+                            + (profitTxt ? '<div style="font-size:11px;color:#0b5d34;font-weight:700;margin-bottom:6px;">' + profitTxt + '</div>' : '')
+                            + '<button class="details-btn" onclick="window.location.href=\'recommendation.html\'">' + dashT("viewDetails") + '</button>'
+                            + '</div>';
+                    }).join("");
+                }
+            }
+
+            // Prediction Circle Widget (tracks farmer's active crop or top Onion)
+            const predTitleEl = document.getElementById("dashPredTitle");
+            const predPriceEl = document.getElementById("dashPredPriceCircle");
+            const predPctEl = document.getElementById("dashPredPctCircle");
+            const predStatusEl = document.getElementById("dashPredStatusHeading");
+            const predSummaryEl = document.getElementById("dashPredSummaryText");
+            const cName = (curMarket && curMarket.cropName) || (curAssess && curAssess.cropName) || "Onion";
+            if (predTitleEl) predTitleEl.textContent = dashLocalCrop(cName) + " " + dashT("pricePredictionTitleSuffix");
+            if (curMarket && curMarket.dataAvailable) {
+                const pVal = curMarket.averageExpectedPrice != null ? curMarket.averageExpectedPrice : curMarket.currentPrice;
+                if (predPriceEl) predPriceEl.textContent = pVal != null ? window.ksFormatRupee(pVal) : "--";
+                if (predPctEl) {
+                    if (curMarket.percentageChange != null) {
+                        const arrow = curMarket.percentageChange >= 0 ? "↗ +" : "↘ ";
+                        predPctEl.textContent = arrow + Math.abs(curMarket.percentageChange).toFixed(1) + "%";
+                        predPctEl.style.color = curMarket.percentageChange >= 0 ? "#159753" : "#dc2626";
+                    } else {
+                        predPctEl.textContent = "--";
+                    }
+                }
+                if (predStatusEl) {
+                    predStatusEl.textContent = curMarket.priceStatusCode === "INCREASING" ? dashT("statusPriceIncreasing") : (curMarket.priceStatusCode === "DECREASING" ? dashT("statusPriceDecreasing") : dashT("statusPriceStable"));
+                }
+                if (predSummaryEl) {
+                    predSummaryEl.textContent = curMarket.forecastAvailable
+                        ? dashT("insightStatForecastAvailable", { crop: dashLocalCrop(cName), months: 3, estAvg: window.ksFormatRupee(curMarket.averageExpectedPrice), lowEst: window.ksFormatRupee(curMarket.forecastLowBound), highEst: window.ksFormatRupee(curMarket.forecastHighBound) })
+                        : dashT("insightForecastHintStable", { crop: dashLocalCrop(cName), current: window.ksFormatRupee(curMarket.currentPrice), twoMonthAvg: window.ksFormatRupee(curMarket.twoMonthAverage), pct: Math.abs(curMarket.percentageChange || 0).toFixed(1), market: curMarket.marketName || dashActiveDistrict });
+                }
+            } else {
+                if (predPriceEl) predPriceEl.textContent = "--";
+                if (predPctEl) predPctEl.textContent = "--";
+                if (predStatusEl) predStatusEl.textContent = dashT("insufficientDataLabel");
+                if (predSummaryEl) predSummaryEl.textContent = dashT("insightForecastHintNoData", { crop: dashLocalCrop(cName) });
+            }
+
+            // Select chart crop dropdown & render live chart
+            const selEl = document.getElementById("dashTrendCropSelect");
+            if (selEl && curMarket && curMarket.cropName) {
+                const opts = Array.from(selEl.options).map(function(o) { return o.value; });
+                if (opts.indexOf(curMarket.cropName) >= 0) {
+                    selEl.value = curMarket.cropName;
+                }
+            }
+            if (curMarket && curMarket.historicalSeries) {
+                renderDashboardChart(curMarket);
+            } else {
+                loadDashboardChartForCrop(selEl ? selEl.value : "Onion");
+            }
+
+            // Farm Profile Impact Banner & Summary
+            const impactEl = document.getElementById("dashFarmImpactContainer");
+            if (impactEl && typeof window.renderFarmProfileImpactSection === "function") {
+                window.renderFarmProfileImpactSection(impactEl, bundle, { showChangeBanner: true });
+            }
+        }
+
+        async function loadDashboardState() {
+            const storedDistrict = localStorage.getItem("farmerDistrict") || "Pune";
+            const unwrap = (window.KisanSetuAPI && window.KisanSetuAPI.unwrap) || function(r) {
+                return (r && r.ok === true && r.data !== undefined) ? r.data : (r && !r.offlineOrError ? r : null);
+            };
+            if (window.KisanSetuAPI && window.KisanSetuAPI.isLoggedIn && window.KisanSetuAPI.isLoggedIn() && window.KisanSetuAPI.farm && window.KisanSetuAPI.farm.getPredictions) {
+                const res = await window.KisanSetuAPI.farm.getPredictions("", 3).catch(() => null);
+                const bundle = unwrap(res);
+                if (bundle) {
+                    const dist = (bundle.farmProfile && bundle.farmProfile.district) || storedDistrict;
+                    if (!bundle.weather && window.KisanSetuAPI.weather) {
+                        const wRes = await window.KisanSetuAPI.weather.getByDistrict(dist).catch(() => null);
+                        const wData = unwrap(wRes);
+                        if (wData) bundle.weather = wData;
+                    }
+                    renderDashboardFromBundle(bundle);
+                    return;
+                }
+            }
+
+            // Consistent fallback via public Recommendation + Weather + Market endpoints (same CropRecommendationEngineService!)
+            const recPromise = (window.KisanSetuAPI && window.KisanSetuAPI.recommendation)
+                ? window.KisanSetuAPI.recommendation.getRecommendation({ district: storedDistrict }).catch(() => null)
+                : Promise.resolve(null);
+            const weatherPromise = (window.KisanSetuAPI && window.KisanSetuAPI.weather)
+                ? window.KisanSetuAPI.weather.getByDistrict(storedDistrict).catch(() => null)
+                : Promise.resolve(null);
+            const marketPromise = (window.KisanSetuAPI && window.KisanSetuAPI.markets)
+                ? window.KisanSetuAPI.markets.getAnalysis("Onion", storedDistrict, 3).catch(() => null)
+                : Promise.resolve(null);
+
+            const [recRes, wRes, mRes] = await Promise.all([recPromise, weatherPromise, marketPromise]);
+            const recData = unwrap(recRes);
+            const liveWeather = unwrap(wRes) || (recData ? recData.weather : null);
+            const mData = unwrap(mRes) || mRes;
+            const rankedCrops = (recData && Array.isArray(recData.rankedCrops)) ? recData.rankedCrops : [];
+
+            renderDashboardFromBundle({
+                weather: liveWeather,
+                recommendations: rankedCrops,
+                currentCropMarketAnalysis: mData,
+                farmProfileImpacts: recData ? recData.farmProfileImpacts : [],
+                parametersUsed: recData ? recData.parametersUsed : null,
+                calculatedAt: recData ? recData.calculatedAt : null,
+                backendOffline: !recData && (!mData || mData.offlineOrError)
+            });
+        }
+
+        window.addEventListener("kisansetu-farm-updated", function() {
+            loadDashboardState();
+        });
+
+        window.addEventListener("kisansetu-language-changed", function() {
+            if (dashBundleState) renderDashboardFromBundle(dashBundleState);
+            if (dashChartAnalysis) renderDashboardChart(dashChartAnalysis);
+        });
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", loadDashboardState);
+        } else {
+            loadDashboardState();
+        }
+    </script>`r`n`r`n</body>
 
 </html>

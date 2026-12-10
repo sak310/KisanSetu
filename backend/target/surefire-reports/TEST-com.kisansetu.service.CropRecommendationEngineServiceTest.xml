@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" name="com.kisansetu.service.CropRecommendationEngineServiceTest" time="0.718" tests="3" errors="0" skipped="0" failures="0">
+  <properties/>
+  <testcase name="unsuitableHighPriceCropCannotBeatSuitableCropUnderDrySandyConditions" classname="com.kisansetu.service.CropRecommendationEngineServiceTest" time="0.689"/>
+  <testcase name="convertsHectaresToAcresAccurately" classname="com.kisansetu.service.CropRecommendationEngineServiceTest" time="0.002"/>
+  <testcase name="harvestWindowAlignmentAndStrictSupplyDemandCheck" classname="com.kisansetu.service.CropRecommendationEngineServiceTest" time="0.02"/>
+</testsuite>

@@ -25,5 +25,8 @@ public interface MarketPriceRepository extends JpaRepository<MarketPrice, Long> 
 
     @Query("SELECT mp FROM MarketPrice mp WHERE mp.crop.id = :cropId AND mp.priceDate >= :fromDate ORDER BY mp.priceDate ASC")
     List<MarketPrice> findByCropIdFromDate(@Param("cropId") Long cropId, @Param("fromDate") LocalDate fromDate);
+
+    @Query("SELECT COUNT(DISTINCT mp.crop.id) FROM MarketPrice mp")
+    long countDistinctCrops();
 }
 

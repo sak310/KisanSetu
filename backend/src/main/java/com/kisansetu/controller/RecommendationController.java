@@ -2,9 +2,11 @@ package com.kisansetu.controller;
 
 import com.kisansetu.dto.RecommendationRequest;
 import com.kisansetu.dto.RecommendationResponse;
+import com.kisansetu.security.UserPrincipal;
 import com.kisansetu.service.RecommendationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Collections;
@@ -19,11 +21,12 @@ public class RecommendationController {
 
     @GetMapping
     public ResponseEntity<RecommendationResponse> getRecommendation(
-            @RequestParam(required = false, defaultValue = "Pune") String district,
-            @RequestParam(required = false, defaultValue = "Medium Black Soil") String soilType,
-            @RequestParam(required = false, defaultValue = "Rabi") String season,
-            @RequestParam(required = false, defaultValue = "5.0") Double landArea,
-            @RequestParam(required = false, defaultValue = "Drip System") String waterAvailability) {
+            @AuthenticationPrincipal UserPrincipal userPrincipal,
+            @RequestParam(required = false) String district,
+            @RequestParam(required = false) String soilType,
+            @RequestParam(required = false) String season,
+            @RequestParam(required = false) Double landArea,
+            @RequestParam(required = false) String waterAvailability) {
 
         RecommendationRequest req = new RecommendationRequest();
         req.setDistrict(district);
@@ -32,12 +35,16 @@ public class RecommendationController {
         req.setLandArea(landArea);
         req.setWaterAvailability(waterAvailability);
 
-        return ResponseEntity.ok(recommendationService.recommendCrops(req));
+        Long userId = userPrincipal != null ? userPrincipal.getId() : null;
+        return ResponseEntity.ok(recommendationService.recommendCropsForFarmer(userId, req));
     }
 
     @PostMapping
-    public ResponseEntity<RecommendationResponse> postRecommendation(@RequestBody RecommendationRequest req) {
-        return ResponseEntity.ok(recommendationService.recommendCrops(req));
+    public ResponseEntity<RecommendationResponse> postRecommendation(
+            @AuthenticationPrincipal UserPrincipal userPrincipal,
+            @RequestBody RecommendationRequest req) {
+        Long userId = userPrincipal != null ? userPrincipal.getId() : null;
+        return ResponseEntity.ok(recommendationService.recommendCropsForFarmer(userId, req));
     }
 
     @GetMapping("/predict-price")
@@ -51,4 +58,3 @@ public class RecommendationController {
         return ResponseEntity.ok(map);
     }
 }
-

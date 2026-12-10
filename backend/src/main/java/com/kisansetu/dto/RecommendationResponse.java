@@ -1,6 +1,9 @@
 package com.kisansetu.dto;
 
+import com.kisansetu.service.WeatherService;
+import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 
 public class RecommendationResponse {
 
@@ -15,6 +18,14 @@ public class RecommendationResponse {
     private String riskLevel;
     private String reasoning;
     private List<String> alternativeCrops;
+
+    // Rich agronomic & economic evaluation connected to Farm + AGMARKNET data
+    private LocalDateTime calculatedAt;
+    private WeatherService.DistrictWeather weather;
+    private Map<String, Object> parametersUsed;
+    private List<FarmPredictionBundleDto.FarmImpactItem> farmProfileImpacts;
+    private List<String> missingDataNotices;
+    private List<FarmPredictionBundleDto.CropSuitabilityItem> rankedCrops;
 
     public RecommendationResponse() {}
 
@@ -50,5 +61,23 @@ public class RecommendationResponse {
 
     public List<String> getAlternativeCrops() { return alternativeCrops; }
     public void setAlternativeCrops(List<String> alternativeCrops) { this.alternativeCrops = alternativeCrops; }
+
+    public LocalDateTime getCalculatedAt() { return calculatedAt; }
+    public void setCalculatedAt(LocalDateTime calculatedAt) { this.calculatedAt = calculatedAt; }
+
+    public WeatherService.DistrictWeather getWeather() { return weather; }
+    public void setWeather(WeatherService.DistrictWeather weather) { this.weather = weather; }
+
+    public Map<String, Object> getParametersUsed() { return parametersUsed; }
+    public void setParametersUsed(Map<String, Object> parametersUsed) { this.parametersUsed = parametersUsed; }
+
+    public List<FarmPredictionBundleDto.FarmImpactItem> getFarmProfileImpacts() { return farmProfileImpacts; }
+    public void setFarmProfileImpacts(List<FarmPredictionBundleDto.FarmImpactItem> farmProfileImpacts) { this.farmProfileImpacts = farmProfileImpacts; }
+
+    public List<String> getMissingDataNotices() { return missingDataNotices; }
+    public void setMissingDataNotices(List<String> missingDataNotices) { this.missingDataNotices = missingDataNotices; }
+
+    public List<FarmPredictionBundleDto.CropSuitabilityItem> getRankedCrops() { return rankedCrops; }
+    public void setRankedCrops(List<FarmPredictionBundleDto.CropSuitabilityItem> rankedCrops) { this.rankedCrops = rankedCrops; }
 }
 

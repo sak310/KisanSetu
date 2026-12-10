@@ -2,6 +2,8 @@ package com.kisansetu.controller;
 
 import com.kisansetu.dto.MarketAnalysisDto;
 import com.kisansetu.dto.MarketPriceDto;
+import com.kisansetu.entity.CropMaster;
+import com.kisansetu.entity.HistoricalCropProduction;
 import com.kisansetu.entity.Market;
 import com.kisansetu.entity.MarketSyncStatus;
 import com.kisansetu.service.AgmarknetCsvImportService;
@@ -53,7 +55,15 @@ public class MarketController {
             @RequestParam(defaultValue = "Onion") String crop,
             @RequestParam(defaultValue = "Pune") String district,
             @RequestParam(required = false) String variety,
+            @RequestParam(required = false) String sowingDate,
             @RequestParam(defaultValue = "5") int months) {
+        if (sowingDate != null && !sowingDate.trim().isEmpty()) {
+            java.time.LocalDate sow = MarketRecordIngestionService.parseDate(sowingDate.trim());
+            if (sow != null) {
+                int estDuration = com.kisansetu.service.AgronomicCatalog.getProfile(crop).durationDays;
+                return ResponseEntity.ok(marketService.analyzeCropMarketForHarvest(crop, district, variety, sow, estDuration, months));
+            }
+        }
         return ResponseEntity.ok(marketService.analyzeCropMarket(crop, district, variety, months));
     }
 
@@ -80,5 +90,17 @@ public class MarketController {
         body.put("rejectedInvalid", result.rejectedInvalid);
         body.put("latestReportingDate", result.latestReportingDate);
         return ResponseEntity.ok(body);
+    }
+
+    @GetMapping("/market/crops-all")
+    public ResponseEntity<List<CropMaster>> getAllWarehouseCrops() {
+        return ResponseEntity.ok(marketService.getAllWarehouseCrops());
+    }
+
+    @GetMapping("/market/production")
+    public ResponseEntity<List<HistoricalCropProduction>> getDistrictProduction(
+            @RequestParam(defaultValue = "Pune") String district,
+            @RequestParam(required = false) String crop) {
+        return ResponseEntity.ok(marketService.getDistrictProduction(district, crop));
     }
 }

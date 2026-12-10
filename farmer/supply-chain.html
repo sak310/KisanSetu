@@ -1094,7 +1094,7 @@
             </div>
 
 
-            <!-- DEMAND -->
+            <!-- ESTIMATED DEMAND (PRICE-BASED) -->
 
             <div class="stat-card">
 
@@ -1106,20 +1106,20 @@
 
                 <div>
 
-                    <small data-i18n="marketDemand">
-                    Market Demand
+                    <small data-i18n="priceBasedDemandTitle">
+                    Estimated Demand (Price-Based)
                 </small>
 
-                    <h3 data-i18n="high">
-                        High
+                    <h3 id="scDemandKpiValue">
+                        --
                     </h3>
 
-                    <span class="up">
-                    ↑ 20%
+                    <span class="up" id="scDemandKpiPct">
+                    --
                 </span>
 
-                    <small data-i18n="forSelectedCrops">
-                    for selected crops
+                    <small id="scDemandKpiBasis" data-i18n="forSelectedCrops">
+                    for selected crop &amp; mandi
                 </small>
 
                 </div>
@@ -1339,16 +1339,54 @@
 
             <section class="card">
 
-                <div class="card-title">
+                <div class="card-title" style="justify-content:space-between;flex-wrap:wrap;gap:10px;">
 
-                    <i class="bi bi-bar-chart-fill"></i>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <i class="bi bi-bar-chart-fill"></i>
+                        <h2 data-i18n="priceBasedDemandTitle">
+                            Estimated Demand (Price-Based)
+                        </h2>
+                    </div>
 
-                    <h2 data-i18n="marketDemandCropsTitle">
-                        Market Demand for Major Crops
-                    </h2>
+                    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                        <select id="scCropSelect" onchange="loadSupplyChainDemand()" style="padding:6px 10px;border-radius:8px;border:1px solid #d5e6dc;font-size:12px;font-weight:600;color:#173b2b;">
+                            <option value="Onion" data-i18n="onion">Onion</option>
+                            <option value="Tomato" data-i18n="tomato">Tomato</option>
+                            <option value="Potato" data-i18n="potato">Potato</option>
+                            <option value="Wheat" data-i18n="wheat">Wheat</option>
+                            <option value="Soybean" data-i18n="soybean">Soybean</option>
+                        </select>
+                        <select id="scDistrictSelect" onchange="loadSupplyChainDemand()" style="padding:6px 10px;border-radius:8px;border:1px solid #d5e6dc;font-size:12px;font-weight:600;color:#173b2b;">
+                            <option value="Pune">Pune</option>
+                            <option value="Nashik">Nashik</option>
+                            <option value="Ahmednagar">Ahmednagar</option>
+                            <option value="Solapur">Solapur</option>
+                            <option value="Satara">Satara</option>
+                            <option value="Nagpur">Nagpur</option>
+                        </select>
+                    </div>
 
                 </div>
 
+                <!-- LIVE CROP & MANDI DEMAND SUMMARY -->
+                <div id="scLiveDemandDetails" style="padding:12px 14px;background:#f5fbf7;border:1px solid #d9ede1;border-radius:12px;margin-bottom:14px;font-size:12px;color:#1c3d2d;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                        <div>
+                            <strong id="scSelCropMarket">Onion • Pune</strong>
+                            <span id="scLatestDateBadge" style="margin-left:8px;color:#587565;font-size:11px;"></span>
+                        </div>
+                        <span id="scDemandStatusPill" style="padding:4px 10px;border-radius:999px;font-weight:800;font-size:11px;background:#e6f4ec;color:#0b6b3a;">--</span>
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:8px;">
+                        <div><small style="color:#5e786a;display:block;" data-i18n="kpiLatestModalPrice">Latest Modal Price</small><strong id="scModalPriceVal">--</strong></div>
+                        <div><small style="color:#5e786a;display:block;" data-i18n="kpiPriceChangeLabel">Price Change</small><strong id="scPriceChangeVal">--</strong></div>
+                        <div><small style="color:#5e786a;display:block;" data-i18n="supplyStatusLabel">Supply Status</small><strong id="scSupplyStatusVal">--</strong></div>
+                    </div>
+                    <div id="scDemandReasonText" style="font-size:11.5px;color:#274e3b;margin-bottom:4px;"></div>
+                    <div style="font-size:10.5px;color:#5d7468;font-style:italic;" data-i18n="priceBasedDemandDisclaimer">
+                        Estimated indicator based on modal price movement; does not directly measure buyer trade volume, as price changes can also result from supply shifts.
+                    </div>
+                </div>
 
                 <div style="
                 display:flex;
@@ -1366,9 +1404,8 @@
                         background:#0aa65a;
                         margin-right:4px;
                         "
-                    ></span> <span data-i18n="currentDemand">Current Demand</span>
+                    ></span> <span data-i18n="currentDemand">Current Demand (Modal Index)</span>
                     </span>
-
 
                     <span>
                     <span
@@ -1379,80 +1416,12 @@
                         background:#a8e4bd;
                         margin-right:4px;
                         "
-                    ></span> <span data-i18n="expectedDemand">Expected Demand</span>
+                    ></span> <span data-i18n="expectedDemand">Expected Demand (Forecast Index)</span>
                     </span>
 
                 </div>
 
-
-                <div class="chart-area">
-
-
-                    <div class="bar-group">
-
-                        <div class="bar" style="height:85%;"></div>
-
-                        <div class="bar light" style="height:88%;"></div>
-
-                        <span class="bar-label" data-i18n="onion">
-                        Onion
-                    </span>
-
-                    </div>
-
-
-                    <div class="bar-group">
-
-                        <div class="bar" style="height:52%;"></div>
-
-                        <div class="bar light" style="height:65%;"></div>
-
-                        <span class="bar-label" data-i18n="soybean">
-                        Soybean
-                    </span>
-
-                    </div>
-
-
-                    <div class="bar-group">
-
-                        <div class="bar" style="height:38%;"></div>
-
-                        <div class="bar light" style="height:45%;"></div>
-
-                        <span class="bar-label" data-i18n="cotton">
-                        Cotton
-                    </span>
-
-                    </div>
-
-
-                    <div class="bar-group">
-
-                        <div class="bar" style="height:28%;"></div>
-
-                        <div class="bar light" style="height:39%;"></div>
-
-                        <span class="bar-label" data-i18n="turmeric">
-                        Turmeric
-                    </span>
-
-                    </div>
-
-
-                    <div class="bar-group">
-
-                        <div class="bar" style="height:20%;"></div>
-
-                        <div class="bar light" style="height:22%;"></div>
-
-                        <span class="bar-label" data-i18n="wheat">
-                        Wheat
-                    </span>
-
-                    </div>
-
-
+                <div class="chart-area" id="scMajorCropsChart">
                 </div>
 
             </section>
@@ -1633,27 +1602,212 @@
 
 
 
-    <script>
-        /* ============================
-                                                                                               LOAD FARMER NAME
-                                                                                            ============================ */
-
-        const farmerName =
-            localStorage.getItem("farmerName");
-
-        if (farmerName) {
-
-            document.getElementById(
-                "farmerName"
-            ).textContent = farmerName;
-
-        }
-    </script>
     <script src="../js/api.js"></script>
     <script src="../js/farmer-common.js"></script>
     <script src="../js/language.js"></script>
+    <script>
+        /* ============================
+           SUPPLY CHAIN LIVE PRICE-BASED DEMAND
+        ============================ */
+        const scFarmerName = localStorage.getItem("farmerName");
+        if (scFarmerName && document.getElementById("farmerName")) {
+            document.getElementById("farmerName").textContent = scFarmerName;
+        }
 
+        let scLatestAnalysis = null;
+        let scMajorResults = [];
 
-</body>
+        function scT(key, params) {
+            if (typeof window.ksTranslate === "function") return window.ksTranslate(key, params);
+            if (typeof window.getTranslation === "function") return window.getTranslation(key, params);
+            return key;
+        }
+
+        function scLocCrop(name) {
+            if (!name) return "--";
+            const k = name.toLowerCase() === "chilli" ? "chili" : name.toLowerCase();
+            const tr = scT(k);
+            return tr !== k ? tr : name;
+        }
+
+        function renderSupplyChainAnalysis(analysis) {
+            scLatestAnalysis = analysis;
+            const kpiValEl = document.getElementById("scDemandKpiValue");
+            const kpiPctEl = document.getElementById("scDemandKpiPct");
+            const kpiBasisEl = document.getElementById("scDemandKpiBasis");
+            const cropMarketEl = document.getElementById("scSelCropMarket");
+            const dateBadgeEl = document.getElementById("scLatestDateBadge");
+            const statusPillEl = document.getElementById("scDemandStatusPill");
+            const modalValEl = document.getElementById("scModalPriceVal");
+            const chgValEl = document.getElementById("scPriceChangeVal");
+            const supValEl = document.getElementById("scSupplyStatusVal");
+            const reasonEl = document.getElementById("scDemandReasonText");
+
+            const cropSel = document.getElementById("scCropSelect");
+            const distSel = document.getElementById("scDistrictSelect");
+            const activeCrop = (analysis && analysis.cropName) || (cropSel ? cropSel.value : "Onion");
+            const locCrop = scLocCrop(activeCrop);
+            const marketLabel = (analysis && analysis.marketName) ? analysis.marketName : ((distSel ? distSel.value : "Pune") + " APMC");
+
+            if (cropMarketEl) cropMarketEl.textContent = locCrop + " • " + marketLabel;
+            if (dateBadgeEl) dateBadgeEl.textContent = (analysis && analysis.currentPriceDate) ? (scT("reportingDateLabel") + ": " + analysis.currentPriceDate) : scT("insufficientDataLabel");
+
+            const isOffline = !analysis || analysis.offlineOrError;
+            const dCode = analysis ? analysis.demandStatusCode : "INSUFFICIENT_DATA";
+            const hasDemand = !isOffline && (dCode === "HIGH" || dCode === "MODERATE" || dCode === "LOW");
+
+            let badgeLabel = scT("insufficientDataLabel");
+            let pillBg = "#eef2f0";
+            let pillColor = "#55685e";
+            if (hasDemand) {
+                badgeLabel = scT("demandStatus_" + dCode);
+                if (dCode === "HIGH") { pillBg = "#dcfce7"; pillColor = "#15803d"; }
+                else if (dCode === "LOW") { pillBg = "#fee2e2"; pillColor = "#b91c1c"; }
+                else { pillBg = "#fef3c7"; pillColor = "#b45309"; }
+            }
+
+            if (statusPillEl) {
+                statusPillEl.textContent = badgeLabel;
+                statusPillEl.style.background = pillBg;
+                statusPillEl.style.color = pillColor;
+            }
+            if (kpiValEl) kpiValEl.textContent = badgeLabel;
+
+            const pct = (analysis && analysis.demandPriceChangePct != null) ? analysis.demandPriceChangePct : null;
+            const pctStr = pct != null ? ((pct > 0 ? "+" : "") + pct.toFixed(1) + "%") : "--";
+            if (kpiPctEl) {
+                kpiPctEl.textContent = pct != null ? ((pct >= 0 ? "↑ " : "↓ ") + Math.abs(pct).toFixed(1) + "%") : "--";
+                kpiPctEl.style.color = (pct != null && pct < 0) ? "#dc2626" : "#159753";
+            }
+            if (kpiBasisEl) kpiBasisEl.textContent = locCrop + " • " + marketLabel;
+
+            if (modalValEl) modalValEl.textContent = (analysis && analysis.currentPrice != null) ? (window.ksFormatRupee(analysis.currentPrice) + scT("perQuintal")) : "--";
+            if (chgValEl) chgValEl.textContent = pctStr;
+
+            const supCode = analysis ? analysis.supplyStatusCode : "INSUFFICIENT_DATA";
+            let supText = scT("insufficientDataLabel");
+            if (supCode === "INCREASING") supText = scT("supplyStatusIncreasing");
+            else if (supCode === "DECREASING") supText = scT("supplyStatusDecreasing");
+            else if (supCode === "STABLE") supText = scT("supplyStatusStable");
+            if (supValEl) supValEl.textContent = supText;
+
+            const currentStr = (analysis && analysis.currentPrice != null) ? window.ksFormatRupee(analysis.currentPrice) : "--";
+            if (reasonEl) {
+                let baseReason;
+                if (isOffline) baseReason = scT("marketBackendOffline");
+                else if (!hasDemand) baseReason = scT("priceBasedDemandInsufficient", { crop: locCrop });
+                else if (dCode === "HIGH") baseReason = scT("priceBasedDemandHigh", { crop: locCrop, current: currentStr, pct: pctStr, market: marketLabel });
+                else if (dCode === "LOW") baseReason = scT("priceBasedDemandLow", { crop: locCrop, current: currentStr, pct: pctStr, market: marketLabel });
+                else baseReason = scT("priceBasedDemandModerate", { crop: locCrop, current: currentStr, pct: pctStr, market: marketLabel });
+
+                let supForecastNote = "";
+                if (!isOffline) {
+                    if (analysis && analysis.supplyForecastAvailable && Array.isArray(analysis.supplyForecastSeries) && analysis.supplyForecastSeries.length > 0) {
+                        const nx = analysis.supplyForecastSeries[0];
+                        supForecastNote = " | " + scT("supplyForecastTitle") + ": ~" + Math.round(nx.expectedArrivalQuintals) + " qtl (" + (analysis.supplyForecastMethod || "") + ")";
+                    } else {
+                        supForecastNote = " | " + scT("supplyForecastTitle") + ": " + scT("supplyForecastUnavailable");
+                    }
+                }
+                reasonEl.textContent = baseReason + supForecastNote;
+            }
+        }
+
+        function renderMajorCropsDemandBars(results) {
+            scMajorResults = results || [];
+            const chartEl = document.getElementById("scMajorCropsChart");
+            if (!chartEl) return;
+            const prices = scMajorResults.map(function(r) {
+                const cur = (r.analysis && r.analysis.currentPrice) ? r.analysis.currentPrice : 0;
+                const exp = (r.analysis && r.analysis.averageExpectedPrice) ? r.analysis.averageExpectedPrice : 0;
+                return Math.max(cur, exp);
+            });
+            const maxPrice = Math.max.apply(null, prices.concat([1]));
+
+            chartEl.innerHTML = scMajorResults.map(function(item) {
+                const a = item.analysis;
+                const cLoc = scLocCrop(item.crop);
+                const hasP = a && a.dataAvailable && a.currentPrice != null;
+                const hPct = hasP ? Math.max(18, Math.round((a.currentPrice / maxPrice) * 88)) : 12;
+                const expVal = (a && a.averageExpectedPrice != null) ? a.averageExpectedPrice : (hasP ? a.currentPrice : null);
+                const expPct = expVal != null ? Math.max(18, Math.round((expVal / maxPrice) * 88)) : 12;
+                const dc = (a && a.demandStatusCode) || "INSUFFICIENT_DATA";
+                const dTxt = (dc === "HIGH" || dc === "MODERATE" || dc === "LOW") ? scT("demandStatus_" + dc) : scT("insufficientDataLabel");
+                const col = dc === "HIGH" ? "#0aa65a" : (dc === "LOW" ? "#dc2626" : (dc === "MODERATE" ? "#d97706" : "#9ca3af"));
+                return '<div class="bar-group" style="cursor:pointer;" onclick="selectSupplyCrop(\'' + item.crop + '\')">'
+                    + '<div style="font-size:10px;font-weight:800;color:' + col + ';margin-bottom:4px;">' + dTxt + '</div>'
+                    + '<div style="display:flex;align-items:flex-end;gap:4px;height:100%;justify-content:center;width:100%;">'
+                    + '<div class="bar" style="height:' + hPct + '%;background:' + col + ';" title="' + cLoc + ': ' + (hasP ? window.ksFormatRupee(a.currentPrice) : '--') + '"></div>'
+                    + '<div class="bar light" style="height:' + expPct + '%;" title="' + cLoc + ' Est: ' + (expVal != null ? window.ksFormatRupee(expVal) : '--') + '"></div>'
+                    + '</div>'
+                    + '<span class="bar-label">' + cLoc + '</span>'
+                    + '</div>';
+            }).join("");
+        }
+
+        window.selectSupplyCrop = function(crop) {
+            const cropSel = document.getElementById("scCropSelect");
+            if (cropSel) cropSel.value = crop;
+            loadSupplyChainDemand();
+        };
+
+        async function loadSupplyChainDemand() {
+            if (!window.KisanSetuAPI || !window.KisanSetuAPI.markets) return;
+            const cropSel = document.getElementById("scCropSelect");
+            const distSel = document.getElementById("scDistrictSelect");
+            const crop = cropSel ? cropSel.value : "Onion";
+            const dist = distSel ? distSel.value : "Pune";
+
+            const analysis = await window.KisanSetuAPI.markets.getAnalysis(crop, dist, 3);
+            renderSupplyChainAnalysis(analysis);
+
+            const majorCrops = ["Onion", "Tomato", "Potato", "Wheat", "Soybean"];
+            const all = await Promise.all(majorCrops.map(function(c) {
+                return window.KisanSetuAPI.markets.getAnalysis(c, dist, 3).then(function(res) {
+                    return { crop: c, analysis: res };
+                });
+            }));
+            renderMajorCropsDemandBars(all);
+        }
+
+        async function initSupplyChain() {
+            if (window.KisanSetuAPI && window.KisanSetuAPI.isLoggedIn && window.KisanSetuAPI.isLoggedIn() && window.KisanSetuAPI.farm) {
+                const fRes = await window.KisanSetuAPI.farm.getFarm().catch(() => null);
+                const fData = (window.KisanSetuAPI.unwrap ? window.KisanSetuAPI.unwrap(fRes) : fRes);
+                if (fData) {
+                    const distSel = document.getElementById("scDistrictSelect");
+                    const cropSel = document.getElementById("scCropSelect");
+                    if (distSel && fData.district) {
+                        const opts = Array.from(distSel.options).map(function(o) { return o.value; });
+                        if (opts.indexOf(fData.district) < 0) {
+                            const o = document.createElement("option");
+                            o.value = fData.district;
+                            o.textContent = fData.district;
+                            distSel.appendChild(o);
+                        }
+                        distSel.value = fData.district;
+                    }
+                    if (cropSel && fData.currentCrops) {
+                        const fc = fData.currentCrops.split(",")[0].trim();
+                        const opts = Array.from(cropSel.options).map(function(o) { return o.value; });
+                        if (opts.indexOf(fc) >= 0) cropSel.value = fc;
+                    }
+                }
+            }
+            await loadSupplyChainDemand();
+        }
+
+        window.addEventListener("kisansetu-farm-updated", initSupplyChain);
+        window.addEventListener("kisansetu-language-changed", function() {
+            if (scLatestAnalysis) renderSupplyChainAnalysis(scLatestAnalysis);
+            if (scMajorResults.length > 0) renderMajorCropsDemandBars(scMajorResults);
+        });
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initSupplyChain);
+        } else {
+            initSupplyChain();
+        }
+    </script>`r`n`r`n</body>
 
 </html>

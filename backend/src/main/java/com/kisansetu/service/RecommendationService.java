@@ -1,13 +1,11 @@
 package com.kisansetu.service;
 
-import com.kisansetu.dto.MarketAnalysisDto;
-import com.kisansetu.dto.RecommendationRequest;
-import com.kisansetu.dto.RecommendationResponse;
+import com.kisansetu.dto.*;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.List;
 
 @Service
 public class RecommendationService implements MlPredictionService {
@@ -15,11 +13,11 @@ public class RecommendationService implements MlPredictionService {
     @Autowired
     private MarketService marketService;
 
-    @Value("${kisansetu.ml.enabled:false}")
-    private boolean mlEnabled;
+    @Autowired
+    private FarmService farmService;
 
-    @Value("${kisansetu.ml.service-url:http://localhost:5000/api/v1}")
-    private String mlServiceUrl;
+    @Autowired
+    private CropRecommendationEngineService recommendationEngineService;
 
     @Override
     public Double predictCropPrice(String crop, String district, int forecastMonths) {
@@ -34,71 +32,59 @@ public class RecommendationService implements MlPredictionService {
 
     @Override
     public RecommendationResponse recommendCrops(RecommendationRequest request) {
-        if (mlEnabled) {
-            // Future Phase 3 Python ML REST invocation hook:
-            // return restTemplate.postForObject(mlServiceUrl + "/recommend/crop", request, RecommendationResponse.class);
+        return recommendCropsForFarmer(null, request);
+    }
+
+    public RecommendationResponse recommendCropsForFarmer(Long userId, RecommendationRequest request) {
+        FarmDto farm = null;
+        if (userId != null) {
+            try {
+                farm = farmService.getFarmByUserId(userId);
+            } catch (Exception ignored) {}
         }
 
-        // Phase 2 Rule-Based Agricultural Decision Support Engine
-        String season = request.getSeason() != null ? request.getSeason().toLowerCase() : "rabi";
-        String soil = request.getSoilType() != null ? request.getSoilType().toLowerCase() : "black";
+        String district = request != null ? request.getDistrict() : null;
+        String soilType = request != null ? request.getSoilType() : null;
+        String season = request != null ? request.getSeason() : null;
+        Double landArea = request != null ? request.getLandArea() : null;
+        String waterAvail = request != null ? request.getWaterAvailability() : null;
+
+        FarmPredictionBundleDto bundle = recommendationEngineService.buildPredictionBundle(
+                farm, null, soilType, district, season, landArea, waterAvail, null);
 
         RecommendationResponse response = new RecommendationResponse();
+        response.setCalculatedAt(bundle.getCalculatedAt());
+        response.setWeather(bundle.getWeather());
+        response.setParametersUsed(bundle.getParametersUsed());
+        response.setFarmProfileImpacts(bundle.getFarmProfileImpacts());
+        response.setMissingDataNotices(bundle.getMissingDataNotices());
+        response.setRankedCrops(bundle.getRecommendations());
 
-        if (season.contains("kharif") || season.contains("monsoon")) {
-            if (soil.contains("black") || soil.contains("cotton")) {
-                response.setPrimaryCrop("Soybean");
-                response.setLocalNameMr("सोयाबीन");
-                response.setLocalNameHi("सोयाबीन");
-                response.setConfidenceScore(94.5);
-                response.setEstimatedModalPrice(4350.0);
-                response.setExpectedYieldPerAcre(10.5);
-                response.setEstimatedGrossRevenue(45675.0);
-                response.setDemandOutlook("HIGH");
-                response.setRiskLevel("LOW");
-                response.setReasoning("Black soil provides optimal moisture retention required for legume oilseed flowering during monsoon season.");
-                response.setAlternativeCrops(Arrays.asList("Cotton", "Maize", "Turmeric"));
-            } else {
-                response.setPrimaryCrop("Tomato");
-                response.setLocalNameMr("टोमॅटो");
-                response.setLocalNameHi("टमाटर");
-                response.setConfidenceScore(89.0);
-                response.setEstimatedModalPrice(3200.0);
-                response.setExpectedYieldPerAcre(120.0);
-                response.setEstimatedGrossRevenue(384000.0);
-                response.setDemandOutlook("VERY_HIGH");
-                response.setRiskLevel("MEDIUM");
-                response.setReasoning("Loamy soil provides adequate drainage preventing waterlogging during early fruit development.");
-                response.setAlternativeCrops(Arrays.asList("Chili", "Groundnut", "Maize"));
+        List<FarmPredictionBundleDto.CropSuitabilityItem> recs = bundle.getRecommendations();
+        if (recs != null && !recs.isEmpty()) {
+            FarmPredictionBundleDto.CropSuitabilityItem top = recs.get(0);
+            response.setPrimaryCrop(top.getCropName());
+            response.setLocalNameMr(top.getLocalNameMr());
+            response.setLocalNameHi(top.getLocalNameHi());
+            response.setConfidenceScore(top.getSuitabilityScore());
+            response.setEstimatedModalPrice(top.getExpectedModalPrice());
+            if (top.getExpectedYieldPerAcreMin() != null && top.getExpectedYieldPerAcreMax() != null) {
+                response.setExpectedYieldPerAcre(Math.round(((top.getExpectedYieldPerAcreMin() + top.getExpectedYieldPerAcreMax()) / 2.0) * 10.0) / 10.0);
             }
-        } else if (season.contains("summer") || season.contains("zaid")) {
-            response.setPrimaryCrop("Groundnut");
-            response.setLocalNameMr("भुईमूग");
-            response.setLocalNameHi("मूंगफली");
-            response.setConfidenceScore(91.2);
-            response.setEstimatedModalPrice(5800.0);
-            response.setExpectedYieldPerAcre(12.0);
-            response.setEstimatedGrossRevenue(69600.0);
-            response.setDemandOutlook("HIGH");
-            response.setRiskLevel("LOW");
-            response.setReasoning("Warm summer conditions with assured drip irrigation maximize oil content and pod maturity.");
-            response.setAlternativeCrops(Arrays.asList("Chili", "Watermelon", "Moong"));
-        } else {
-            // Default Rabi (Winter)
-            response.setPrimaryCrop("Onion");
-            response.setLocalNameMr("कांदा");
-            response.setLocalNameHi("प्याज");
-            response.setConfidenceScore(92.8);
-            response.setEstimatedModalPrice(2400.0);
-            response.setExpectedYieldPerAcre(85.0);
-            response.setEstimatedGrossRevenue(204000.0);
-            response.setDemandOutlook("HIGH");
-            response.setRiskLevel("MEDIUM");
-            response.setReasoning("Favorable cold night temperatures and high projected wholesale market demand across Western Maharashtra APMCs.");
-            response.setAlternativeCrops(Arrays.asList("Wheat", "Gram (Chana)", "Garlic"));
+            if (top.getEstimatedGrossRevenueMin() != null && top.getEstimatedGrossRevenueMax() != null) {
+                response.setEstimatedGrossRevenue((double) Math.round((top.getEstimatedGrossRevenueMin() + top.getEstimatedGrossRevenueMax()) / 2.0));
+            }
+            response.setDemandOutlook(top.getDemandStatusCode() != null ? top.getDemandStatusCode() : "UNAVAILABLE");
+            response.setRiskLevel(Boolean.TRUE.equals(top.getUnfavorableMarket()) ? "HIGH" : (top.getSuitabilityScore() >= 80 ? "LOW" : "MEDIUM"));
+            response.setReasoning("Ranked by agronomic suitability (" + top.getSuitabilityScore() + "%) and historical AGMARKNET economics.");
+
+            List<String> alts = new ArrayList<>();
+            for (int i = 1; i < Math.min(4, recs.size()); i++) {
+                alts.add(recs.get(i).getCropName());
+            }
+            response.setAlternativeCrops(alts);
         }
 
         return response;
     }
 }
-

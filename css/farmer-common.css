@@ -938,3 +938,151 @@ a {
         padding: 14px 14px 28px;
     }
 }
+
+/* =========================================================
+   FARM PROFILE IMPACT & PARAMETERS USED SHARED WIDGET
+   Preserves existing card borders, green palette & typography
+========================================================= */
+.farm-impact-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 20px 22px;
+    border: 1px solid var(--ks-border);
+    box-shadow: 0 10px 24px rgba(17, 51, 35, 0.04);
+    margin-top: 22px;
+}
+
+.farm-impact-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.farm-impact-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ks-text-dark);
+}
+
+.farm-impact-title i {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--ks-green-light);
+    color: var(--ks-green-primary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.farm-impact-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ks-calc-stamp {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ks-text-muted);
+    background: #f2f8f4;
+    padding: 5px 10px;
+    border-radius: 999px;
+}
+
+.ks-params-btn {
+    border: 1px solid #cce6d5;
+    background: #f5fbf7;
+    color: var(--ks-green-dark);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--ks-transition);
+}
+
+.ks-params-btn:hover {
+    background: var(--ks-green-light);
+}
+
+.farm-impact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+}
+
+.farm-impact-item {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #f8fcf9;
+    border: 1px solid #e6f2ea;
+    font-size: 12.5px;
+    line-height: 1.45;
+    color: #294b3b;
+}
+
+.farm-impact-item.impact-positive {
+    border-left: 4px solid #16a34a;
+}
+
+.farm-impact-item.impact-limiting {
+    border-left: 4px solid #dc2626;
+    background: #fff9f9;
+}
+
+.farm-impact-item.impact-caution {
+    border-left: 4px solid #d97706;
+    background: #fffdf7;
+}
+
+.farm-impact-item.impact-info {
+    border-left: 4px solid #0284c7;
+}
+
+.farm-params-panel {
+    margin-top: 14px;
+    padding: 14px;
+    border-radius: 14px;
+    background: #f6fbf8;
+    border: 1px dashed #c7e2d1;
+    display: block;
+}
+
+.farm-params-panel.show {
+    display: block;
+}
+
+.farm-params-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.farm-param-pill {
+    font-size: 11.5px;
+    background: #ffffff;
+    border: 1px solid #dcebe2;
+    border-radius: 999px;
+    padding: 5px 11px;
+    color: var(--ks-text-dark);
+}
+
+.ks-change-banner {
+    margin-top: 14px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    background: #e9faef;
+    border: 1px solid #9fe0b6;
+    color: #135d36;
+    font-size: 12.5px;
+    font-weight: 600;
+}

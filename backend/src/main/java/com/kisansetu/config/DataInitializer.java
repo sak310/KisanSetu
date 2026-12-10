@@ -3,6 +3,7 @@ package com.kisansetu.config;
 import com.kisansetu.entity.*;
 import com.kisansetu.repository.*;
 import com.kisansetu.service.AgmarknetCsvImportService;
+import com.kisansetu.service.HistoricalDataWarehouseService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,8 +47,10 @@ public class DataInitializer implements CommandLineRunner {
     @Autowired
     private AgmarknetCsvImportService agmarknetCsvImportService;
 
+    @Autowired
+    private HistoricalDataWarehouseService historicalDataWarehouseService;
+
     @Override
-    @Transactional
     public void run(String... args) throws Exception {
         log.info("Initializing KisanSetu baseline seed data...");
 
@@ -73,6 +76,8 @@ public class DataInitializer implements CommandLineRunner {
             User savedUser = userRepository.save(user);
 
             Farmer farmer = new Farmer(savedUser, "Pune", "Haveli", "Manchar");
+            farmer.setState("Maharashtra");
+            farmer.setPreferredLanguage("en");
             farmer.setAge(42);
             farmer.setProfilePhotoUrl(null);
             Farmer savedFarmer = farmerRepository.save(farmer);
@@ -80,13 +85,31 @@ public class DataInitializer implements CommandLineRunner {
             Farm farm = new Farm();
             farm.setFarmer(savedFarmer);
             farm.setFarmName("Patil Krishi Farm");
+            farm.setLandUnit("ACRE");
             farm.setTotalArea(5.0);
             farm.setCultivatedArea(4.5);
+            farm.setIrrigatedArea(3.5);
+            farm.setRainfedArea(1.5);
             farm.setOwnershipType("Owned");
             farm.setLandType("Agricultural Land");
-            farm.setSoilType("Medium Black Soil");
-            farm.setIrrigationType("Drip System");
+            farm.setSoilType("Black");
+            farm.setSoilFertility("Medium");
+            farm.setSoilPh(7.2);
+            farm.setLandSlope("Flat");
+            farm.setIrrigationType("Drip");
+            farm.setWaterAvailability("Medium");
             farm.setWaterSource("Open Well");
+            farm.setIrrigationCycles("Every 2 Days");
+            farm.setCurrentCrops("Onion");
+            farm.setPreviousCrops("Soybean, Wheat");
+            farm.setPreferredCrops("Onion, Soybean, Tomato");
+            farm.setFarmingExperienceYears(12);
+            farm.setFarmingMethod("Modern");
+            farm.setSowingSeason("Rabi");
+            farm.setExpectedSowingDate(LocalDate.now());
+            farm.setFertilizerAvailability("Available");
+            farm.setOrganicManureAvailable(true);
+            farm.setMachineryAccess("Tractor, Sprayer");
             farm.setTractorAvailable(true);
             farm.setDripAvailable(true);
             farm.setStorageAvailable(false);
@@ -222,12 +245,41 @@ public class DataInitializer implements CommandLineRunner {
             s4.setIsActive(true);
             list.add(s4);
 
+            Scheme s5 = new Scheme();
+            s5.setTitle("Soil Health Card Scheme");
+            s5.setTitleMr("मृदा आरोग्य पत्रिका योजना");
+            s5.setTitleHi("मृदा स्वास्थ्य कार्ड योजना");
+            s5.setCategory("soil");
+            s5.setShortDescription("Soil nutrient status testing and crop-wise fertilizer recommendations for farmers.");
+            s5.setFullDescription("Soil Health Card Scheme provides farmers with periodic soil nutrient reports (N, P, K, micronutrients) and dosage advisories to improve soil fertility and crop productivity.");
+            s5.setEligibility("All landholding farmers across India.");
+            s5.setBenefits("Free soil health testing and balanced nutrient recommendations every 2-3 years.");
+            s5.setApplicationLink("https://soilhealth.dac.gov.in");
+            s5.setImageUrl("assets/images/soil-health.png");
+            s5.setIsActive(true);
+            list.add(s5);
+
+            Scheme s6 = new Scheme();
+            s6.setTitle("Quality Seed Support Scheme (Seednet India)");
+            s6.setTitleMr("गुणवत्तापूर्ण बियाणे सहाय्य योजना (सीडनेट)");
+            s6.setTitleHi("गुणवत्ता बीज सहायता योजना (सीडनेट इंडिया)");
+            s6.setCategory("financial");
+            s6.setShortDescription("Certified quality seeds, notified crop varieties, and seed testing/minikit support.");
+            s6.setFullDescription("Department of Agriculture & Farmers Welfare Seednet India portal connects farmers with certified seed varieties, seed certification agencies, and subsidized seed distribution programs.");
+            s6.setEligibility("Registered farmers and seed producers across notified states.");
+            s6.setBenefits("Certified high-yielding seed access, varietal guidance, and quality testing support.");
+            s6.setApplicationLink("https://seednet.gov.in");
+            s6.setImageUrl("assets/images/seeds.png");
+            s6.setIsActive(true);
+            list.add(s6);
+
             schemeRepository.saveAll(list);
         }
     }
 
     private void initMarketPrices() {
         agmarknetCsvImportService.importBundledDatasetIfNeeded();
+        historicalDataWarehouseService.initializeWarehouseOnStartup();
     }
 }
 

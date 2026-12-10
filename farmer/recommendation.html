@@ -858,20 +858,28 @@
 
                     <select id="soilType">
 
-                    <option value="Black Soil" data-i18n="soilBlack">
+                    <option value="Black" data-i18n="soilBlack">
                         Black Soil
                     </option>
 
-                    <option value="Red Soil" data-i18n="soilRed">
+                    <option value="Red" data-i18n="soilRed">
                         Red Soil
                     </option>
 
-                    <option value="Alluvial Soil" data-i18n="soilAlluvial">
+                    <option value="Alluvial" data-i18n="soilAlluvial">
                         Alluvial Soil
                     </option>
 
-                    <option value="Laterite Soil" data-i18n="soilLaterite">
-                        Laterite Soil
+                    <option value="Sandy" data-i18n="soilSandy">
+                        Sandy Soil
+                    </option>
+
+                    <option value="Clay" data-i18n="soilClay">
+                        Clay Soil
+                    </option>
+
+                    <option value="Unknown" data-i18n="dontKnowOption">
+                        Don't Know
                     </option>
 
                 </select>
@@ -936,15 +944,15 @@
 
                     <select id="season">
 
-                    <option value="Kharif (Jun - Oct)" data-i18n="recKharifOpt">
+                    <option value="Kharif" data-i18n="recKharifOpt">
                         Kharif (Jun - Oct)
                     </option>
 
-                    <option value="Rabi (Oct - Mar)" data-i18n="recRabiOpt">
+                    <option value="Rabi" data-i18n="recRabiOpt">
                         Rabi (Oct - Mar)
                     </option>
 
-                    <option value="Zaid (Mar - Jun)" data-i18n="recZaidOpt">
+                    <option value="Zaid" data-i18n="recZaidOpt">
                         Zaid (Mar - Jun)
                     </option>
 
@@ -983,6 +991,39 @@
 
                     <option value="20+ Acres" data-i18n="size20plus">
                         20+ Acres
+                    </option>
+
+                </select>
+
+                </div>
+
+
+
+                <!-- WATER AVAILABILITY -->
+
+                <div class="field">
+
+                    <label>
+
+                    <i class="bi bi-droplet-fill"></i>
+
+                    <span data-i18n="waterAvailability">Water Availability</span>
+
+                </label>
+
+
+                    <select id="waterAvailability">
+
+                    <option value="Low" data-i18n="lowLabel">
+                        Low
+                    </option>
+
+                    <option value="Medium" selected data-i18n="medium">
+                        Medium
+                    </option>
+
+                    <option value="High" data-i18n="high">
+                        High
                     </option>
 
                 </select>
@@ -1032,212 +1073,8 @@
 
 
 
-                <div class="crop-cards">
-
-
-                    <!-- SOYBEAN -->
-
-                    <div class="crop-card best">
-
-                        <span class="match" data-i18n="bestMatch">
-                        Best Match
-                    </span>
-
-
-                        <div class="crop-image">
-
-                            <img src="../assets/images/Soyabin.png" alt="Soybean">
-
-                        </div>
-
-
-                        <h3 data-i18n="soybean">
-                            Soybean
-                        </h3>
-
-
-                        <div class="suitability">
-
-                            <span data-i18n="suitabilityLabel">Suitability</span>
-
-                            <strong>
-                            92%
-                        </strong>
-
-                        </div>
-
-
-                        <div class="progress">
-
-                            <div class="progress-bar" style="width:92%"></div>
-
-                        </div>
-
-
-                        <div class="crop-info">
-
-                            <div>
-
-                                <i class="bi bi-bar-chart-fill"></i> <span data-i18n="expectedYieldLabel">Expected Yield</span>
-
-                                <strong data-i18n="yield18to22">
-                                18 - 22 q/acre
-                            </strong>
-
-                            </div>
-
-
-                            <div>
-
-                                <i class="bi bi-currency-rupee"></i> <span data-i18n="marketPrice">Market Price</span>
-
-                                <strong>
-                                ₹4,000 - 5,200/q
-                            </strong>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- COTTON -->
-
-                    <div class="crop-card">
-
-                        <span class="match blue" data-i18n="goodMatch">
-                        Good Match
-                    </span>
-
-
-                        <div class="crop-image">
-
-                            <img src="../assets/images/Cotton.png" alt="Cotton">
-
-                        </div>
-
-
-                        <h3 data-i18n="cotton">
-                            Cotton
-                        </h3>
-
-
-                        <div class="suitability">
-
-                            <span data-i18n="suitabilityLabel">Suitability</span>
-
-                            <strong>
-                            78%
-                        </strong>
-
-                        </div>
-
-
-                        <div class="progress">
-
-                            <div class="progress-bar blue" style="width:78%"></div>
-
-                        </div>
-
-
-                        <div class="crop-info">
-
-                            <div>
-
-                                <i class="bi bi-bar-chart-fill"></i> <span data-i18n="expectedYieldLabel">Expected Yield</span>
-
-                                <strong data-i18n="yield12to15">
-                                12 - 15 q/acre
-                            </strong>
-
-                            </div>
-
-
-                            <div>
-
-                                <i class="bi bi-currency-rupee"></i> <span data-i18n="marketPrice">Market Price</span>
-
-                                <strong>
-                                ₹6,000 - 7,500/q
-                            </strong>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- TURMERIC -->
-
-                    <div class="crop-card">
-
-                        <span class="match yellow" data-i18n="goodMatch">
-                        Good Match
-                    </span>
-
-
-                        <div class="crop-image">
-
-                            <img src="../assets/images/turmeric.png" alt="Turmeric">
-
-                        </div>
-
-
-                        <h3 data-i18n="turmeric">
-                            Turmeric
-                        </h3>
-
-
-                        <div class="suitability">
-
-                            <span data-i18n="suitabilityLabel">Suitability</span>
-
-                            <strong>
-                            71%
-                        </strong>
-
-                        </div>
-
-
-                        <div class="progress">
-
-                            <div class="progress-bar yellow" style="width:71%"></div>
-
-                        </div>
-
-
-                        <div class="crop-info">
-
-                            <div>
-
-                                <i class="bi bi-bar-chart-fill"></i> <span data-i18n="expectedYieldLabel">Expected Yield</span>
-
-                                <strong data-i18n="yield15to20">
-                                15 - 20 q/acre
-                            </strong>
-
-                            </div>
-
-
-                            <div>
-
-                                <i class="bi bi-currency-rupee"></i> <span data-i18n="marketPrice">Market Price</span>
-
-                                <strong>
-                                ₹7,000 - 9,000/q
-                            </strong>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-
+                <div class="crop-cards" id="recCropCards">
+                    <div style="grid-column:1/-1;padding:20px;text-align:center;color:#4f6b5d;" data-i18n="loadingDataLabel">Calculating crop suitability from saved farm details and AGMARKNET data...</div>
                 </div>
 
             </section>
@@ -1257,164 +1094,296 @@
 
                 </div>
 
-
-
-                <div class="insight-item">
-
-                    <div class="insight-icon">
-
-                        <i class="bi bi-check-circle-fill"></i>
-
-                    </div>
-
-                    <p>
-
-                        <span data-i18n="recInsight1Part1">Your soil is suitable for</span>
-                        <strong data-i18n="recInsight1Part2">
-                        oilseeds and cash crops.
-                    </strong>
-
-                    </p>
-
-                </div>
-
-
-
-                <div class="insight-item">
-
-                    <div class="insight-icon">
-
-                        <i class="bi bi-droplet-fill"></i>
-
-                    </div>
-
-                    <p>
-
-                        <span data-i18n="recInsight2Part1">Kharif season is good for</span>
-                        <strong data-i18n="recInsight2Part2">
-                        soybean and cotton.
-                    </strong>
-
-                    </p>
-
-                </div>
-
-
-
-                <div class="insight-item">
-
-                    <div class="insight-icon">
-
-                        <i class="bi bi-bar-chart-fill"></i>
-
-                    </div>
-
-                    <p>
-
-                        <span data-i18n="recInsight3Part1">Expected market demand is</span>
-                        <strong data-i18n="recInsight3Part2">
-                        high for turmeric.
-                    </strong>
-
-                    </p>
-
-                </div>
-
-
-
-                <div class="insight-item">
-
-                    <div class="insight-icon">
-
-                        <i class="bi bi-leaf-fill"></i>
-
-                    </div>
-
-                    <p>
-
-                        <span data-i18n="recInsight4Part1">Consider crop rotation for</span>
-                        <strong data-i18n="recInsight4Part2">
-                        better soil health.
-                    </strong>
-
-                    </p>
-
-                </div>
-
+                <div id="recInsightsList"></div>
 
             </section>
 
 
         </div>
 
+        <div id="recFarmImpactContainer"></div>
+
 
     </main>
 
 
-
+    <script src="../js/api.js"></script>
+    <script src="../js/farmer-common.js"></script>
+    <script src="../js/language.js"></script>
     <script>
-        /* ==============================
-                                                               FARMER NAME
-                                                            ============================== */
+        const t = window.ksTranslate;
+        let savedFarmAreaAcres = null;
+        let lastRecData = null;
 
-        const farmerName =
-            localStorage.getItem("farmerName");
-
-
-        if (farmerName) {
-
-            document.getElementById(
-                "farmerName"
-            ).textContent = farmerName;
-
+        function locCrop(name) {
+            if (!name) return "--";
+            const k = name.trim().toLowerCase().replace("chilli", "chili");
+            return t(k, null, name.trim());
         }
 
+        function mapCompatLabel(code) {
+            if (code === "HIGH") return t("high", null, "High");
+            if (code === "MODERATE") return t("moderateLabel", null, "Moderate");
+            return t("lowLabel", null, "Low");
+        }
 
+        function parseLandRangeToAcres(val) {
+            if (!val) return 4.5;
+            if (val.includes("1 - 5")) return 3.5;
+            if (val.includes("5 - 10")) return 7.5;
+            if (val.includes("10 - 20")) return 15.0;
+            if (val.includes("20+")) return 24.0;
+            return parseFloat(val) || 4.5;
+        }
 
-        /* ==============================
-           PREDICT CROPS
-        ============================== */
+        function renderRecommendationResults(rec) {
+            if (!rec) return;
+            lastRecData = rec;
 
-        async function predictCrops() {
-            const soil = document.getElementById("soilType") ? document.getElementById("soilType").value : "Black Soil";
+            const cardsEl = document.getElementById("recCropCards");
+            const ranked = Array.isArray(rec.rankedCrops) ? rec.rankedCrops : [];
+
+            if (cardsEl) {
+                if (ranked.length === 0) {
+                    cardsEl.innerHTML = `<div style="grid-column:1/-1;padding:18px;text-align:center;color:#647a6e;">${t("noRecommendationsMsg", null, "No recommendation results available.")}</div>`;
+                } else {
+                    const topSlice = ranked.slice(0, 6);
+                    cardsEl.innerHTML = topSlice.map(function(c, idx) {
+                        const isBest = idx === 0 && c.suitabilityScore >= 55;
+                        const statusCls = c.suitabilityScore >= 75 ? "" : (c.suitabilityScore >= 55 ? "blue" : "yellow");
+                        const barCls = c.suitabilityScore >= 75 ? "" : (c.suitabilityScore >= 55 ? "blue" : "yellow");
+                        const suitBadge = t("suitability_" + c.suitabilityStatus, null, c.suitabilityStatus);
+
+                        const priceText = c.priceDataAvailable && c.expectedPriceLow != null
+                            ? (window.ksFormatRupee(c.expectedPriceLow) + " – " + window.ksFormatRupee(c.expectedPriceHigh) + t("perQuintal", null, "/q"))
+                            : t("insufficientDataLabel", null, "Unavailable");
+
+                        const revText = c.priceDataAvailable && c.estimatedGrossRevenueMin != null
+                            ? (window.ksFormatRupee(c.estimatedGrossRevenueMin) + " – " + window.ksFormatRupee(c.estimatedGrossRevenueMax))
+                            : "--";
+
+                        const profitText = c.priceDataAvailable && c.estimatedNetProfitMin != null
+                            ? (window.ksFormatRupee(c.estimatedNetProfitMin) + " – " + window.ksFormatRupee(c.estimatedNetProfitMax))
+                            : "--";
+
+                        const harvestLabel = c.expectedHarvestMonth
+                            ? (t("month" + c.expectedHarvestMonth, null, "Month " + c.expectedHarvestMonth) + " (" + c.cultivationDurationDays + "d)")
+                            : (c.cultivationDurationDays + "d");
+
+                        return `
+                        <div class="crop-card ${isBest ? 'best' : ''}">
+                            <span class="match ${statusCls}">${suitBadge}</span>
+                            <div class="crop-image">
+                                <img src="${window.ksCropImagePath(c.imageFile)}" alt="${c.cropName}">
+                            </div>
+                            <h3>${locCrop(c.cropName)}</h3>
+                            <div class="suitability">
+                                <span>${t("suitabilityLabel", null, "Suitability")}</span>
+                                <strong>${Math.round(c.suitabilityScore)}%</strong>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar ${barCls}" style="width:${Math.min(100, Math.round(c.suitabilityScore))}%"></div>
+                            </div>
+                            <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin:8px 0;font-size:10px;">
+                                <span style="background:#eef8f1;color:#146b3b;padding:3px 7px;border-radius:999px;">${t("soilShort", null, "Soil")}: ${mapCompatLabel(c.soilCompatibility)}</span>
+                                <span style="background:#eff6ff;color:#1d4ed8;padding:3px 7px;border-radius:999px;">${t("waterShort", null, "Water")}: ${mapCompatLabel(c.waterCompatibility)}</span>
+                                <span style="background:#fefce8;color:#a16207;padding:3px 7px;border-radius:999px;">${t("climateShort", null, "Climate")}: ${mapCompatLabel(c.climateCompatibility)}</span>
+                            </div>
+                            <div class="crop-info">
+                                <div>
+                                    <i class="bi bi-bar-chart-fill"></i> <span>${t("expectedYieldLabel", null, "Expected Yield")}</span>
+                                    <strong>${c.expectedYieldPerAcreMin}–${c.expectedYieldPerAcreMax} q/ac (${c.expectedTotalYieldMin}–${c.expectedTotalYieldMax} q)</strong>
+                                </div>
+                                <div>
+                                    <i class="bi bi-cash"></i> <span>${t("estCostLabel", null, "Est. Cost")}</span>
+                                    <strong>${window.ksFormatRupee(c.estimatedTotalCost)}</strong>
+                                </div>
+                                <div>
+                                    <i class="bi bi-calendar-check"></i> <span>${t("expectedHarvest", null, "Harvest")}</span>
+                                    <strong>${harvestLabel}</strong>
+                                </div>
+                                <div>
+                                    <i class="bi bi-currency-rupee"></i> <span>${t("marketPrice", null, "Market Price")}</span>
+                                    <strong>${priceText}</strong>
+                                </div>
+                                <div>
+                                    <i class="bi bi-wallet2"></i> <span>${t("grossRevenueLabel", null, "Gross Revenue")}</span>
+                                    <strong>${revText}</strong>
+                                </div>
+                                <div>
+                                    <i class="bi bi-graph-up"></i> <span>${t("expectedNetProfitLabel", null, "Est. Net Profit")}</span>
+                                    <strong style="color:${(c.estimatedNetProfitMid || 0) >= 0 ? '#079150' : '#dc2626'}">${profitText}</strong>
+                                </div>
+                                <div>
+                                    <i class="bi bi-bar-chart-line"></i> <span>${t("districtYieldHistoryLabel", null, "District DES Yield")}</span>
+                                    <strong>${c.historicalDistrictAvgYieldKgHa != null ? (Math.round(c.historicalDistrictAvgYieldKgHa) + " kg/ha (" + (c.historicalProductionYear || "DES") + ")") : t("notReportedDes", null, "Not reported in DES record")}</strong>
+                                </div>
+                            </div>
+                        </div>`;
+                    }).join("");
+                }
+            }
+
+            const insightsEl = document.getElementById("recInsightsList");
+            if (insightsEl) {
+                const top = ranked[0];
+                const items = [];
+                if (top) {
+                    items.push({
+                        icon: "bi-check-circle-fill",
+                        text: `${locCrop(top.cropName)}: ${t("suitabilityLabel", null, "Suitability")} ${Math.round(top.suitabilityScore)}% (${t("soilShort", null, "Soil")}: ${mapCompatLabel(top.soilCompatibility)}, ${t("waterShort", null, "Water")}: ${mapCompatLabel(top.waterCompatibility)}).`
+                    });
+                }
+                if (rec.weather && rec.weather.liveAvailable) {
+                    items.push({
+                        icon: "bi-cloud-sun-fill",
+                        text: t("impactWeatherLive", { district: rec.weather.district, temp: rec.weather.temperatureC, humidity: rec.weather.humidityPct })
+                    });
+                }
+                if (rec.missingDataNotices && rec.missingDataNotices.length > 0) {
+                    const labels = rec.missingDataNotices.map(function(code) { return t("missingNotice_" + code, null, code); }).join("; ");
+                    items.push({
+                        icon: "bi-exclamation-triangle-fill",
+                        text: t("missingInfoImprovePrefix", null, "Optional details that refine accuracy") + ": " + labels
+                    });
+                }
+                const unsuitableNote = ranked.find(r => r.suitabilityScore < 52);
+                if (unsuitableNote) {
+                    items.push({
+                        icon: "bi-shield-check",
+                        text: t("unsuitableFilteredMsg", { crop: locCrop(unsuitableNote.cropName) }, `${locCrop(unsuitableNote.cropName)} is ranked lower due to soil/water suitability constraints regardless of market price.`)
+                    });
+                }
+                insightsEl.innerHTML = items.map(function(it) {
+                    return `<div class="insight-item"><div class="insight-icon"><i class="bi ${it.icon}"></i></div><p>${it.text}</p></div>`;
+                }).join("");
+            }
+
+            if (window.renderFarmProfileImpactSection) {
+                window.renderFarmProfileImpactSection("recFarmImpactContainer", {
+                    calculatedAt: rec.calculatedAt,
+                    farmProfileImpacts: rec.farmProfileImpacts,
+                    parametersUsed: rec.parametersUsed
+                });
+            }
+        }
+
+        function prefillFromFarm(farm) {
+            if (!farm || farm.offlineOrError) return;
+            const soilSel = document.getElementById("soilType");
+            if (soilSel && farm.soilType) {
+                const sl = farm.soilType.toLowerCase();
+                for (let i = 0; i < soilSel.options.length; i++) {
+                    if (sl.includes(soilSel.options[i].value.toLowerCase())) {
+                        soilSel.value = soilSel.options[i].value;
+                        break;
+                    }
+                }
+            }
+            const locSel = document.getElementById("location");
+            if (locSel && farm.district) {
+                for (let i = 0; i < locSel.options.length; i++) {
+                    if (locSel.options[i].value.toLowerCase().includes(farm.district.toLowerCase())) {
+                        locSel.value = locSel.options[i].value;
+                        break;
+                    }
+                }
+            }
+            const seaSel = document.getElementById("season");
+            if (seaSel && farm.sowingSeason) {
+                for (let i = 0; i < seaSel.options.length; i++) {
+                    if (farm.sowingSeason.toLowerCase().includes(seaSel.options[i].value.toLowerCase())) {
+                        seaSel.value = seaSel.options[i].value;
+                        break;
+                    }
+                }
+            }
+            const watSel = document.getElementById("waterAvailability");
+            if (watSel && farm.waterAvailability) {
+                for (let i = 0; i < watSel.options.length; i++) {
+                    if (watSel.options[i].value.toLowerCase() === farm.waterAvailability.toLowerCase()) {
+                        watSel.value = watSel.options[i].value;
+                        break;
+                    }
+                }
+            }
+            const areaAcres = farm.cultivatedAreaAcres || farm.totalAreaAcres || farm.cultivatedArea || farm.totalArea;
+            if (areaAcres) {
+                savedFarmAreaAcres = areaAcres;
+                const sizeSel = document.getElementById("farmSize");
+                if (sizeSel) {
+                    if (areaAcres <= 5) sizeSel.value = "1 - 5 Acres";
+                    else if (areaAcres <= 10) sizeSel.value = "5 - 10 Acres";
+                    else if (areaAcres <= 20) sizeSel.value = "10 - 20 Acres";
+                    else sizeSel.value = "20+ Acres";
+                }
+            }
+        }
+
+        async function loadSavedFarmAndRecommend() {
+            const farmerName = localStorage.getItem("farmerName");
+            if (farmerName && document.getElementById("farmerName")) {
+                document.getElementById("farmerName").textContent = farmerName;
+            }
+            if (window.KisanSetuAPI && window.KisanSetuAPI.farm) {
+                try {
+                    const bundle = await window.KisanSetuAPI.farm.getPredictions();
+                    if (bundle && bundle.farmProfile) {
+                        prefillFromFarm(bundle.farmProfile);
+                        renderRecommendationResults({
+                            rankedCrops: bundle.recommendations,
+                            calculatedAt: bundle.calculatedAt,
+                            farmProfileImpacts: bundle.farmProfileImpacts,
+                            parametersUsed: bundle.parametersUsed,
+                            missingDataNotices: bundle.missingDataNotices,
+                            weather: bundle.weather
+                        });
+                        return;
+                    }
+                } catch (e) { /* Fall back to direct /recommendation query */ }
+            }
+            await predictCrops(false);
+        }
+
+        async function predictCrops(userTriggered = true) {
+            const soil = document.getElementById("soilType") ? document.getElementById("soilType").value : "Black";
             const location = document.getElementById("location") ? document.getElementById("location").value : "Pune, Maharashtra";
             const season = document.getElementById("season") ? document.getElementById("season").value : "Rabi";
-            const farmSize = document.getElementById("farmSize") ? document.getElementById("farmSize").value : "5 Acres";
+            const farmSizeVal = document.getElementById("farmSize") ? document.getElementById("farmSize").value : "1 - 5 Acres";
+            const water = document.getElementById("waterAvailability") ? document.getElementById("waterAvailability").value : "Medium";
+            const areaAcres = (userTriggered || !savedFarmAreaAcres) ? parseLandRangeToAcres(farmSizeVal) : savedFarmAreaAcres;
 
             if (window.KisanSetuAPI && window.KisanSetuAPI.recommendation) {
                 try {
                     const rec = await window.KisanSetuAPI.recommendation.getRecommendation({
                         soilType: soil,
-                        district: location.split(",")[0],
+                        district: location.split(",")[0].trim(),
                         season: season,
-                        landArea: parseFloat(farmSize) || 5.0
+                        landArea: areaAcres,
+                        waterAvailability: water
                     });
-                    if (rec && rec.primaryCrop) {
-                        const titleLbl = typeof getTranslation === "function" ? getTranslation("cropRecommendation", "Crop Recommendation") : "Crop Recommendation";
-                        const modalLbl = typeof getTranslation === "function" ? getTranslation("modalPrice", "Modal Price") : "Modal Price";
-                        const perQ = typeof getTranslation === "function" ? getTranslation("perQuintal", "/Quintal") : "/Quintal";
-                        const cropLocalized = typeof getTranslation === "function" ? getTranslation(rec.primaryCrop.toLowerCase(), rec.primaryCrop) : rec.primaryCrop;
-                        alert(titleLbl + ":\n\n" + cropLocalized +
-                              " (" + rec.confidenceScore + "%)\n" +
-                              modalLbl + ": ₹" + rec.estimatedModalPrice + perQ);
-                        return;
+                    renderRecommendationResults(rec);
+                } catch (e) {
+                    const cardsEl = document.getElementById("recCropCards");
+                    if (cardsEl) {
+                        cardsEl.innerHTML = `<div style="grid-column:1/-1;padding:18px;text-align:center;color:#b91c1c;">${t("marketBackendOffline", null, "Unable to connect to KisanSetu backend on http://localhost:8080.")}</div>`;
                     }
-                } catch(e) {
-                    console.warn(e);
                 }
             }
-
-            alert(
-                (typeof getTranslation === "function" ? getTranslation("cropRecommendation", "Crop Recommendation") : "Crop recommendation") +
-                ": " + soil + " | " + location + " | " + season
-            );
         }
+
+        window.addEventListener("kisansetu-language-changed", function() {
+            if (lastRecData) renderRecommendationResults(lastRecData);
+        });
+
+        window.addEventListener("kisansetu-farm-updated", function() {
+            loadSavedFarmAndRecommend();
+        });
+
+        document.addEventListener("DOMContentLoaded", function() {
+            loadSavedFarmAndRecommend();
+        });
     </script>
-    <script src="../js/api.js"></script>
-    <script src="../js/farmer-common.js"></script>
-    <script src="../js/language.js"></script>
-
-
 </body>
 
 </html>

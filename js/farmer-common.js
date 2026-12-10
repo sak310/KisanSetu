@@ -212,3 +212,115 @@ document.addEventListener("DOMContentLoaded", function() {
         }
     });
 });
+
+// =========================================================
+// SHARED FARM IMPACT & PARAMETERS RENDERING HELPERS
+// =========================================================
+window.ksTranslate = function(key, params, fallback) {
+    if (typeof window.getTranslation === "function") {
+        const val = window.getTranslation(key, params);
+        if (val && val !== key) return val;
+    }
+    return fallback !== undefined ? fallback : key;
+};
+
+window.ksCropImagePath = function(imageFileOrCrop) {
+    const val = (imageFileOrCrop || "").trim();
+    if (!val) return "../assets/images/onion.png";
+    if (/\.(png|jpg|jpeg|webp)$/i.test(val)) {
+        return "../assets/images/" + val;
+    }
+    const map = {
+        onion: "onion.png",
+        tomato: "tomato.png",
+        wheat: "wheat.png",
+        soybean: "soybean.png",
+        chili: "chili.png",
+        chilli: "chili.png",
+        turmeric: "turmeric.png",
+        cotton: "Cotton.png"
+    };
+    return "../assets/images/" + (map[val.toLowerCase()] || "seeds.png");
+};
+
+window.ksFormatRupee = function(val) {
+    if (val === null || val === undefined || isNaN(val)) return "--";
+    return "₹" + Math.round(Number(val)).toLocaleString("en-IN");
+};
+
+window.renderFarmProfileImpactSection = function(containerOrId, bundle) {
+    const container = typeof containerOrId === "string"
+        ? document.getElementById(containerOrId)
+        : containerOrId;
+    if (!container || !bundle) return;
+
+    const t = window.ksTranslate;
+    const impacts = Array.isArray(bundle.farmProfileImpacts) ? bundle.farmProfileImpacts : [];
+    const params = bundle.parametersUsed || {};
+    const calcTime = bundle.calculatedAt ? new Date(bundle.calculatedAt).toLocaleString() : new Date().toLocaleString();
+
+    const cropLocal = function(name) {
+        const key = (name || "Onion").toLowerCase().replace("chilli", "chili");
+        return t(key, null, name || "Onion");
+    };
+
+    const cardsHtml = impacts.map(function(imp) {
+        const st = (imp.statusCode || "INFO").toLowerCase();
+        const cls = st === "positive" ? "impact-positive" : (st === "limiting" ? "impact-limiting" : (st === "caution" ? "impact-caution" : "impact-info"));
+        const p = Object.assign({}, imp.params || {});
+        if (p.crop) p.crop = cropLocal(p.crop);
+        if (p.harvestMonth) p.harvestMonthName = t("month" + p.harvestMonth, null, "Month " + p.harvestMonth);
+        const text = t(imp.messageCode, p, (imp.parameterKey || "") + ": " + JSON.stringify(p));
+        return `<div class="farm-impact-item ${cls}">${text}</div>`;
+    }).join("");
+
+    const np = t("notProvidedShort", null, "Not provided");
+    const soilLabel = params.soilType === "Unknown" ? t("dontKnowOption", null, "Don't Know") : (params.soilType || np);
+    const fertLabel = params.soilFertility === "Unknown" ? t("dontKnowOption", null, "Don't Know") : (params.soilFertility || np);
+    const paramPills = [
+        [t("district", null, "District"), params.district || np],
+        [t("taluka", null, "Taluka"), params.taluka || np],
+        [t("soilType", null, "Soil Type"), soilLabel],
+        [t("soilFertilityLabel", null, "Fertility"), fertLabel],
+        [t("irrigationType", null, "Irrigation"), params.irrigationType || np],
+        [t("waterAvailability", null, "Water"), params.waterAvailability || np],
+        [t("cultivatedArea", null, "Cultivable Area"), (params.cultivatedAreaAcres != null ? params.cultivatedAreaAcres : "--") + " " + t("acresUnit", null, "Acres")],
+        [t("sowingSeasonLabel", null, "Season"), params.sowingSeason || np],
+        [t("sowingDate", null, "Sowing Date"), params.expectedSowingDate || np],
+        [t("farmingMethodLabel", null, "Method"), params.farmingMethod || np],
+        [t("currentCrop", null, "Active Crop"), params.activeCrop || np],
+        [t("previousCrops", null, "Previous Crops"), params.previousCrops || np],
+        [t("preferredCropsLabel", null, "Preferred Crops"), params.preferredCrops || np]
+    ].map(function(pair) {
+        return `<span class="farm-param-pill"><strong>${pair[0]}:</strong> ${pair[1]}</span>`;
+    }).join("");
+
+    const baseId = typeof containerOrId === "string" ? containerOrId : (container.id || "ksFarmImpact");
+    const panelId = baseId + "_paramsPanel";
+    const changedBanner = (bundle.changedParameters && bundle.changedParameters.length > 0)
+        ? `<div class="ks-change-banner"><i class="bi bi-arrow-repeat"></i> ${t("recalcChangedPrefix", null, "Recalculated after updating")}: ${bundle.changedParameters.join(", ")}</div>`
+        : "";
+
+    container.innerHTML = `
+        <div class="farm-impact-card">
+            <div class="farm-impact-header">
+                <div class="farm-impact-title">
+                    <i class="bi bi-sliders2-vertical"></i>
+                    <span>${t("farmProfileImpactTitle", null, "Farm Profile Impact")}</span>
+                </div>
+                <div class="farm-impact-actions">
+                    <span class="ks-calc-stamp">${t("lastCalculatedLabel", null, "Calculated")}: ${calcTime}</span>
+                    <button type="button" class="ks-params-btn" onclick="document.getElementById('${panelId}').classList.toggle('show')">
+                        <i class="bi bi-eye"></i> ${t("viewParamsUsedBtn", null, "View Parameters Used")}
+                    </button>
+                </div>
+            </div>
+            <div class="farm-impact-grid">${cardsHtml}</div>
+            ${changedBanner}
+            <div class="farm-params-panel" id="${panelId}">
+                <div style="font-size:12px;font-weight:700;margin-bottom:8px;color:#173b2b;">${t("paramsUsedHeading", null, "Saved Farm Parameters Applied in Calculations")}:</div>
+                <div class="farm-params-pills">${paramPills}</div>
+            </div>
+        </div>
+    `;
+};

@@ -1437,6 +1437,13 @@
                             Satara, Maharashtra
                         </option>
 
+                        <option value="Sangli">Sangli, Maharashtra</option>
+                        <option value="Kolhapur">Kolhapur, Maharashtra</option>
+                        <option value="Latur">Latur, Maharashtra</option>
+                        <option value="Nagpur">Nagpur, Maharashtra</option>
+                        <option value="Jalgaon">Jalgaon, Maharashtra</option>
+                        <option value="Aurangabad">Aurangabad, Maharashtra</option>
+
                     </select>
 
                 </div>
@@ -1743,6 +1750,12 @@
 
         </section>
 
+        <!-- FARM-SPECIFIC HARVEST ECONOMICS & ALTERNATIVE CROPS -->
+        <section class="understand-market-card" id="harvestEconomicsSection" style="margin-top:20px;"></section>
+
+        <!-- TRANSPARENT FARM PARAMETERS IMPACT -->
+        <div id="predictionFarmImpactContainer"></div>
+
 
 
         <!-- =================================================
@@ -2005,6 +2018,8 @@
 
         let activeCropName = "Onion";
         let latestMarketAnalysis = null;
+        let savedFarmBundle = null;
+        let savedSowingDate = null;
         let marketRequestSeq = 0;
 
         function t(key, params) {
@@ -2040,7 +2055,7 @@
         function updateHeaderLabels(analysis) {
             const districtSelect = document.getElementById("locationSelect");
             const district = districtSelect ? districtSelect.value : "Pune";
-            const locText = t(districtLocKeyMap[district] || "locPuneMh");
+            const locText = districtLocKeyMap[district] ? t(districtLocKeyMap[district]) : (district + ", " + t("maharashtraState"));
 
             const locEl1 = document.getElementById("resultDistrictLabel");
             const locEl2 = document.getElementById("resultLocationText");
@@ -2049,7 +2064,7 @@
                 ? (analysis.marketName + (analysis.currentPriceDate ? " (" + t("reportingDateLabel") + ": " + formatIsoDate(analysis.currentPriceDate) + ")" : ""))
                 : locText;
             const badgeLocText = (analysis && analysis.marketDistrict)
-                ? (t(districtLocKeyMap[analysis.marketDistrict] || "locPuneMh"))
+                ? (districtLocKeyMap[analysis.marketDistrict] ? t(districtLocKeyMap[analysis.marketDistrict]) : (analysis.marketDistrict + ", " + t("maharashtraState")))
                 : locText;
 
             if (locEl1) locEl1.textContent = actualMarketText;
@@ -2393,7 +2408,7 @@
             const hasCurrentPrice = Boolean(analysis && analysis.currentPrice != null && analysis.currentPrice > 0);
             const hasTwoMonth = Boolean(analysis && analysis.twoMonthAverage != null && analysis.twoMonthAverage > 0 && analysis.priceStatusCode && analysis.priceStatusCode !== "UNAVAILABLE");
             const hasTrend = Boolean(analysis && analysis.recentTrendCode && analysis.recentTrendCode !== "UNAVAILABLE" && analysis.previousMonthAverage != null);
-            const hasDemand = Boolean(analysis && analysis.demandStatusCode && analysis.demandStatusCode !== "UNAVAILABLE");
+            const hasDemand = Boolean(analysis && analysis.demandStatusCode && analysis.demandStatusCode !== "UNAVAILABLE" && analysis.demandStatusCode !== "INSUFFICIENT_DATA");
 
             // 1. Price Status Badge
             let priceBadgeKey = "statusDataUnavailable";
@@ -2415,24 +2430,24 @@
                 priceBadgeEl.textContent = t(priceBadgeKey);
             }
 
-            // 2. Demand Status Badge (strictly real arrivals/demand only)
-            let demandBadgeKey = "demandUnavailable";
+            // 2. Estimated Demand (Price-Based) Status Badge (shared StatisticalForecastService calculation)
+            let demandBadgeKey = "insufficientDataLabel";
             let demandBadgeCls = "um-pill-muted";
             if (hasDemand) {
                 if (analysis.demandStatusCode === "HIGH") {
-                    demandBadgeKey = "demandHigh";
+                    demandBadgeKey = "demandStatus_HIGH";
                     demandBadgeCls = "um-pill-up";
                 } else if (analysis.demandStatusCode === "MODERATE") {
-                    demandBadgeKey = "demandModerate";
+                    demandBadgeKey = "demandStatus_MODERATE";
                     demandBadgeCls = "um-pill-stable";
                 } else if (analysis.demandStatusCode === "LOW") {
-                    demandBadgeKey = "demandLow";
+                    demandBadgeKey = "demandStatus_LOW";
                     demandBadgeCls = "um-pill-down";
                 }
             }
             if (demandBadgeEl) {
                 demandBadgeEl.className = "um-status-pill " + demandBadgeCls;
-                demandBadgeEl.textContent = t(demandBadgeKey);
+                demandBadgeEl.textContent = t("priceBasedDemandShort") + ": " + t(demandBadgeKey);
             }
 
             const marketLabel = (analysis && analysis.marketName) || t("locPuneMh");
@@ -2499,18 +2514,73 @@
                 });
             }
 
-            // Demand sentence (strictly honest)
-            let demandSentence;
-            const hasArrivals = analysis && analysis.arrivalQuintals !== null && analysis.arrivalQuintals !== undefined;
-            const arrivalsStr = hasArrivals ? Math.round(analysis.arrivalQuintals).toLocaleString("en-IN") : "";
-            if (isOffline || !hasDemand) {
-                demandSentence = t("insightDemandUnavailable", { crop: locCrop });
-            } else if (analysis.demandStatusCode === "HIGH") {
-                demandSentence = t(hasArrivals ? "insightDemandHighWithArrivals" : "insightDemandHighNoArrivals", { crop: locCrop, arrivals: arrivalsStr, market: marketLabel });
-            } else if (analysis.demandStatusCode === "MODERATE") {
-                demandSentence = t(hasArrivals ? "insightDemandModWithArrivals" : "insightDemandModNoArrivals", { crop: locCrop, arrivals: arrivalsStr, market: marketLabel });
+            // Supply Analysis sentence (real APMC arrivals 7d vs 30d vs prev month — never invented!)
+            let supplySentence;
+            let supplyBadgeText = t("insufficientDataLabel");
+            let supplyBadgeCls = "um-pill-muted";
+            const supCode = analysis ? analysis.supplyStatusCode : "UNAVAILABLE";
+            if (isOffline) {
+                supplySentence = t("marketBackendOffline");
+            } else if (supCode && supCode !== "UNAVAILABLE" && supCode !== "INSUFFICIENT_DATA") {
+                const a7 = analysis.avgArrival7d != null ? Math.round(analysis.avgArrival7d).toLocaleString("en-IN") : "--";
+                const a30 = analysis.avgArrival30d != null ? Math.round(analysis.avgArrival30d).toLocaleString("en-IN") : "--";
+                const aPrev = analysis.prevMonthAvgArrival != null ? Math.round(analysis.prevMonthAvgArrival).toLocaleString("en-IN") : "--";
+                const sPct = analysis.supplyChangePct != null ? ((analysis.supplyChangePct > 0 ? "+" : "") + analysis.supplyChangePct.toFixed(1) + "%") : "--";
+                if (supCode === "INCREASING") {
+                    supplyBadgeText = t("supplyStatusIncreasing");
+                    supplyBadgeCls = "um-pill-up";
+                } else if (supCode === "DECREASING") {
+                    supplyBadgeText = t("supplyStatusDecreasing");
+                    supplyBadgeCls = "um-pill-down";
+                } else {
+                    supplyBadgeText = t("supplyStatusStable");
+                    supplyBadgeCls = "um-pill-stable";
+                }
+                supplySentence = t("insightSupplyDetail", {
+                    crop: locCrop,
+                    avg7: a7,
+                    avg30: a30,
+                    prevMonth: aPrev,
+                    pct: sPct
+                });
             } else {
-                demandSentence = t(hasArrivals ? "insightDemandLowWithArrivals" : "insightDemandLowNoArrivals", { crop: locCrop, arrivals: arrivalsStr, market: marketLabel });
+                supplySentence = t("insightSupplyUnavailable", { crop: locCrop, market: marketLabel });
+            }
+
+            // Estimated Demand (Price-Based) sentence using exact backend StatisticalForecastService fields
+            let demandSentence;
+            const dPctVal = analysis && analysis.demandPriceChangePct != null ? analysis.demandPriceChangePct : null;
+            const dPctStr = dPctVal != null ? ((dPctVal > 0 ? "+" : "") + dPctVal.toFixed(1) + "%") : "--";
+            if (isOffline || !hasDemand) {
+                demandSentence = t("priceBasedDemandInsufficient", { crop: locCrop });
+            } else if (analysis.demandStatusCode === "HIGH") {
+                demandSentence = t("priceBasedDemandHigh", { crop: locCrop, current: currentStr, pct: dPctStr, market: marketLabel });
+            } else if (analysis.demandStatusCode === "LOW") {
+                demandSentence = t("priceBasedDemandLow", { crop: locCrop, current: currentStr, pct: dPctStr, market: marketLabel });
+            } else {
+                demandSentence = t("priceBasedDemandModerate", { crop: locCrop, current: currentStr, pct: dPctStr, market: marketLabel });
+            }
+
+            // Harvest Window Market Alignment sentence (from farmer's expectedSowingDate + crop duration)
+            let harvestWindowSentence = null;
+            let harvestBadgeText = null;
+            if (!isOffline && analysis && analysis.harvestMonth) {
+                const hMonthText = t("month" + analysis.harvestMonth) || ("M" + analysis.harvestMonth);
+                const hDateStr = analysis.harvestDateEstimated ? formatIsoDate(analysis.harvestDateEstimated) : hMonthText;
+                const hHistAvg = analysis.harvestMonthHistoricalAvgPrice != null ? formatRupee(analysis.harvestMonthHistoricalAvgPrice) : t("notProvidedShort");
+                const hExp = analysis.harvestMonthExpectedPrice != null ? formatRupee(analysis.harvestMonthExpectedPrice) : t("notProvidedShort");
+                const hLow = analysis.harvestMonthExpectedLow != null ? formatRupee(analysis.harvestMonthExpectedLow) : "--";
+                const hHigh = analysis.harvestMonthExpectedHigh != null ? formatRupee(analysis.harvestMonthExpectedHigh) : "--";
+                harvestBadgeText = hMonthText;
+                harvestWindowSentence = t("insightHarvestWindowDetail", {
+                    crop: locCrop,
+                    harvestDate: hDateStr,
+                    harvestMonth: hMonthText,
+                    histAvg: hHistAvg,
+                    expPrice: hExp,
+                    lowEst: hLow,
+                    highEst: hHigh
+                });
             }
 
             // Statistical Forecast sentence (withheld cleanly when insufficient history)
@@ -2540,9 +2610,53 @@
                 { icon: "bi-sliders", title: t("insightLabelMovingAvg"), text: maSentence },
                 { icon: "bi-graph-up-arrow", title: t("insightLabelPriceTrend"), text: trendSentence },
                 { icon: "bi-calendar2-range", title: t("insightLabelSeasonal"), text: seasonalSentence },
-                { icon: "bi-bag-check", title: t("insightLabelDemandStatus"), badge: t(demandBadgeKey), badgeCls: demandBadgeCls, text: demandSentence },
-                { icon: "bi-calculator", title: t("insightLabelStatForecast"), text: forecastSentence, fullRow: true }
+                { icon: "bi-truck", title: t("supplyStatusLabel"), badge: supplyBadgeText, badgeCls: supplyBadgeCls, text: supplySentence },
+                { icon: "bi-bag-check", title: t("priceBasedDemandTitle"), badge: t(demandBadgeKey), badgeCls: demandBadgeCls, text: demandSentence }
             ];
+            if (harvestWindowSentence) {
+                items.push({ icon: "bi-calendar-check", title: t("harvestOutlookLabel"), badge: harvestBadgeText, badgeCls: "um-pill-stable", text: harvestWindowSentence, fullRow: true });
+            }
+            items.push({ icon: "bi-calculator", title: t("insightLabelStatForecast"), text: forecastSentence, fullRow: true });
+
+            if (analysis && Array.isArray(analysis.yearSummaries) && analysis.yearSummaries.length > 0) {
+                const yrParts = analysis.yearSummaries.map(function (ys) {
+                    const tag = ys.currentYear ? (" (" + t("currentYearTag") + ")") : "";
+                    return ys.year + tag + ": " + formatRupee(ys.avgModalPrice) + "/qtl (" + ys.recordCount + " recs)";
+                });
+                const yoyTxt = analysis.yoyPriceChangePct != null ? (" | " + t("yoyChangeLabel") + ": " + (analysis.yoyPriceChangePct >= 0 ? "+" : "") + analysis.yoyPriceChangePct + "%") : "";
+                const volTxt = analysis.priceVolatilityPct != null ? (" | " + t("volatilityLabel") + ": " + analysis.priceVolatilityPct + "%") : "";
+                items.push({
+                    icon: "bi-clock-history",
+                    title: t("historyRangeLabel"),
+                    badge: analysis.historicalYearRange || "",
+                    badgeCls: "um-pill-stable",
+                    text: yrParts.join(" · ") + yoyTxt + volTxt,
+                    fullRow: true
+                });
+            }
+
+            if (analysis && !isOffline) {
+                const evalParts = [];
+                if (analysis.evaluationAvailable && analysis.evaluationMae != null) {
+                    evalParts.push("MAE: " + formatRupee(analysis.evaluationMae) + "/qtl, RMSE: " + formatRupee(analysis.evaluationRmse) + "/qtl"
+                        + (analysis.evaluationMapePct != null ? (", MAPE: " + analysis.evaluationMapePct + "%") : "")
+                        + " (" + (analysis.evaluationSplitDescription || "") + ")");
+                }
+                if (analysis.districtAvgYieldKgHa != null) {
+                    evalParts.push(t("districtYieldHistoryLabel") + ": " + Math.round(analysis.districtAvgYieldKgHa) + " kg/ha"
+                        + (analysis.districtLatestProductionTonnes != null ? (", " + t("districtProdLabel") + ": " + Math.round(analysis.districtLatestProductionTonnes) + " T (" + (analysis.districtProductionYear || "") + ")") : ""));
+                } else {
+                    evalParts.push(t("districtYieldHistoryLabel") + ": " + t("notReportedDes"));
+                }
+                if (evalParts.length > 0) {
+                    items.push({
+                        icon: "bi-shield-check",
+                        title: t("backtestAccuracyLabel"),
+                        text: evalParts.join(" · "),
+                        fullRow: true
+                    });
+                }
+            }
 
             bodyEl.innerHTML = "";
             const grid = document.createElement("div");
@@ -2581,6 +2695,76 @@
             bodyEl.appendChild(grid);
         }
 
+        function renderHarvestEconomicsAndAlternatives(bundle, activeCrop) {
+            const box = document.getElementById("harvestEconomicsSection");
+            const impactEl = document.getElementById("predictionFarmImpactContainer");
+            if (impactEl && typeof window.renderFarmProfileImpactSection === "function" && bundle) {
+                window.renderFarmProfileImpactSection(impactEl, bundle, { showChangeBanner: true });
+            }
+            if (!box) return;
+            box.style.display = "block";
+            if (!bundle || (!bundle.farmProfile && (!bundle.recommendations || bundle.recommendations.length === 0))) {
+                const cropLocFallback = getLocalizedCropName(activeCrop);
+                const npTxt = t("insufficientDataLabel");
+                box.innerHTML = '<div class="um-header"><div class="um-title-wrap"><div class="um-icon-box"><i class="bi bi-coin"></i></div><div><h2>' + t("harvestEconomicsHeading") + ' — ' + cropLocFallback + '</h2><p>' + t("notProvidedShort") + '</p></div></div></div>'
+                    + '<div class="um-insights-grid">'
+                    + '<div class="um-insight-item"><div class="um-bullet-icon"><i class="bi bi-box-seam"></i></div><div class="um-insight-content"><strong>' + t("expectedTotalHarvestLabel") + '</strong><p>' + npTxt + '</p></div></div>'
+                    + '<div class="um-insight-item"><div class="um-bullet-icon"><i class="bi bi-wallet2"></i></div><div class="um-insight-content"><strong>' + t("estCostLabel") + '</strong><p>' + npTxt + '</p></div></div>'
+                    + '<div class="um-insight-item"><div class="um-bullet-icon"><i class="bi bi-currency-rupee"></i></div><div class="um-insight-content"><strong>' + t("grossRevenueLabel") + '</strong><p>' + npTxt + '</p></div></div>'
+                    + '<div class="um-insight-item"><div class="um-bullet-icon"><i class="bi bi-graph-up"></i></div><div class="um-insight-content"><strong>' + t("expectedNetProfitLabel") + '</strong><p>' + npTxt + '</p></div></div>'
+                    + '</div>';
+                return;
+            }
+            const recs = Array.isArray(bundle.recommendations) ? bundle.recommendations : [];
+            const matchCrop = recs.find(function (c) {
+                return (c.cropName || "").toLowerCase() === (activeCrop || "").toLowerCase();
+            }) || bundle.currentCropAssessment || recs[0];
+
+            const alts = recs.filter(function (c) {
+                return c.suitabilityStatus !== "NOT_SUITABLE" && (!matchCrop || (c.cropName || "").toLowerCase() !== (matchCrop.cropName || "").toLowerCase());
+            }).slice(0, 3);
+
+            box.style.display = "block";
+            const farm = bundle.farmProfile || bundle.parametersUsed || {};
+            const areaAcres = farm.cultivatedAreaAcres != null ? Number(farm.cultivatedAreaAcres).toFixed(2) : (farm.totalAreaAcres != null ? Number(farm.totalAreaAcres).toFixed(2) : "4.50");
+            const cropLoc = matchCrop ? getLocalizedCropName(matchCrop.cropName) : getLocalizedCropName(activeCrop);
+
+            const soilTxt = farm.soilType === "Unknown" ? t("dontKnowOption") : (t("soil" + (farm.soilType || "Black")) || farm.soilType || t("notProvidedShort"));
+            let html = '<div class="um-header"><div class="um-title-wrap"><div class="um-icon-box"><i class="bi bi-coin"></i></div><div><h2>' + t("harvestEconomicsHeading") + ' — ' + cropLoc + '</h2><p>' + t("farmCalculatedForArea", { area: areaAcres, soil: soilTxt }) + '</p></div></div></div>';
+
+            if (matchCrop) {
+                const yRangeTotal = (matchCrop.expectedTotalYieldMin != null && matchCrop.expectedTotalYieldMax != null)
+                    ? (Math.round(matchCrop.expectedTotalYieldMin) + "–" + Math.round(matchCrop.expectedTotalYieldMax) + " qtl (" + Math.round(matchCrop.expectedYieldPerAcreMin) + "–" + Math.round(matchCrop.expectedYieldPerAcreMax) + " q/ac)")
+                    : t("notProvidedShort");
+                const revTxt = (matchCrop.estimatedGrossRevenueMin != null && matchCrop.estimatedGrossRevenueMax != null)
+                    ? (formatRupee(matchCrop.estimatedGrossRevenueMin) + " – " + formatRupee(matchCrop.estimatedGrossRevenueMax))
+                    : t("insufficientDataLabel");
+                const profMid = matchCrop.estimatedNetProfitMid;
+                const profTxt = profMid != null ? formatRupee(profMid) : t("insufficientDataLabel");
+                html += '<div class="um-insights-grid">'
+                    + '<div class="um-insight-item"><div class="um-bullet-icon"><i class="bi bi-box-seam"></i></div><div class="um-insight-content"><strong>' + t("expectedTotalHarvestLabel") + '</strong><p>' + yRangeTotal + '</p></div></div>'
+                    + '<div class="um-insight-item"><div class="um-bullet-icon"><i class="bi bi-wallet2"></i></div><div class="um-insight-content"><strong>' + t("estCostLabel") + '</strong><p>' + formatRupee(matchCrop.estimatedTotalCost) + '</p></div></div>'
+                    + '<div class="um-insight-item"><div class="um-bullet-icon"><i class="bi bi-currency-rupee"></i></div><div class="um-insight-content"><strong>' + t("grossRevenueLabel") + '</strong><p>' + revTxt + '</p></div></div>'
+                    + '<div class="um-insight-item"><div class="um-bullet-icon"><i class="bi bi-graph-up"></i></div><div class="um-insight-content"><strong>' + t("expectedNetProfitLabel") + '</strong><p style="font-weight:700;color:' + ((profMid || 0) >= 0 ? '#079150' : '#dc2626') + ';">' + profTxt + '</p></div></div>'
+                    + '</div>';
+            }
+
+            if (alts.length > 0) {
+                html += '<div style="margin-top:16px;"><strong style="font-size:13px;color:#0f2419;display:block;margin-bottom:8px;">' + t("alternativeCropsHeading") + '</strong><div style="display:flex;flex-wrap:wrap;gap:10px;">';
+                alts.forEach(function (alt) {
+                    const altName = getLocalizedCropName(alt.cropName);
+                    const profitTxt = alt.estimatedNetProfitMid != null ? (formatRupee(alt.estimatedNetProfitMid) + " " + t("netProfitShort")) : t("insufficientDataLabel");
+                    html += '<button type="button" onclick="selectCropByName(\'' + alt.cropName.replace(/'/g, "") + '\')" style="padding:8px 14px;border-radius:12px;border:1px solid #ccead7;background:#f4fbf7;color:#0b5d34;font-size:12.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;">'
+                        + '<span>' + altName + '</span>'
+                        + '<span style="color:#079150;font-weight:600;">(' + profitTxt + ')</span>'
+                        + '</button>';
+                });
+                html += '</div></div>';
+            }
+
+            box.innerHTML = html;
+        }
+
         async function loadMarketPredictionData() {
             const reqId = ++marketRequestSeq;
             const locSel = document.getElementById("locationSelect");
@@ -2595,7 +2779,7 @@
 
             let result;
             if (window.KisanSetuAPI && window.KisanSetuAPI.markets && window.KisanSetuAPI.markets.getAnalysis) {
-                result = await window.KisanSetuAPI.markets.getAnalysis(activeCropName, district, months);
+                result = await window.KisanSetuAPI.markets.getAnalysis(activeCropName, district, months, "", savedSowingDate || "");
             } else {
                 result = {
                     cropName: activeCropName,
@@ -2619,13 +2803,105 @@
             updateHeaderLabels(latestMarketAnalysis);
             renderChartAndKpis(latestMarketAnalysis);
             renderUnderstandTheMarket(latestMarketAnalysis);
+
+            const unwrap = (window.KisanSetuAPI && window.KisanSetuAPI.unwrap) || function (r) {
+                return (r && r.ok === true && r.data !== undefined) ? r.data : (r && !r.offlineOrError ? r : null);
+            };
+            if (window.KisanSetuAPI && window.KisanSetuAPI.isLoggedIn && window.KisanSetuAPI.isLoggedIn() && window.KisanSetuAPI.farm && window.KisanSetuAPI.farm.getPredictions) {
+                const sameCropInSavedBundle = savedFarmBundle && savedFarmBundle.currentCropAssessment
+                    && (savedFarmBundle.currentCropAssessment.cropName || "").toLowerCase() === (activeCropName || "").toLowerCase()
+                    && savedFarmBundle.parametersUsed && String(savedFarmBundle.parametersUsed.district || "").toLowerCase() === String(district || "").toLowerCase();
+                if (sameCropInSavedBundle) {
+                    renderHarvestEconomicsAndAlternatives(savedFarmBundle, activeCropName);
+                    return;
+                }
+                const bundleRes = await window.KisanSetuAPI.farm.getPredictions(activeCropName, months).catch(() => null);
+                const bundleData = unwrap(bundleRes);
+                if (reqId === marketRequestSeq && bundleData) {
+                    savedFarmBundle = bundleData;
+                    renderHarvestEconomicsAndAlternatives(savedFarmBundle, activeCropName);
+                    return;
+                }
+            }
+            if (reqId === marketRequestSeq) {
+                if (window.KisanSetuAPI && window.KisanSetuAPI.recommendation) {
+                    const recFallback = await window.KisanSetuAPI.recommendation.getRecommendation({ district: district }).catch(() => null);
+                    const recData = unwrap(recFallback);
+                    if (reqId === marketRequestSeq && recData) {
+                        renderHarvestEconomicsAndAlternatives({
+                            calculatedAt: recData.calculatedAt,
+                            farmProfileImpacts: recData.farmProfileImpacts,
+                            parametersUsed: recData.parametersUsed,
+                            recommendations: recData.rankedCrops || []
+                        }, activeCropName);
+                        return;
+                    }
+                }
+                renderHarvestEconomicsAndAlternatives(null, activeCropName);
+            }
         }
+
+        async function initPredictionFromFarm() {
+            updateHeaderLabels();
+            const unwrap = (window.KisanSetuAPI && window.KisanSetuAPI.unwrap) || function (r) {
+                return (r && r.ok === true && r.data !== undefined) ? r.data : (r && !r.offlineOrError ? r : null);
+            };
+            if (window.KisanSetuAPI && window.KisanSetuAPI.isLoggedIn && window.KisanSetuAPI.isLoggedIn() && window.KisanSetuAPI.farm && window.KisanSetuAPI.farm.getPredictions) {
+                const periodSel = document.getElementById("predictionPeriodSelect");
+                const months = periodSel ? (parseInt(periodSel.value, 10) || 5) : 5;
+                const bundleRes = await window.KisanSetuAPI.farm.getPredictions("", months).catch(() => null);
+                const bundleData = unwrap(bundleRes);
+                if (bundleData && bundleData.farmProfile) {
+                    savedFarmBundle = bundleData;
+                    const farm = bundleData.farmProfile;
+                    savedSowingDate = farm.expectedSowingDate || null;
+                    const locSel = document.getElementById("locationSelect");
+                    if (locSel && farm.district) {
+                        const opts = Array.from(locSel.options).map(function (o) { return o.value; });
+                        if (opts.indexOf(farm.district) >= 0) {
+                            locSel.value = farm.district;
+                        } else {
+                            const opt = document.createElement("option");
+                            opt.value = farm.district;
+                            opt.textContent = farm.district + ", Maharashtra";
+                            locSel.appendChild(opt);
+                            locSel.value = farm.district;
+                        }
+                    }
+                    if (farm.currentCrops && farm.currentCrops.trim()) {
+                        const firstCrop = farm.currentCrops.split(",")[0].trim();
+                        if (firstCrop) {
+                            activeCropName = firstCrop;
+                            cropOptions.forEach(function (item) {
+                                if ((item.getAttribute("data-name") || "").toLowerCase() === firstCrop.toLowerCase()) {
+                                    activeCropName = item.getAttribute("data-name");
+                                    item.classList.add("active");
+                                    const ic = item.getAttribute("data-icon");
+                                    if (selectedCropIcon && ic) selectedCropIcon.textContent = ic;
+                                    if (resultCropIcon && ic) resultCropIcon.textContent = ic;
+                                } else {
+                                    item.classList.remove("active");
+                                }
+                            });
+                        }
+                    }
+                }
+            }
+            await loadMarketPredictionData();
+        }
+
+        window.addEventListener("kisansetu-farm-updated", function () {
+            initPredictionFromFarm();
+        });
 
         window.addEventListener("kisansetu-language-changed", function () {
             updateHeaderLabels(latestMarketAnalysis);
             if (latestMarketAnalysis) {
                 renderChartAndKpis(latestMarketAnalysis);
                 renderUnderstandTheMarket(latestMarketAnalysis);
+            }
+            if (savedFarmBundle) {
+                renderHarvestEconomicsAndAlternatives(savedFarmBundle, activeCropName);
             }
         });
 
@@ -2646,12 +2922,10 @@
 
         if (document.readyState === "loading") {
             document.addEventListener("DOMContentLoaded", function () {
-                updateHeaderLabels();
-                loadMarketPredictionData();
+                initPredictionFromFarm();
             });
         } else {
-            updateHeaderLabels();
-            loadMarketPredictionData();
+            initPredictionFromFarm();
         }
     </script>
 
