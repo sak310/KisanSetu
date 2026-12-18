@@ -149,5 +149,19 @@ class CropRecommendationEngineServiceTest {
         assertEquals("HIGH", res.getDemandStatusCode());
         assertTrue(Boolean.TRUE.equals(res.getDemandIsEstimated()));
     }
+
+    @Test
+    void canonicalMaharashtraGeoCatalogSupportsAll36DistrictsAndAliases() {
+        assertEquals(36, MaharashtraGeoCatalog.getDistrictCount());
+        assertEquals("Osmanabad", MaharashtraGeoCatalog.normalizeDistrict("Dharashiv(Usmanabad)"));
+        assertEquals("Osmanabad", MaharashtraGeoCatalog.normalizeDistrict("Murum"));
+        assertEquals("Solapur", MaharashtraGeoCatalog.normalizeDistrict("Sholapur"));
+        assertEquals("Jalna", MaharashtraGeoCatalog.normalizeDistrict("Jalana"));
+        assertEquals("Gondia", MaharashtraGeoCatalog.normalizeDistrict("Gondiya"));
+        assertEquals("Washim", MaharashtraGeoCatalog.normalizeDistrict("Vashim"));
+        assertEquals("Aurangabad", MaharashtraGeoCatalog.normalizeDistrict("Chhatrapati Sambhajinagar"));
+        assertEquals("Ahmednagar", MaharashtraGeoCatalog.normalizeDistrict("Ahilyanagar"));
+        assertTrue(MaharashtraGeoCatalog.findDistrict("Pune").talukas.contains("Baramati"));
+    }
 }
 

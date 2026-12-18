@@ -43,6 +43,7 @@ public class FarmDto {
 
     // D. Farming Information
     private String currentCrops;
+    private Boolean cropPlanConfirmed;
     private String previousCrops;
     private String cropRotationHistory;
     private String preferredCrops;
@@ -68,6 +69,7 @@ public class FarmDto {
     private LocalDateTime updatedAt;
     private List<String> changedParameters;
     private List<String> affectedModules;
+    private Boolean isDemo;
 
     public FarmDto() {}
 
@@ -129,6 +131,8 @@ public class FarmDto {
     public void setIrrigationCycles(String irrigationCycles) { this.irrigationCycles = irrigationCycles; }
     public String getCurrentCrops() { return currentCrops; }
     public void setCurrentCrops(String currentCrops) { this.currentCrops = currentCrops; }
+    public Boolean getCropPlanConfirmed() { return cropPlanConfirmed; }
+    public void setCropPlanConfirmed(Boolean cropPlanConfirmed) { this.cropPlanConfirmed = cropPlanConfirmed; }
     public String getPreviousCrops() { return previousCrops; }
     public void setPreviousCrops(String previousCrops) { this.previousCrops = previousCrops; }
     public String getCropRotationHistory() { return cropRotationHistory; }
@@ -171,4 +175,6 @@ public class FarmDto {
     public void setChangedParameters(List<String> changedParameters) { this.changedParameters = changedParameters; }
     public List<String> getAffectedModules() { return affectedModules; }
     public void setAffectedModules(List<String> affectedModules) { this.affectedModules = affectedModules; }
+    public Boolean getIsDemo() { return isDemo; }
+    public void setIsDemo(Boolean isDemo) { this.isDemo = isDemo; }
 }

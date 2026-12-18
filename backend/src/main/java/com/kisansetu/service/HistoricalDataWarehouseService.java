@@ -88,6 +88,116 @@ public class HistoricalDataWarehouseService {
         } else {
             log.info("Skipping bundled DES production import; {} records already present in historical_crop_production.", prodCount);
         }
+
+        reconcileCanonicalMaharashtraDistricts();
+    }
+
+    /**
+     * Ensures all 36 officially recognized Maharashtra districts exist in district_master
+     * and idempotently merges spelling variations / APMC town misclassifications
+     * (e.g., Gondiya->Gondia, Jalana->Jalna, Sholapur->Solapur, Vashim->Washim,
+     * Dharashiv/Dharashiv(Usmanabad)/Murum->Osmanabad, Mumbai->Mumbai City) without losing rows.
+     */
+    public void reconcileCanonicalMaharashtraDistricts() {
+        if (jdbcTemplate == null) return;
+        try {
+            // 1. Ensure all 36 canonical districts exist with official codes
+            for (MaharashtraGeoCatalog.DistrictInfo info : MaharashtraGeoCatalog.getAllDistricts()) {
+                Optional<DistrictMaster> opt = districtMasterRepository
+                        .findByStateNameIgnoreCaseAndDistrictNameIgnoreCase("Maharashtra", info.canonicalName);
+                if (!opt.isPresent()) {
+                    DistrictMaster dm = new DistrictMaster();
+                    dm.setStateName("Maharashtra");
+                    dm.setDistrictName(info.canonicalName);
+                    dm.setDistrictCode(info.code);
+                    districtMasterRepository.save(dm);
+                } else {
+                    DistrictMaster existing = opt.get();
+                    if (existing.getDistrictCode() == null || !existing.getDistrictCode().equals(info.code)) {
+                        existing.setDistrictCode(info.code);
+                        districtMasterRepository.save(existing);
+                    }
+                }
+            }
+
+            // 2. Merge any duplicate/misspelled Maharashtra district_master rows into canonical district_id
+            List<DistrictMaster> allMh = districtMasterRepository.findByStateNameIgnoreCaseOrderByDistrictNameAsc("Maharashtra");
+            Map<String, DistrictMaster> canonicalByLower = new HashMap<>();
+            for (DistrictMaster d : allMh) {
+                MaharashtraGeoCatalog.DistrictInfo info = MaharashtraGeoCatalog.findDistrict(d.getDistrictName());
+                if (info != null && d.getDistrictName().equals(info.canonicalName)) {
+                    canonicalByLower.put(info.canonicalName.toLowerCase(Locale.ROOT), d);
+                }
+            }
+
+            int mergedCount = 0;
+            for (DistrictMaster src : allMh) {
+                String canonical = MaharashtraGeoCatalog.normalizeDistrict(src.getDistrictName());
+                if (canonical.equals(src.getDistrictName())) {
+                    continue;
+                }
+                DistrictMaster target = canonicalByLower.get(canonical.toLowerCase(Locale.ROOT));
+                if (target == null || Objects.equals(target.getDistrictId(), src.getDistrictId())) {
+                    continue;
+                }
+
+                long srcId = src.getDistrictId();
+                long dstId = target.getDistrictId();
+
+                // Move or merge mandis referencing srcId
+                List<Map<String, Object>> srcMandis = jdbcTemplate.queryForList(
+                        "SELECT mandi_id, mandi_name FROM mandi_master WHERE district_id = ?", srcId);
+                for (Map<String, Object> mRow : srcMandis) {
+                    long srcMandiId = ((Number) mRow.get("mandi_id")).longValue();
+                    String mName = String.valueOf(mRow.get("mandi_name"));
+                    List<Long> dupMandiIds = jdbcTemplate.queryForList(
+                            "SELECT mandi_id FROM mandi_master WHERE district_id = ? AND LOWER(mandi_name) = LOWER(?)",
+                            Long.class, dstId, mName);
+                    if (dupMandiIds.isEmpty()) {
+                        jdbcTemplate.update("UPDATE mandi_master SET district_id = ? WHERE mandi_id = ?", dstId, srcMandiId);
+                    } else {
+                        long dstMandiId = dupMandiIds.get(0);
+                        // Re-point non-conflicting price/arrival rows and drop duplicate remainder cleanly
+                        jdbcTemplate.update(
+                                "UPDATE historical_market_prices p SET mandi_id = ? WHERE p.mandi_id = ? " +
+                                "AND NOT EXISTS (SELECT 1 FROM historical_market_prices e WHERE e.crop_id = p.crop_id " +
+                                "AND e.mandi_id = ? AND e.arrival_date = p.arrival_date AND e.variety = p.variety AND e.grade = p.grade)",
+                                dstMandiId, srcMandiId, dstMandiId);
+                        jdbcTemplate.update("DELETE FROM historical_market_prices WHERE mandi_id = ?", srcMandiId);
+
+                        jdbcTemplate.update(
+                                "UPDATE historical_market_arrivals a SET mandi_id = ? WHERE a.mandi_id = ? " +
+                                "AND NOT EXISTS (SELECT 1 FROM historical_market_arrivals e WHERE e.crop_id = a.crop_id " +
+                                "AND e.mandi_id = ? AND e.arrival_date = a.arrival_date)",
+                                dstMandiId, srcMandiId, dstMandiId);
+                        jdbcTemplate.update("DELETE FROM historical_market_arrivals WHERE mandi_id = ?", srcMandiId);
+                        jdbcTemplate.update("DELETE FROM mandi_master WHERE mandi_id = ?", srcMandiId);
+                    }
+                }
+
+                // Move non-conflicting historical_crop_production rows
+                jdbcTemplate.update(
+                        "UPDATE historical_crop_production p SET district_id = ? WHERE p.district_id = ? " +
+                        "AND NOT EXISTS (SELECT 1 FROM historical_crop_production e WHERE e.crop_id = p.crop_id " +
+                        "AND e.district_id = ? AND e.agricultural_year = p.agricultural_year AND e.season = p.season)",
+                        dstId, srcId, dstId);
+                jdbcTemplate.update("DELETE FROM historical_crop_production WHERE district_id = ?", srcId);
+                jdbcTemplate.update("DELETE FROM district_master WHERE district_id = ?", srcId);
+                mergedCount++;
+            }
+
+            // Normalize legacy markets table district names cleanly (preserving existing rows)
+            for (String alias : Arrays.asList("Sholapur", "Jalana", "Gondiya", "Vashim", "Dharashiv", "Dharashiv(Usmanabad)", "Murum", "Ahilyanagar", "Ahmadnagar", "Chattrapati Sambhajinagar", "Amarawati")) {
+                String canonical = MaharashtraGeoCatalog.normalizeDistrict(alias);
+                jdbcTemplate.update("UPDATE markets SET district = ? WHERE LOWER(district) = LOWER(?)", canonical, alias);
+            }
+
+            if (mergedCount > 0) {
+                log.info("Canonicalized {} duplicate/variant Maharashtra district records into the 36 official districts.", mergedCount);
+            }
+        } catch (Exception e) {
+            log.warn("Canonical Maharashtra district reconciliation warning (non-fatal): {}", e.getMessage());
+        }
     }
 
     private void importBundledMandiResource(String classpathLocation, String sourceName) {
@@ -273,6 +383,158 @@ public class HistoricalDataWarehouseService {
         syncStatusRepository.save(syncLog);
 
         return stats;
+    }
+
+    public WarehouseImportStats ingestApiRecords(
+            List<MarketRecordIngestionService.RawMarketRecord> records,
+            String datasetName,
+            String sourceName,
+            LocalDateTime fetchedAt) {
+        WarehouseImportStats stats = new WarehouseImportStats();
+        if (records == null || records.isEmpty()) {
+            return stats;
+        }
+        Map<String, CropMaster> cropCache = loadCropCache();
+        Map<String, DistrictMaster> distCache = loadDistrictCache();
+        Map<String, MandiMaster> mandiCache = loadMandiCache();
+
+        LocalDate batchMinDate = null;
+        LocalDate batchMaxDate = null;
+        for (MarketRecordIngestionService.RawMarketRecord r : records) {
+            if (r == null) continue;
+            LocalDate dt = MarketRecordIngestionService.parseDate(r.arrivalDateStr);
+            if (dt != null) {
+                if (batchMinDate == null || dt.isBefore(batchMinDate)) batchMinDate = dt;
+                if (batchMaxDate == null || dt.isAfter(batchMaxDate)) batchMaxDate = dt;
+            }
+        }
+
+        Set<String> existingPriceKeys;
+        Set<String> existingArrivalKeys;
+        if (historicalMarketPriceRepository.count() == 0 || batchMinDate == null) {
+            existingPriceKeys = new HashSet<>();
+            existingArrivalKeys = new HashSet<>();
+        } else {
+            Date sqlMin = Date.valueOf(batchMinDate.minusDays(1));
+            Date sqlMax = Date.valueOf(batchMaxDate.plusDays(1));
+            existingPriceKeys = new HashSet<>(jdbcTemplate.query(
+                    "SELECT crop_id, mandi_id, arrival_date, variety, grade FROM historical_market_prices WHERE arrival_date BETWEEN ? AND ?",
+                    ps -> { ps.setDate(1, sqlMin); ps.setDate(2, sqlMax); },
+                    (rs, i) -> rs.getLong(1) + "|" + rs.getLong(2) + "|" + rs.getDate(3).toLocalDate()
+                            + "|" + safeLower(rs.getString(4)) + "|" + safeLower(rs.getString(5))));
+            existingArrivalKeys = historicalMarketArrivalRepository.count() == 0
+                    ? new HashSet<>()
+                    : new HashSet<>(jdbcTemplate.query(
+                            "SELECT crop_id, mandi_id, arrival_date FROM historical_market_arrivals WHERE arrival_date BETWEEN ? AND ?",
+                            ps -> { ps.setDate(1, sqlMin); ps.setDate(2, sqlMax); },
+                            (rs, i) -> rs.getLong(1) + "|" + rs.getLong(2) + "|" + rs.getDate(3).toLocalDate()));
+        }
+
+        List<Object[]> priceBatch = new ArrayList<>(BATCH_SIZE);
+        List<Object[]> arrivalBatch = new ArrayList<>(BATCH_SIZE);
+        Timestamp fetchTs = Timestamp.valueOf(fetchedAt != null ? fetchedAt : LocalDateTime.now());
+        LocalDate maxAllowedDate = LocalDate.now().plusDays(1);
+
+        for (MarketRecordIngestionService.RawMarketRecord raw : records) {
+            if (raw == null) continue;
+            stats.fetched++;
+
+            String commRaw = nonBlank(raw.commodity, null);
+            String distRaw = nonBlank(raw.district, null);
+            String mktRaw = nonBlank(raw.marketName, null);
+            Double modP = raw.modalPrice;
+            if (commRaw == null || distRaw == null || mktRaw == null || modP == null || modP <= 0 || modP > 500000) {
+                stats.rejectedInvalid++;
+                continue;
+            }
+            LocalDate arrDate = MarketRecordIngestionService.parseDate(raw.arrivalDateStr);
+            if (arrDate == null || arrDate.getYear() < 2000 || arrDate.isAfter(maxAllowedDate)) {
+                stats.rejectedInvalid++;
+                continue;
+            }
+
+            String state = normalizeStateName(nonBlank(raw.state, "Maharashtra"));
+            String district = normalizeDistrictName(distRaw);
+            String mandiName = MarketRecordIngestionService.normalizeMarketName(mktRaw);
+            if (state.isEmpty() || district.isEmpty() || mandiName.isEmpty()) {
+                stats.rejectedInvalid++;
+                continue;
+            }
+
+            CropMaster crop = getOrCreateCropMaster(commRaw, cropCache);
+            DistrictMaster dist = getOrCreateDistrictMaster(state, district, distCache);
+            MandiMaster mandi = getOrCreateMandiMaster(dist, mandiName, mandiCache);
+
+            double min = (raw.minPrice != null && raw.minPrice > 0) ? raw.minPrice : modP;
+            double max = (raw.maxPrice != null && raw.maxPrice > 0) ? raw.maxPrice : modP;
+            if (min > max) { double tmp = min; min = max; max = tmp; }
+
+            String variety = limitLen(nonBlank(raw.variety, "Other"), 100);
+            String grade = limitLen(nonBlank(raw.grade, "FAQ"), 60);
+            String priceUnit = limitLen(nonBlank(raw.priceUnit, "INR/Quintal"), 40);
+            String src = limitLen(nonBlank(raw.dataSource, sourceName), 80);
+            String srcRecId = raw.sourceRecordId != null ? limitLen(raw.sourceRecordId, 120) : limitLen(nonBlank(raw.commodityCode, null), 120);
+            int year = arrDate.getYear();
+            boolean isCurrent = year >= CURRENT_YEAR;
+
+            String pKey = crop.getCropId() + "|" + mandi.getMandiId() + "|" + arrDate + "|" + variety.toLowerCase() + "|" + grade.toLowerCase();
+            if (existingPriceKeys.add(pKey)) {
+                priceBatch.add(new Object[]{
+                        crop.getCropId(), mandi.getMandiId(), Date.valueOf(arrDate),
+                        year, isCurrent, variety, grade,
+                        round2(min), round2(max), round2(modP), priceUnit,
+                        src, srcRecId, fetchTs
+                });
+                stats.importedPrices++;
+                if (stats.minDate == null || arrDate.isBefore(stats.minDate)) stats.minDate = arrDate;
+                if (stats.maxDate == null || arrDate.isAfter(stats.maxDate)) stats.maxDate = arrDate;
+                if (priceBatch.size() >= BATCH_SIZE) {
+                    flushPriceBatch(priceBatch);
+                }
+            } else {
+                stats.skippedDuplicates++;
+            }
+
+            if (raw.arrivalQuintals != null && raw.arrivalQuintals > 0) {
+                String aKey = crop.getCropId() + "|" + mandi.getMandiId() + "|" + arrDate;
+                if (existingArrivalKeys.add(aKey)) {
+                    String aUnit = limitLen(nonBlank(raw.arrivalUnit, "Quintal"), 40);
+                    arrivalBatch.add(new Object[]{
+                            crop.getCropId(), mandi.getMandiId(), Date.valueOf(arrDate),
+                            year, isCurrent, round2(raw.arrivalQuintals), aUnit, src, fetchTs
+                    });
+                    stats.importedArrivals++;
+                    if (arrivalBatch.size() >= BATCH_SIZE) {
+                        flushArrivalBatch(arrivalBatch);
+                    }
+                }
+            }
+        }
+
+        if (!priceBatch.isEmpty()) flushPriceBatch(priceBatch);
+        if (!arrivalBatch.isEmpty()) flushArrivalBatch(arrivalBatch);
+        if (stats.importedPrices > 0 || stats.importedArrivals > 0) {
+            MarketService.invalidateAnalysisCache();
+        }
+        recordImportLog(sourceName, datasetName, stats,
+                stats.importedPrices > 0 ? "SUCCESS" : "SUCCESS_NO_NEW",
+                String.format("OGD API batch: fetched=%d, inserted=%d, arrivals=%d, duplicates=%d, range=[%s..%s]",
+                        stats.fetched, stats.importedPrices, stats.importedArrivals, stats.skippedDuplicates, stats.minDate, stats.maxDate));
+        return stats;
+    }
+
+    private static String normalizeStateName(String raw) {
+        if (raw == null) return "Maharashtra";
+        String s = raw.trim().replaceAll("\\s+", " ");
+        if (s.isEmpty()) return "Maharashtra";
+        String[] words = s.toLowerCase(Locale.ROOT).split("\\s+");
+        StringBuilder sb = new StringBuilder();
+        for (String w : words) {
+            if (w.isEmpty()) continue;
+            if (sb.length() > 0) sb.append(' ');
+            sb.append(Character.toUpperCase(w.charAt(0))).append(w.substring(1));
+        }
+        return sb.toString();
     }
 
     public WarehouseImportStats ingestProductionStream(InputStream is, String datasetName, String sourceName) throws Exception {

@@ -9,6 +9,7 @@ public class FarmerProfileDto {
     private String username;
     private String fullName;
     private String mobile;
+    private String email;
     private String state;
     private String district;
     private String taluka;
@@ -20,7 +21,24 @@ public class FarmerProfileDto {
     private Double farmArea;
     private String landUnit;
     private String currentCrop;
+    private Double irrigatedArea;
+    private Double rainfedArea;
+    private Double cultivatedArea;
+    private String soilType;
+    private String irrigationType;
+    private String farmingMethod;
+    private String soilFertility;
+    private String waterAvailability;
+    private String waterSource;
+    private String farmName;
+    private String preferredCrops;
+    private String previousCrops;
+    private String sowingSeason;
+    private java.time.LocalDate expectedSowingDate;
+    private String expectedHarvestPeriod;
+    private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+    private Boolean isDemo;
 
     public FarmerProfileDto() {}
 
@@ -34,6 +52,8 @@ public class FarmerProfileDto {
     public void setFullName(String fullName) { this.fullName = fullName; }
     public String getMobile() { return mobile; }
     public void setMobile(String mobile) { this.mobile = mobile; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
     public String getState() { return state; }
     public void setState(String state) { this.state = state; }
     public String getDistrict() { return district; }
@@ -58,4 +78,39 @@ public class FarmerProfileDto {
     public void setCurrentCrop(String currentCrop) { this.currentCrop = currentCrop; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
+
+    public Double getIrrigatedArea() { return irrigatedArea; }
+    public void setIrrigatedArea(Double irrigatedArea) { this.irrigatedArea = irrigatedArea; }
+    public Double getRainfedArea() { return rainfedArea; }
+    public void setRainfedArea(Double rainfedArea) { this.rainfedArea = rainfedArea; }
+    public Double getCultivatedArea() { return cultivatedArea; }
+    public void setCultivatedArea(Double cultivatedArea) { this.cultivatedArea = cultivatedArea; }
+    public String getSoilType() { return soilType; }
+    public void setSoilType(String soilType) { this.soilType = soilType; }
+    public String getIrrigationType() { return irrigationType; }
+    public void setIrrigationType(String irrigationType) { this.irrigationType = irrigationType; }
+    public String getFarmingMethod() { return farmingMethod; }
+    public void setFarmingMethod(String farmingMethod) { this.farmingMethod = farmingMethod; }
+    public String getSoilFertility() { return soilFertility; }
+    public void setSoilFertility(String soilFertility) { this.soilFertility = soilFertility; }
+    public String getWaterAvailability() { return waterAvailability; }
+    public void setWaterAvailability(String waterAvailability) { this.waterAvailability = waterAvailability; }
+    public String getWaterSource() { return waterSource; }
+    public void setWaterSource(String waterSource) { this.waterSource = waterSource; }
+    public String getFarmName() { return farmName; }
+    public void setFarmName(String farmName) { this.farmName = farmName; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+    public String getPreferredCrops() { return preferredCrops; }
+    public void setPreferredCrops(String preferredCrops) { this.preferredCrops = preferredCrops; }
+    public String getPreviousCrops() { return previousCrops; }
+    public void setPreviousCrops(String previousCrops) { this.previousCrops = previousCrops; }
+    public String getSowingSeason() { return sowingSeason; }
+    public void setSowingSeason(String sowingSeason) { this.sowingSeason = sowingSeason; }
+    public java.time.LocalDate getExpectedSowingDate() { return expectedSowingDate; }
+    public void setExpectedSowingDate(java.time.LocalDate expectedSowingDate) { this.expectedSowingDate = expectedSowingDate; }
+    public String getExpectedHarvestPeriod() { return expectedHarvestPeriod; }
+    public void setExpectedHarvestPeriod(String expectedHarvestPeriod) { this.expectedHarvestPeriod = expectedHarvestPeriod; }
+    public Boolean getIsDemo() { return isDemo; }
+    public void setIsDemo(Boolean isDemo) { this.isDemo = isDemo; }
 }

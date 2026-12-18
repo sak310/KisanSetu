@@ -35,12 +35,19 @@ public class Farmer {
     @Column
     private Integer age;
 
+    @Column(name = "is_demo")
+    private Boolean isDemo = false;
+
     @Column(name = "aadhaar_hash", length = 255)
     private String aadhaarHash;
 
     @Lob
     @Column(name = "profile_photo_url")
     private String profilePhotoUrl;
+
+    @com.fasterxml.jackson.annotation.JsonIgnore
+    @Column(name = "profile_photo_path", length = 300)
+    private String profilePhotoPath;
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
@@ -65,8 +72,8 @@ public class Farmer {
 
     @PrePersist
     protected void onCreate() {
-        this.createdAt = LocalDateTime.now();
-        this.updatedAt = LocalDateTime.now();
+        if (this.createdAt == null) this.createdAt = LocalDateTime.now();
+        if (this.updatedAt == null) this.updatedAt = LocalDateTime.now();
     }
 
     @PreUpdate
@@ -99,11 +106,17 @@ public class Farmer {
     public Integer getAge() { return age; }
     public void setAge(Integer age) { this.age = age; }
 
+    public Boolean getIsDemo() { return isDemo; }
+    public void setIsDemo(Boolean isDemo) { this.isDemo = isDemo; }
+
     public String getAadhaarHash() { return aadhaarHash; }
     public void setAadhaarHash(String aadhaarHash) { this.aadhaarHash = aadhaarHash; }
 
     public String getProfilePhotoUrl() { return profilePhotoUrl; }
     public void setProfilePhotoUrl(String profilePhotoUrl) { this.profilePhotoUrl = profilePhotoUrl; }
+
+    public String getProfilePhotoPath() { return profilePhotoPath; }
+    public void setProfilePhotoPath(String profilePhotoPath) { this.profilePhotoPath = profilePhotoPath; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }

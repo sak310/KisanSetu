@@ -86,5 +86,6 @@ public class HistoricalMarketPrice {
     public String getSourceRecordId() { return sourceRecordId; }
     public void setSourceRecordId(String sourceRecordId) { this.sourceRecordId = sourceRecordId; }
     public LocalDateTime getImportedAt() { return importedAt; }
+    public void setImportedAt(LocalDateTime importedAt) { this.importedAt = importedAt; }
 }
 

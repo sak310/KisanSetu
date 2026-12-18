@@ -24,5 +24,21 @@ public class SchemeController {
     public ResponseEntity<SchemeDto> getSchemeById(@PathVariable Long id) {
         return ResponseEntity.ok(schemeService.getSchemeById(id));
     }
+
+    @GetMapping("/offices/nearby")
+    public ResponseEntity<java.util.Map<String, Object>> getNearbyAgricultureOffices(
+            @RequestParam(required = false) String district,
+            @RequestParam(required = false) String village,
+            @RequestParam(required = false) String pincode,
+            @RequestParam(required = false) Double lat,
+            @RequestParam(required = false) Double lon,
+            @RequestParam(defaultValue = "8") int limit) {
+        return ResponseEntity.ok(schemeService.getNearbyAgricultureOffices(district, village, pincode, lat, lon, limit));
+    }
+
+    @GetMapping("/sources-status")
+    public ResponseEntity<java.util.Map<String, Object>> getSchemeSourcesStatus() {
+        return ResponseEntity.ok(schemeService.getSchemeSourcesStatus());
+    }
 }
 

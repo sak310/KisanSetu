@@ -23,8 +23,17 @@ public class User {
     @Column(nullable = false, length = 20)
     private String mobile;
 
+    @Column(length = 150)
+    private String email;
+
     @Column(nullable = false, length = 30)
     private String role = "FARMER";
+
+    @Column(nullable = false)
+    private Boolean active = true;
+
+    @Column(name = "is_demo")
+    private Boolean isDemo = false;
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
@@ -48,8 +57,8 @@ public class User {
 
     @PrePersist
     protected void onCreate() {
-        this.createdAt = LocalDateTime.now();
-        this.updatedAt = LocalDateTime.now();
+        if (this.createdAt == null) this.createdAt = LocalDateTime.now();
+        if (this.updatedAt == null) this.updatedAt = LocalDateTime.now();
     }
 
     @PreUpdate
@@ -73,8 +82,17 @@ public class User {
     public String getMobile() { return mobile; }
     public void setMobile(String mobile) { this.mobile = mobile; }
 
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
     public String getRole() { return role; }
     public void setRole(String role) { this.role = role; }
+
+    public Boolean getActive() { return active; }
+    public void setActive(Boolean active) { this.active = active; }
+
+    public Boolean getIsDemo() { return isDemo; }
+    public void setIsDemo(Boolean isDemo) { this.isDemo = isDemo; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }

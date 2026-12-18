@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" name="com.kisansetu.service.SupplyChainCropLossAnd250DemoTest" time="53.5" tests="4" errors="0" skipped="0" failures="0">
+  <properties/>
+  <testcase name="supplyChainConnectsOnlyActiveGrowingCropsAndExcludesPlanned" classname="com.kisansetu.service.SupplyChainCropLossAnd250DemoTest" time="5.082"/>
+  <testcase name="adminPortalUpgradeDashboardFarmersCropStatsSupplyChainAndRegistrationNotifs" classname="com.kisansetu.service.SupplyChainCropLossAnd250DemoTest" time="1.307"/>
+  <testcase name="fullCropLossAdminReviewAndSchemeRecommendationWorkflow" classname="com.kisansetu.service.SupplyChainCropLossAnd250DemoTest" time="1.171"/>
+  <testcase name="demo550FarmersAreUniqueIdempotentAndCanAuthenticate" classname="com.kisansetu.service.SupplyChainCropLossAnd250DemoTest" time="21.972"/>
+</testsuite>

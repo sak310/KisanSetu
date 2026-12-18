@@ -2,6 +2,7 @@ package com.kisansetu.entity;
 
 import javax.persistence.*;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "market_prices")
@@ -58,6 +59,9 @@ public class MarketPrice {
     @Column(name = "is_estimated")
     private Boolean isEstimated = false;
 
+    @Transient
+    private LocalDateTime fetchedAt;
+
     public MarketPrice() {}
 
     // Getters and Setters
@@ -108,5 +112,8 @@ public class MarketPrice {
 
     public Boolean getIsEstimated() { return isEstimated; }
     public void setIsEstimated(Boolean isEstimated) { this.isEstimated = isEstimated; }
+
+    public LocalDateTime getFetchedAt() { return fetchedAt; }
+    public void setFetchedAt(LocalDateTime fetchedAt) { this.fetchedAt = fetchedAt; }
 }
 

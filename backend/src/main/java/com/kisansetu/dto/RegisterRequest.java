@@ -33,6 +33,10 @@ public class RegisterRequest {
     private Integer age;
     private String aadhaar;
 
+    @javax.validation.constraints.Email(message = "Please enter a valid email address")
+    @Size(max = 150, message = "Email cannot exceed 150 characters")
+    private String email;
+
     public RegisterRequest() {}
 
     // Getters and Setters
@@ -62,5 +66,8 @@ public class RegisterRequest {
 
     public String getAadhaar() { return aadhaar; }
     public void setAadhaar(String aadhaar) { this.aadhaar = aadhaar; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 }
 

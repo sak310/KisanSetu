@@ -6,8 +6,13 @@ echo  KisanSetu Spring Boot Backend (Farmer Platform)
 echo  Port: 8080 ^| Profiles: Dev H2 (default) / MySQL
 echo =========================================================
 
-powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0ensure-port.ps1" -Port 8080
-if %ERRORLEVEL% NEQ 0 (
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0ensure-port.ps1" -Port 8080 -AllowHealthyRunning
+set "PORT_EXIT=%ERRORLEVEL%"
+if %PORT_EXIT% EQU 99 (
+    echo [INFO] KisanSetu backend is already running and healthy on port 8080.
+    exit /b 0
+)
+if %PORT_EXIT% NEQ 0 (
     pause
     exit /b 1
 )

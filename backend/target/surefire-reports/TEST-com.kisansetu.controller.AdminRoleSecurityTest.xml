@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" name="com.kisansetu.controller.AdminRoleSecurityTest" time="66.734" tests="2" errors="0" skipped="0" failures="0">
+  <properties/>
+  <testcase name="enforcesStrictRoleSeparationBetweenFarmerAndAdmin" classname="com.kisansetu.controller.AdminRoleSecurityTest" time="3.342"/>
+  <testcase name="adminDashboardFarmerManagementStatusToggleAndCsvExportWorkEndToEnd" classname="com.kisansetu.controller.AdminRoleSecurityTest" time="19.88"/>
+</testsuite>

@@ -10,6 +10,7 @@ import com.kisansetu.service.HistoricalDataWarehouseService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -18,10 +19,11 @@ import java.util.*;
 /**
  * Developer/admin backend data management endpoints for monitoring 5-year warehouse coverage,
  * inspecting missing months/years, retrying failed imports, and uploading CSV/XLSX datasets.
- * Secured via JWT authentication in SecurityConfig; KisanSetu retains a single Farmer Portal UI.
+ * Secured strictly with ROLE_ADMIN in SecurityConfig and method security.
  */
 @RestController
 @RequestMapping("/api/v1/admin/data")
+@PreAuthorize("hasRole('ADMIN')")
 public class AdminDataController {
 
     @Autowired

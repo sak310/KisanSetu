@@ -7,11 +7,13 @@ import com.kisansetu.service.HistoricalDataWarehouseService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.security.SecureRandom;
 import java.time.LocalDate;
 import java.util.*;
 
@@ -50,17 +52,38 @@ public class DataInitializer implements CommandLineRunner {
     @Autowired
     private HistoricalDataWarehouseService historicalDataWarehouseService;
 
+    @Autowired(required = false)
+    private com.kisansetu.service.DemoFarmerSeederService demoFarmerSeederService;
+
+    @Value("${kisansetu.admin.username:admin}")
+    private String adminUsername;
+
+    @Value("${kisansetu.admin.password:}")
+    private String configuredAdminPassword;
+
+    @Value("${kisansetu.admin.full-name:KisanSetu Administrator}")
+    private String adminFullName;
+
     @Override
     public void run(String... args) throws Exception {
+        long startMs = System.currentTimeMillis();
         log.info("Initializing KisanSetu baseline seed data...");
 
         initDemoFarmer();
+        initAdminAccount();
         initCrops();
         initMarkets();
         initSchemes();
         initMarketPrices();
+        if (demoFarmerSeederService != null) {
+            demoFarmerSeederService.seedDemoFarmersIfNeeded();
+        }
 
-        log.info("KisanSetu baseline seed data initialized successfully.");
+        Runtime rt = Runtime.getRuntime();
+        long usedMb = (rt.totalMemory() - rt.freeMemory()) / (1024L * 1024L);
+        long maxMb = rt.maxMemory() / (1024L * 1024L);
+        log.info("KisanSetu baseline seed data initialized successfully in {}ms (Heap used={}MB / max={}MB).",
+                (System.currentTimeMillis() - startMs), usedMb, maxMb);
     }
 
     private void initDemoFarmer() {
@@ -114,6 +137,45 @@ public class DataInitializer implements CommandLineRunner {
             farm.setDripAvailable(true);
             farm.setStorageAvailable(false);
             farmRepository.save(farm);
+        }
+    }
+
+    private void initAdminAccount() {
+        String uname = (adminUsername != null && !adminUsername.trim().isEmpty()) ? adminUsername.trim() : "admin";
+        String envPwd = configuredAdminPassword != null ? configuredAdminPassword.trim() : "";
+
+        Optional<User> existingOpt = userRepository.findByUsername(uname);
+        if (!envPwd.isEmpty()) {
+            User adminUser = existingOpt.orElseGet(() -> new User(
+                    uname,
+                    passwordEncoder.encode(envPwd),
+                    (adminFullName != null && !adminFullName.trim().isEmpty()) ? adminFullName.trim() : "KisanSetu Administrator",
+                    "9000000000",
+                    "ADMIN"
+            ));
+            adminUser.setRole("ADMIN");
+            adminUser.setActive(true);
+            adminUser.setPassword(passwordEncoder.encode(envPwd));
+            userRepository.save(adminUser);
+            log.info("Initialized/synced ROLE_ADMIN account '{}' from environment configuration (no farmer record created).", uname);
+            return;
+        }
+
+        if (!userRepository.existsByRoleIgnoreCase("ADMIN")) {
+            // Generate one-time cryptographic bootstrap password at runtime — NEVER hardcoded in source code
+            byte[] bytes = new byte[12];
+            new SecureRandom().nextBytes(bytes);
+            String randomPwd = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+            User adminUser = new User(
+                    uname,
+                    passwordEncoder.encode(randomPwd),
+                    (adminFullName != null && !adminFullName.trim().isEmpty()) ? adminFullName.trim() : "KisanSetu Administrator",
+                    "9000000000",
+                    "ADMIN"
+            );
+            adminUser.setActive(true);
+            userRepository.save(adminUser);
+            log.warn("Created ROLE_ADMIN account '{}' using random runtime password (set KISANSETU_ADMIN_PASSWORD env var for deterministic Admin login).", uname);
         }
     }
 

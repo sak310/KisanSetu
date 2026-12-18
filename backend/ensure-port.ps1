@@ -27,20 +27,7 @@ if ($connsPre -and $AllowHealthyRunning) {
     }
 }
 
-# 1. Stop any lingering duplicate KisanSetu backend / MavenWrapperMain instances outside our launcher chain
-$javaProcs = Get-CimInstance Win32_Process -Filter "Name LIKE 'java%'" -ErrorAction SilentlyContinue
-foreach ($jp in $javaProcs) {
-    $jid = [int]$jp.ProcessId
-    if ($ancestors.Contains($jid)) { continue }
-    $jcmd = [string]$jp.CommandLine
-    if ($jcmd -match 'com\.kisansetu\.KisanSetuApplication|kisansetu-backend|kisan-setu-backend' -or
-        ($jcmd -match 'MavenWrapperMain' -and $jcmd -match 'KisanSetu')) {
-        Write-Host "[INFO] Stopping previous KisanSetu JVM/Maven process (PID $jid)..." -ForegroundColor Yellow
-        Stop-Process -Id $jid -Force -ErrorAction SilentlyContinue
-    }
-}
-
-# 2. Check port availability explicitly
+# 1. Inspect and stop only a KisanSetu backend instance actually listening on $Port
 $conns = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue
 if ($conns) {
     $pids = $conns | Select-Object -ExpandProperty OwningProcess -Unique

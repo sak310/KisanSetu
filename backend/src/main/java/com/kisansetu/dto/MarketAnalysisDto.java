@@ -7,12 +7,18 @@ import java.util.List;
 public class MarketAnalysisDto {
 
     private String cropName;
+    private String stateName;
     private String district;
     private String marketName;
     private String marketDistrict;
     private String variety;
-    private String unit = "Quintal";
+    private String unit = "INR/Quintal";
     private String dataSource;
+    private String dataFreshnessStatus;
+    private LocalDateTime lastFetchedAt;
+    private Boolean arrivalsAvailable;
+    private String arrivalUnit;
+    private String arrivalLimitationCode;
 
     private boolean dataAvailable;
     private boolean sufficientHistory;
@@ -113,6 +119,7 @@ public class MarketAnalysisDto {
     private Double evaluationMae;
     private Double evaluationRmse;
     private Double evaluationMapePct;
+    private Double evaluationR2;
 
     private Boolean supplyForecastAvailable;
     private String supplyForecastMethod;
@@ -125,7 +132,91 @@ public class MarketAnalysisDto {
     private String districtProductionYear;
     private String districtProductionSource;
 
+    // Multi-Factor Python ML & Regional Supply Integration
+    private Boolean mlUsed;
+    private String mlModelName;
+    private String mlModelScope;
+    private String mlModelVersion;
+    private String mlDatasetVersion;
+    private Double mlR2;
+    private Double mlTestMae;
+    private Double mlTestRmse;
+    private Double mlConfidenceScore;
+    private String mlExplanation;
+    private Double estimatedDistrictSupplyTonnes;
+    private Double estimatedDistrictYieldKgHa;
+    private String expectedSupplySignal;
+    private Double weatherRainfallDeviationPct;
+    private Integer confirmedFarmerPlanCount;
+    private Double confirmedFarmerPlanAcres;
+    private Double confirmedFarmerPlanTonnes;
+
     private List<YearlySummaryDto> yearSummaries;
+    private List<MarketComparisonRowDto> marketComparisons;
+
+    public String getStateName() { return stateName; }
+    public void setStateName(String stateName) { this.stateName = stateName; }
+    public String getDataFreshnessStatus() { return dataFreshnessStatus; }
+    public void setDataFreshnessStatus(String dataFreshnessStatus) { this.dataFreshnessStatus = dataFreshnessStatus; }
+    public LocalDateTime getLastFetchedAt() { return lastFetchedAt; }
+    public void setLastFetchedAt(LocalDateTime lastFetchedAt) { this.lastFetchedAt = lastFetchedAt; }
+    public Boolean getArrivalsAvailable() { return arrivalsAvailable; }
+    public void setArrivalsAvailable(Boolean arrivalsAvailable) { this.arrivalsAvailable = arrivalsAvailable; }
+    public String getArrivalUnit() { return arrivalUnit; }
+    public void setArrivalUnit(String arrivalUnit) { this.arrivalUnit = arrivalUnit; }
+    public String getArrivalLimitationCode() { return arrivalLimitationCode; }
+    public void setArrivalLimitationCode(String arrivalLimitationCode) { this.arrivalLimitationCode = arrivalLimitationCode; }
+    public List<MarketComparisonRowDto> getMarketComparisons() { return marketComparisons; }
+    public void setMarketComparisons(List<MarketComparisonRowDto> marketComparisons) { this.marketComparisons = marketComparisons; }
+
+    public static class MarketComparisonRowDto {
+        private String state;
+        private String district;
+        private String mandiName;
+        private String variety;
+        private String grade;
+        private LocalDate arrivalDate;
+        private Boolean liveToday;
+        private Double minPrice;
+        private Double maxPrice;
+        private Double modalPrice;
+        private String priceUnit = "INR/Quintal";
+        private Double arrivalQuantity;
+        private String arrivalUnit;
+        private String dataSource;
+        private LocalDateTime lastFetchedAt;
+
+        public String getState() { return state; }
+        public void setState(String state) { this.state = state; }
+        public String getDistrict() { return district; }
+        public void setDistrict(String district) { this.district = district; }
+        public String getMandiName() { return mandiName; }
+        public void setMandiName(String mandiName) { this.mandiName = mandiName; }
+        public String getVariety() { return variety; }
+        public void setVariety(String variety) { this.variety = variety; }
+        public String getGrade() { return grade; }
+        public void setGrade(String grade) { this.grade = grade; }
+        public LocalDate getArrivalDate() { return arrivalDate; }
+        public void setArrivalDate(LocalDate arrivalDate) { this.arrivalDate = arrivalDate; }
+        public Boolean getLiveToday() { return liveToday; }
+        public void setLiveToday(Boolean liveToday) { this.liveToday = liveToday; }
+        public Double getMinPrice() { return minPrice; }
+        public void setMinPrice(Double minPrice) { this.minPrice = minPrice; }
+        public Double getMaxPrice() { return maxPrice; }
+        public void setMaxPrice(Double maxPrice) { this.maxPrice = maxPrice; }
+        public Double getModalPrice() { return modalPrice; }
+        public void setModalPrice(Double modalPrice) { this.modalPrice = modalPrice; }
+        public String getPriceUnit() { return priceUnit; }
+        public void setPriceUnit(String priceUnit) { this.priceUnit = priceUnit; }
+        public Double getArrivalQuantity() { return arrivalQuantity; }
+        public void setArrivalQuantity(Double arrivalQuantity) { this.arrivalQuantity = arrivalQuantity; }
+        public String getArrivalUnit() { return arrivalUnit; }
+        public void setArrivalUnit(String arrivalUnit) { this.arrivalUnit = arrivalUnit; }
+        public String getDataSource() { return dataSource; }
+        public void setDataSource(String dataSource) { this.dataSource = dataSource; }
+        public LocalDateTime getLastFetchedAt() { return lastFetchedAt; }
+        public void setLastFetchedAt(LocalDateTime lastFetchedAt) { this.lastFetchedAt = lastFetchedAt; }
+    }
 
     public static class PricePointDto {
         private LocalDate date;
@@ -366,6 +457,8 @@ public class MarketAnalysisDto {
     public void setEvaluationRmse(Double evaluationRmse) { this.evaluationRmse = evaluationRmse; }
     public Double getEvaluationMapePct() { return evaluationMapePct; }
     public void setEvaluationMapePct(Double evaluationMapePct) { this.evaluationMapePct = evaluationMapePct; }
+    public Double getEvaluationR2() { return evaluationR2; }
+    public void setEvaluationR2(Double evaluationR2) { this.evaluationR2 = evaluationR2; }
     public Boolean getSupplyForecastAvailable() { return supplyForecastAvailable; }
     public void setSupplyForecastAvailable(Boolean supplyForecastAvailable) { this.supplyForecastAvailable = supplyForecastAvailable; }
     public String getSupplyForecastMethod() { return supplyForecastMethod; }
@@ -384,6 +477,41 @@ public class MarketAnalysisDto {
     public void setDistrictProductionSource(String districtProductionSource) { this.districtProductionSource = districtProductionSource; }
     public List<YearlySummaryDto> getYearSummaries() { return yearSummaries; }
     public void setYearSummaries(List<YearlySummaryDto> yearSummaries) { this.yearSummaries = yearSummaries; }
+
+    public Boolean getMlUsed() { return mlUsed; }
+    public void setMlUsed(Boolean mlUsed) { this.mlUsed = mlUsed; }
+    public String getMlModelName() { return mlModelName; }
+    public void setMlModelName(String mlModelName) { this.mlModelName = mlModelName; }
+    public String getMlModelScope() { return mlModelScope; }
+    public void setMlModelScope(String mlModelScope) { this.mlModelScope = mlModelScope; }
+    public String getMlModelVersion() { return mlModelVersion; }
+    public void setMlModelVersion(String mlModelVersion) { this.mlModelVersion = mlModelVersion; }
+    public String getMlDatasetVersion() { return mlDatasetVersion; }
+    public void setMlDatasetVersion(String mlDatasetVersion) { this.mlDatasetVersion = mlDatasetVersion; }
+    public Double getMlR2() { return mlR2; }
+    public void setMlR2(Double mlR2) { this.mlR2 = mlR2; }
+    public Double getMlTestMae() { return mlTestMae; }
+    public void setMlTestMae(Double mlTestMae) { this.mlTestMae = mlTestMae; }
+    public Double getMlTestRmse() { return mlTestRmse; }
+    public void setMlTestRmse(Double mlTestRmse) { this.mlTestRmse = mlTestRmse; }
+    public Double getMlConfidenceScore() { return mlConfidenceScore; }
+    public void setMlConfidenceScore(Double mlConfidenceScore) { this.mlConfidenceScore = mlConfidenceScore; }
+    public String getMlExplanation() { return mlExplanation; }
+    public void setMlExplanation(String mlExplanation) { this.mlExplanation = mlExplanation; }
+    public Double getEstimatedDistrictSupplyTonnes() { return estimatedDistrictSupplyTonnes; }
+    public void setEstimatedDistrictSupplyTonnes(Double estimatedDistrictSupplyTonnes) { this.estimatedDistrictSupplyTonnes = estimatedDistrictSupplyTonnes; }
+    public Double getEstimatedDistrictYieldKgHa() { return estimatedDistrictYieldKgHa; }
+    public void setEstimatedDistrictYieldKgHa(Double estimatedDistrictYieldKgHa) { this.estimatedDistrictYieldKgHa = estimatedDistrictYieldKgHa; }
+    public String getExpectedSupplySignal() { return expectedSupplySignal; }
+    public void setExpectedSupplySignal(String expectedSupplySignal) { this.expectedSupplySignal = expectedSupplySignal; }
+    public Double getWeatherRainfallDeviationPct() { return weatherRainfallDeviationPct; }
+    public void setWeatherRainfallDeviationPct(Double weatherRainfallDeviationPct) { this.weatherRainfallDeviationPct = weatherRainfallDeviationPct; }
+    public Integer getConfirmedFarmerPlanCount() { return confirmedFarmerPlanCount; }
+    public void setConfirmedFarmerPlanCount(Integer confirmedFarmerPlanCount) { this.confirmedFarmerPlanCount = confirmedFarmerPlanCount; }
+    public Double getConfirmedFarmerPlanAcres() { return confirmedFarmerPlanAcres; }
+    public void setConfirmedFarmerPlanAcres(Double confirmedFarmerPlanAcres) { this.confirmedFarmerPlanAcres = confirmedFarmerPlanAcres; }
+    public Double getConfirmedFarmerPlanTonnes() { return confirmedFarmerPlanTonnes; }
+    public void setConfirmedFarmerPlanTonnes(Double confirmedFarmerPlanTonnes) { this.confirmedFarmerPlanTonnes = confirmedFarmerPlanTonnes; }
 
     public static class YearlySummaryDto {
         private Integer year;

@@ -36,6 +36,10 @@ public class CropRecommendationEngineService {
 
         String district = nonBlank(districtOverride, farm != null ? farm.getDistrict() : null, "Pune");
         String cleanDistrict = MarketRecordIngestionService.normalizeDistrict(district.split(",")[0].trim());
+        MaharashtraGeoCatalog.DistrictInfo districtMeta = MaharashtraGeoCatalog.findDistrict(cleanDistrict);
+        if (districtMeta != null) {
+            cleanDistrict = districtMeta.canonicalName;
+        }
         String soilRaw = nonBlank(soilOverride, farm != null ? farm.getSoilType() : null, "Black");
         String soilNorm = normalizeSoil(soilRaw);
         String fertility = nonBlank(farm != null ? farm.getSoilFertility() : null, null, "Medium");
@@ -83,6 +87,7 @@ public class CropRecommendationEngineService {
         used.put("farmingMethod", farm != null ? farm.getFarmingMethod() : "Modern");
         used.put("previousCrops", farm != null ? farm.getPreviousCrops() : null);
         used.put("preferredCrops", farm != null ? farm.getPreferredCrops() : null);
+        used.put("cropPlanConfirmed", farm != null && Boolean.TRUE.equals(farm.getCropPlanConfirmed()));
         used.put("activeCrop", activeCrop);
         bundle.setParametersUsed(used);
 
@@ -102,6 +107,8 @@ public class CropRecommendationEngineService {
         FarmPredictionBundleDto.CropSuitabilityItem activeAssessment = null;
 
         boolean anyMarketMissingArrivals = false;
+        boolean anyDistrictPriceMatched = false;
+        boolean anyDistrictProdMatched = false;
 
         for (AgronomicCatalog.CropAgronomicProfile prof : AgronomicCatalog.getAllProfiles()) {
             MarketAnalysisDto ma = marketService.analyzeCropMarketForHarvest(
@@ -110,13 +117,20 @@ public class CropRecommendationEngineService {
             if (ma != null && "INSUFFICIENT_DATA".equals(ma.getSupplyStatusCode())) {
                 anyMarketMissingArrivals = true;
             }
+            if (ma != null && ma.isDataAvailable() && ma.getMarketDistrict() != null
+                    && cleanDistrict.equalsIgnoreCase(MarketRecordIngestionService.normalizeDistrict(ma.getMarketDistrict()))) {
+                anyDistrictPriceMatched = true;
+            }
 
             List<HistoricalCropProduction> distProd = historicalCropProductionRepository != null
                     ? historicalCropProductionRepository.findByDistrictAndCropOrderByYearDesc(cleanDistrict, prof.name)
                     : Collections.emptyList();
+            if (distProd != null && !distProd.isEmpty()) {
+                anyDistrictProdMatched = true;
+            }
 
             FarmPredictionBundleDto.CropSuitabilityItem item = scoreCropForFarm(
-                    prof, farm, soilNorm, fertility, soilPh, irrigationType, waterAvail,
+                    prof, cleanDistrict, farm, soilNorm, fertility, soilPh, irrigationType, waterAvail,
                     seasonNorm, sowingDate, acres, weather, prevList, prefList, ma, distProd);
 
             evaluated.add(item);
@@ -130,6 +144,14 @@ public class CropRecommendationEngineService {
         if (anyMarketMissingArrivals) {
             missingNotices.add("INSUFFICIENT_ARRIVAL_DATA");
         }
+        if (!anyDistrictPriceMatched) {
+            missingNotices.add("SPARSE_DISTRICT_MARKET_DATA");
+        }
+        if (!anyDistrictProdMatched && historicalCropProductionRepository != null) {
+            missingNotices.add("SPARSE_DISTRICT_PRODUCTION_DATA");
+        }
+        used.put("districtMarketDataAvailable", anyDistrictPriceMatched);
+        used.put("districtProductionDataAvailable", anyDistrictProdMatched);
         bundle.setMissingDataNotices(missingNotices);
 
         // Sort strictly by agricultural suitability gate first, then combined agronomic+economic score
@@ -150,6 +172,7 @@ public class CropRecommendationEngineService {
 
     private FarmPredictionBundleDto.CropSuitabilityItem scoreCropForFarm(
             AgronomicCatalog.CropAgronomicProfile prof,
+            String selectedDistrict,
             FarmDto farm,
             String soilNorm,
             String fertility,
@@ -165,7 +188,7 @@ public class CropRecommendationEngineService {
             MarketAnalysisDto ma,
             List<HistoricalCropProduction> distProd) {
 
-        // 1. Soil Compatibility (0..35) - gracefully handles "Unknown" / "Don't Know" without blocking
+        // 1. Soil Compatibility (0..35) - handles "Unknown" gracefully and incorporates optional soil pH when provided
         double soilScore;
         String soilCompat, soilReason;
         if ("unknown".equals(soilNorm) || "other".equals(soilNorm)) {
@@ -185,13 +208,24 @@ public class CropRecommendationEngineService {
             soilCompat = "LOW";
             soilReason = "SOIL_MISMATCH";
         }
-        soilScore += 2.5;
+        if (soilPh != null && soilPh > 0) {
+            if (soilPh >= prof.minPh && soilPh <= prof.maxPh) {
+                soilScore += 3.0;
+            } else {
+                soilScore = Math.max(8.0, soilScore - 3.5);
+                if ("HIGH".equals(soilCompat)) soilCompat = "MODERATE";
+            }
+        } else {
+            soilScore += 2.5;
+        }
 
-        // 2. Water & Irrigation Compatibility (0..35)
+        // 2. Water & Irrigation Compatibility (0..35) - incorporates irrigated vs rain-fed area share when saved
         String wUpper = waterAvail.toUpperCase();
         String irrLower = irrigationType.toLowerCase();
         boolean hasDrip = irrLower.contains("drip") || (farm != null && Boolean.TRUE.equals(farm.getDripAvailable()));
-        boolean isRainfedOnly = irrLower.contains("rain");
+        Double irrShareAcres = farm != null ? farm.getIrrigatedAreaAcres() : null;
+        boolean hasIrrigatedRatioLow = (irrShareAcres != null && acres > 0 && (irrShareAcres / acres) < 0.25 && irrShareAcres >= 0);
+        boolean isRainfedOnly = irrLower.contains("rain") || (hasIrrigatedRatioLow && "LOW".equals(wUpper));
 
         double waterScore;
         String waterCompat, waterReason;
@@ -358,6 +392,8 @@ public class CropRecommendationEngineService {
 
         item.setCultivationDurationDays(prof.durationDays);
         item.setCultivationDurationMonths(Math.round((prof.durationDays / 30.0) * 10.0) / 10.0);
+        item.setWaterRequirementLevel(prof.waterNeed);
+        item.setSowingPeriodLabel(seasonNorm + " (" + sowingDate.toString() + ")");
         item.setExpectedYieldPerAcreMin(yMinAcre);
         item.setExpectedYieldPerAcreMax(yMaxAcre);
         item.setExpectedTotalYieldMin(totalYMin);
@@ -413,11 +449,114 @@ public class CropRecommendationEngineService {
             econScore = Math.max(0.0, Math.min(100.0, 45.0 + (roiPct * 0.25)));
             if ("INCREASING".equals(ma.getPriceStatusCode())) econScore = Math.min(100.0, econScore + 10.0);
             else if ("DECREASING".equals(ma.getPriceStatusCode())) econScore = Math.max(0.0, econScore - 10.0);
+            if ("TIGHT_SUPPLY".equals(ma.getExpectedSupplySignal())) econScore = Math.min(100.0, econScore + 5.0);
+            else if ("HIGH_SUPPLY".equals(ma.getExpectedSupplySignal())) econScore = Math.max(0.0, econScore - 5.0);
         } else {
             item.setUnfavorableMarket(false);
             item.setMarketWarningCode("MARKET_DATA_UNAVAILABLE");
             econScore = 30.0; // Lower economic certainty score when no verified market price exists
         }
+
+        if (ma != null) {
+            item.setLatestMandiPrice(ma.getCurrentPrice() != null ? round2(ma.getCurrentPrice()) : null);
+            item.setLatestMandiDate(ma.getCurrentPriceDate());
+            boolean distMatched = ma.isDataAvailable() && ma.getMarketDistrict() != null && selectedDistrict != null
+                    && selectedDistrict.equalsIgnoreCase(MarketRecordIngestionService.normalizeDistrict(ma.getMarketDistrict()));
+            item.setDistrictDataAvailable(distMatched);
+            item.setMlModelName(ma.getMlModelName());
+            item.setMlR2(ma.getMlR2());
+            item.setMlConfidenceScore(ma.getMlConfidenceScore());
+            item.setExpectedSupplySignal(ma.getExpectedSupplySignal());
+            item.setEstimatedDistrictSupplyTonnes(ma.getEstimatedDistrictSupplyTonnes());
+            item.setConfirmedFarmerPlanCount(ma.getConfirmedFarmerPlanCount());
+            item.setConfirmedFarmerPlanAcres(ma.getConfirmedFarmerPlanAcres());
+            item.setWeatherRainfallDeviationPct(ma.getWeatherRainfallDeviationPct());
+            item.setDataFreshnessLabel(ma.getDataFreshnessStatus() != null ? ma.getDataFreshnessStatus() : "HISTORICAL");
+
+            Double evalMae = Boolean.TRUE.equals(ma.getMlUsed()) && ma.getMlTestMae() != null ? ma.getMlTestMae() : ma.getEvaluationMae();
+            Double evalRmse = Boolean.TRUE.equals(ma.getMlUsed()) && ma.getMlTestRmse() != null ? ma.getMlTestRmse() : ma.getEvaluationRmse();
+            Double evalR2 = Boolean.TRUE.equals(ma.getMlUsed()) && ma.getMlR2() != null ? ma.getMlR2() : ma.getEvaluationR2();
+            item.setEvaluationMae(evalMae);
+            item.setEvaluationRmse(evalRmse);
+            item.setEvaluationR2(evalR2);
+            item.setEvaluationSampleCount(ma.getEvaluationSampleCount());
+
+            boolean r2Positive = evalR2 == null || evalR2 > 0.0;
+            boolean validatedForecast = ma.isForecastAvailable() && ma.getHarvestMonthExpectedPrice() != null
+                    && ((Boolean.TRUE.equals(ma.getMlUsed()) && (ma.getMlR2() == null || ma.getMlR2() > 0.0))
+                        || (!Boolean.TRUE.equals(ma.getMlUsed()) && r2Positive));
+            item.setPredictedPriceValidated(validatedForecast);
+
+            String supplySrc = Boolean.TRUE.equals(ma.getArrivalsAvailable())
+                    ? "AGMARKNET Verified Arrivals"
+                    : (ma.getExpectedSupplySignal() != null ? "DES Historical + Confirmed Farm Plans" : "Insufficient Arrival Data");
+            item.setSupplySource(supplySrc);
+
+            Double conf = ma.getMlConfidenceScore();
+            item.setConfidenceLabel(conf != null ? (conf >= 80 ? "HIGH (" + Math.round(conf) + "%)"
+                    : (conf >= 60 ? "MODERATE (" + Math.round(conf) + "%)" : "LOW (" + Math.round(conf) + "%)"))
+                    : (hasPrice ? (validatedForecast ? "STATISTICAL" : "LATEST_PRICE_ONLY") : "INSUFFICIENT_DATA"));
+
+            if (!hasPrice) {
+                item.setLimitationNotice("No verified mandi price history available for this crop; showing agronomic suitability only.");
+            } else if (!distMatched) {
+                item.setLimitationNotice("Selected district (" + selectedDistrict + ") lacks crop-specific market records; referencing nearest statewide APMC (" + (ma.getMarketDistrict() != null ? ma.getMarketDistrict() : "Maharashtra") + ").");
+            } else if (!validatedForecast) {
+                if (evalR2 != null && evalR2 <= 0.0) {
+                    item.setLimitationNotice("Chronological holdout validation R\u00B2 (" + evalR2 + ") is below validation threshold; forward price projection withheld (showing latest verified mandi price).");
+                } else {
+                    item.setLimitationNotice("Historical sample count insufficient for validated forward price forecast; showing latest reported mandi price.");
+                }
+            }
+        } else {
+            item.setDistrictDataAvailable(false);
+            item.setPredictedPriceValidated(false);
+            item.setDataFreshnessLabel("UNAVAILABLE");
+            item.setConfidenceLabel("INSUFFICIENT_DATA");
+            item.setSupplySource("Insufficient Data");
+            item.setLimitationNotice("Market data unavailable; ranked by verified ICAR agronomic rules.");
+        }
+        item.setRecommendedSeason(String.join(" / ", prof.seasons));
+
+        List<String> advList = new ArrayList<>();
+        List<String> riskList = new ArrayList<>();
+        if ("HIGH".equals(soilCompat)) advList.add("Ideal match for " + soilNorm + " soil");
+        else if ("LOW".equals(soilCompat)) riskList.add("Soil mismatch (" + soilNorm + " is suboptimal)");
+        if ("HIGH".equals(waterCompat)) advList.add("Irrigation & water availability well matched (" + prof.waterNeed + " demand)");
+        else if ("LOW".equals(waterCompat)) riskList.add("High water stress risk (" + prof.waterNeed + " need vs " + waterAvail + " supply)");
+        if (hasDrip && prof.dripFriendly) advList.add("Responsive to drip irrigation (+yield efficiency)");
+        if ("HIGH".equals(climateCompat)) advList.add("Fits " + seasonNorm + " sowing window & district rainfall");
+        else if ("LOW".equals(climateCompat)) riskList.add("Off-season planting window risk for " + seasonNorm);
+        if ("LEGUME".equals(prof.rotationFamily) && !prevCrops.isEmpty() && !prevCrops.contains(normLower)) {
+            advList.add("Legume nitrogen-fixation benefit in crop rotation");
+        } else if (prevCrops.contains(normLower)) {
+            riskList.add("Continuous repeat cropping risk (same crop as previous season)");
+        }
+        if (hasPrice && ma != null) {
+            if ("INCREASING".equals(ma.getPriceStatusCode())) advList.add("Upward modal price trend in AGMARKNET series");
+            else if ("DECREASING".equals(ma.getPriceStatusCode())) riskList.add("Recent downward market price pressure");
+        }
+        if (histAvgYieldKgHa != null) advList.add("Verified DES district yield benchmark available");
+        else riskList.add("District DES crop yield history not reported (using agronomic range)");
+        if (Boolean.TRUE.equals(item.getPredictedPriceValidated()) && item.getEstimatedNetProfitMid() != null && item.getEstimatedNetProfitMid() < 0) {
+            riskList.add("Projected harvest revenue may not cover estimated cultivation cost");
+        }
+        item.setAdvantages(advList);
+        item.setRisks(riskList);
+        StringBuilder exp = new StringBuilder();
+        exp.append("Soil: ").append(soilCompat).append(", Water: ").append(waterCompat)
+                .append(", Climate: ").append(climateCompat).append(".");
+        if ("LEGUME".equals(prof.rotationFamily) && !prevCrops.isEmpty() && !prevCrops.contains(normLower)) {
+            exp.append(" Fits crop rotation after ").append(String.join(", ", prevCrops)).append(".");
+        }
+        if (ma != null && ma.getExpectedSupplySignal() != null) {
+            exp.append(" Regional supply outlook: ").append(ma.getExpectedSupplySignal());
+            if (ma.getConfirmedFarmerPlanAcres() != null && ma.getConfirmedFarmerPlanAcres() > 0) {
+                exp.append(" (").append(ma.getConfirmedFarmerPlanAcres()).append(" ac confirmed in district)");
+            }
+            exp.append(".");
+        }
+        item.setExplanationSummary(exp.toString());
 
         double prefBonus = isPreferred ? 4.0 : 0.0;
         double rankScore = (suitability * 0.65) + (econScore * 0.35) + prefBonus;

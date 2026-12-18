@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.YearMonth;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
@@ -36,6 +37,7 @@ public class StatisticalForecastService {
         String demandLevel;
         String supplyLevel;
         String dataSource;
+        LocalDateTime fetchedAt;
     }
 
     public MarketAnalysisDto analyzeAndForecast(
@@ -45,19 +47,46 @@ public class StatisticalForecastService {
             int monthsAhead,
             List<MarketPrice> allForCrop,
             MarketSyncStatus latestSync) {
+        return analyzeAndForecast(requestedCropName, null, requestedDistrict, null, requestedVariety, null, null,
+                monthsAhead, allForCrop, latestSync);
+    }
+
+    public MarketAnalysisDto analyzeAndForecast(
+            String requestedCropName,
+            String requestedState,
+            String requestedDistrict,
+            String requestedMandi,
+            String requestedVariety,
+            LocalDate fromDate,
+            LocalDate toDate,
+            int monthsAhead,
+            List<MarketPrice> allForCrop,
+            MarketSyncStatus latestSync) {
 
         int horizon = Math.max(1, Math.min(6, monthsAhead));
-        String cleanDistrict = (requestedDistrict != null && !requestedDistrict.trim().isEmpty())
+        String cleanState = (requestedState != null && !requestedState.trim().isEmpty()
+                && !"ALL".equalsIgnoreCase(requestedState.trim()))
+                        ? requestedState.trim()
+                        : null;
+        boolean allDistricts = requestedDistrict != null && "ALL".equalsIgnoreCase(requestedDistrict.trim());
+        String cleanDistrict = (!allDistricts && requestedDistrict != null && !requestedDistrict.trim().isEmpty())
                 ? MarketRecordIngestionService.normalizeDistrict(requestedDistrict.split(",")[0].trim())
-                : "Pune";
+                : (allDistricts ? "" : "Pune");
+        String cleanMandi = (requestedMandi != null && !requestedMandi.trim().isEmpty()
+                && !"ALL".equalsIgnoreCase(requestedMandi.trim()))
+                        ? requestedMandi.trim()
+                        : null;
 
         MarketAnalysisDto dto = new MarketAnalysisDto();
         dto.setCropName(requestedCropName != null ? requestedCropName.trim() : "Onion");
-        dto.setDistrict(cleanDistrict);
-        dto.setUnit("Quintal");
+        dto.setStateName(cleanState != null ? cleanState : "Maharashtra");
+        dto.setDistrict(cleanDistrict.isEmpty() ? "All Districts" : cleanDistrict);
+        dto.setUnit("INR/Quintal");
+        dto.setDataFreshnessStatus("UNAVAILABLE");
 
         if (latestSync != null) {
-            dto.setLastSyncAt(latestSync.getLastSuccessfulSyncAt() != null ? latestSync.getLastSuccessfulSyncAt() : latestSync.getLastSyncAttemptAt());
+            dto.setLastSyncAt(latestSync.getLastSuccessfulSyncAt() != null ? latestSync.getLastSuccessfulSyncAt()
+                    : latestSync.getLastSyncAttemptAt());
             dto.setSyncStatus(latestSync.getStatus());
         }
 
@@ -65,13 +94,42 @@ public class StatisticalForecastService {
             return buildUnavailableDto(dto);
         }
 
+        // 0. Optional State filter
+        List<MarketPrice> statePool = allForCrop;
+        if (cleanState != null) {
+            List<MarketPrice> matchedState = allForCrop.stream()
+                    .filter(mp -> mp.getMarket() != null && mp.getMarket().getState() != null
+                            && cleanState.equalsIgnoreCase(mp.getMarket().getState().trim()))
+                    .collect(Collectors.toList());
+            if (matchedState.isEmpty()) {
+                return buildUnavailableDto(dto);
+            }
+            statePool = matchedState;
+        }
+
+        // Optional date pre-filter (used for comparisons and primary mandi selection
+        // when range specified)
+        List<MarketPrice> rangeFilteredPool = statePool;
+        if (fromDate != null || toDate != null) {
+            rangeFilteredPool = statePool.stream()
+                    .filter(mp -> mp.getPriceDate() != null)
+                    .filter(mp -> fromDate == null || !mp.getPriceDate().isBefore(fromDate))
+                    .filter(mp -> toDate == null || !mp.getPriceDate().isAfter(toDate))
+                    .collect(Collectors.toList());
+            if (rangeFilteredPool.isEmpty()) {
+                return buildUnavailableDto(dto);
+            }
+        }
+
         // Filter optional variety BEFORE selecting/aggregating inside market
-        List<MarketPrice> filteredByVariety = allForCrop;
+        List<MarketPrice> baseForVariety = (fromDate != null || toDate != null) ? rangeFilteredPool : statePool;
+        List<MarketPrice> filteredByVariety = baseForVariety;
         boolean hasVarietyFilter = requestedVariety != null && !requestedVariety.trim().isEmpty()
                 && !"ALL".equalsIgnoreCase(requestedVariety.trim());
         if (hasVarietyFilter) {
-            List<MarketPrice> matchedVar = allForCrop.stream()
-                    .filter(mp -> mp.getVariety() != null && requestedVariety.trim().equalsIgnoreCase(mp.getVariety().trim()))
+            List<MarketPrice> matchedVar = baseForVariety.stream()
+                    .filter(mp -> mp.getVariety() != null
+                            && requestedVariety.trim().equalsIgnoreCase(mp.getVariety().trim()))
                     .collect(Collectors.toList());
             if (!matchedVar.isEmpty()) {
                 filteredByVariety = matchedVar;
@@ -79,32 +137,72 @@ public class StatisticalForecastService {
             }
         }
 
-        // 1. Select ONE single market cleanly (never silently merge prices from multiple mandis)
-        List<MarketPrice> singleMarketRaw = selectPrimaryMarketEntries(filteredByVariety, cleanDistrict);
+        dto.setMarketComparisons(buildMarketComparisonRows(rangeFilteredPool, cleanDistrict));
+
+        // 1. Select ONE single market cleanly (explicit mandi if specified, else
+        // primary district/state mandi)
+        List<MarketPrice> singleMarketRaw;
+        if (cleanMandi != null) {
+            singleMarketRaw = filteredByVariety.stream()
+                    .filter(mp -> mp.getMarket() != null && mp.getMarket().getName() != null
+                            && cleanMandi.equalsIgnoreCase(mp.getMarket().getName().trim()))
+                    .filter(mp -> cleanDistrict.isEmpty() || (mp.getMarket().getDistrict() != null
+                            && cleanDistrict.equalsIgnoreCase(mp.getMarket().getDistrict().trim())))
+                    .collect(Collectors.toList());
+            if (singleMarketRaw.isEmpty()) {
+                singleMarketRaw = filteredByVariety.stream()
+                        .filter(mp -> mp.getMarket() != null && mp.getMarket().getName() != null
+                                && cleanMandi.equalsIgnoreCase(mp.getMarket().getName().trim()))
+                        .collect(Collectors.toList());
+            }
+        } else {
+            singleMarketRaw = selectPrimaryMarketEntries(filteredByVariety,
+                    cleanDistrict.isEmpty() ? "Pune" : cleanDistrict);
+        }
+
         if (singleMarketRaw.isEmpty()) {
             return buildUnavailableDto(dto);
         }
 
         Market chosenMarket = singleMarketRaw.get(0).getMarket();
-        dto.setMarketName(chosenMarket != null ? chosenMarket.getName() : (cleanDistrict + " APMC"));
-        dto.setMarketDistrict(chosenMarket != null ? chosenMarket.getDistrict() : cleanDistrict);
+        dto.setMarketName(chosenMarket != null ? chosenMarket.getName()
+                : ((cleanDistrict.isEmpty() ? "Maharashtra" : cleanDistrict) + " APMC"));
+        dto.setMarketDistrict(
+                chosenMarket != null ? chosenMarket.getDistrict() : (cleanDistrict.isEmpty() ? "All" : cleanDistrict));
+        if (chosenMarket != null && chosenMarket.getState() != null) {
+            dto.setStateName(chosenMarket.getState());
+        }
 
-        // 2. Consolidate multiple varieties on the same day within that SINGLE market explicitly (no gap interpolation)
+        // 2. Consolidate multiple varieties on the same day within that SINGLE market
+        // explicitly (no gap interpolation)
         List<DailyPoint> fullDailySeries = consolidateDailySeriesWithinSingleMarket(singleMarketRaw);
         if (fullDailySeries.isEmpty()) {
             return buildUnavailableDto(dto);
         }
 
-        DailyPoint latest = fullDailySeries.get(fullDailySeries.size() - 1);
+        List<DailyPoint> windowedSeries = fullDailySeries;
+        if (fromDate != null || toDate != null) {
+            windowedSeries = fullDailySeries.stream()
+                    .filter(pt -> fromDate == null || !pt.date.isBefore(fromDate))
+                    .filter(pt -> toDate == null || !pt.date.isAfter(toDate))
+                    .collect(Collectors.toList());
+            if (windowedSeries.isEmpty()) {
+                return buildUnavailableDto(dto);
+            }
+        }
+
+        DailyPoint latest = windowedSeries.get(windowedSeries.size() - 1);
         LocalDate latestDate = latest.date;
         LocalDate cutoff365 = latestDate.minusDays(365);
 
-        List<DailyPoint> recent365 = fullDailySeries.stream()
-                .filter(pt -> !pt.date.isBefore(cutoff365))
-                .collect(Collectors.toList());
+        List<DailyPoint> recent365 = (fromDate != null || toDate != null)
+                ? windowedSeries
+                : windowedSeries.stream().filter(pt -> !pt.date.isBefore(cutoff365)).collect(Collectors.toList());
 
         dto.setDataAvailable(true);
         dto.setDataSource(latest.dataSource != null ? latest.dataSource : "AGMARKNET");
+        dto.setDataFreshnessStatus(LocalDate.now().equals(latestDate) ? "LIVE_TODAY" : "HISTORICAL");
+        dto.setLastFetchedAt(latest.fetchedAt != null ? latest.fetchedAt : dto.getLastSyncAt());
         dto.setVariety(hasVarietyFilter ? dto.getVariety() : latest.varietySummary);
         dto.setCurrentPrice(round2(latest.modalPrice));
         dto.setLatestMinPrice(round2(latest.minPrice));
@@ -121,15 +219,20 @@ public class StatisticalForecastService {
                 .collect(Collectors.toSet());
         dto.setDistinctYearsCount(distinctYears.size());
 
-        // Real supply & demand analysis (NEVER treats missing arrivals as 0 or price increases alone as demand)
+        // Real supply & demand analysis (NEVER treats missing arrivals as 0 or price
+        // increases alone as demand)
         computeRealSupplyAndDemand(dto, recent365, latestDate, latest);
+        boolean hasAnyArrival = recent365.stream().anyMatch(pt -> pt.arrivalQuintals != null && pt.arrivalQuintals > 0);
+        dto.setArrivalsAvailable(hasAnyArrival);
+        dto.setArrivalUnit(hasAnyArrival ? "Quintal" : null);
+        dto.setArrivalLimitationCode(hasAnyArrival ? null : "NOT_EXPOSED_BY_OGD_9EF84268");
 
         // Populate actual 365-day historical series (retaining gaps cleanly)
         List<MarketAnalysisDto.PricePointDto> histDtos = new ArrayList<>();
         for (DailyPoint pt : recent365) {
             histDtos.add(new MarketAnalysisDto.PricePointDto(
-                    pt.date, round2(pt.modalPrice), round2(pt.minPrice), round2(pt.maxPrice), pt.arrivalQuintals, pt.varietySummary
-            ));
+                    pt.date, round2(pt.modalPrice), round2(pt.minPrice), round2(pt.maxPrice), pt.arrivalQuintals,
+                    pt.varietySummary));
         }
         dto.setHistoricalSeries(histDtos);
 
@@ -160,18 +263,24 @@ public class StatisticalForecastService {
         dto.setPercentageChange(round1OrNull(primaryPct));
 
         if (primaryPct != null) {
-            if (primaryPct >= STABLE_THRESHOLD_PCT) dto.setPriceStatusCode("INCREASING");
-            else if (primaryPct <= -STABLE_THRESHOLD_PCT) dto.setPriceStatusCode("DECREASING");
-            else dto.setPriceStatusCode("STABLE");
+            if (primaryPct >= STABLE_THRESHOLD_PCT)
+                dto.setPriceStatusCode("INCREASING");
+            else if (primaryPct <= -STABLE_THRESHOLD_PCT)
+                dto.setPriceStatusCode("DECREASING");
+            else
+                dto.setPriceStatusCode("STABLE");
         } else {
             dto.setPriceStatusCode("UNAVAILABLE");
         }
 
         Double shortTrendDiff = (ma7 != null && prevMa7 != null) ? computePctChange(ma7, prevMa7) : pct7d;
         if (shortTrendDiff != null) {
-            if (shortTrendDiff >= SHORT_TREND_THRESHOLD_PCT) dto.setRecentTrendCode("UPWARD");
-            else if (shortTrendDiff <= -SHORT_TREND_THRESHOLD_PCT) dto.setRecentTrendCode("DOWNWARD");
-            else dto.setRecentTrendCode("UNCHANGED");
+            if (shortTrendDiff >= SHORT_TREND_THRESHOLD_PCT)
+                dto.setRecentTrendCode("UPWARD");
+            else if (shortTrendDiff <= -SHORT_TREND_THRESHOLD_PCT)
+                dto.setRecentTrendCode("DOWNWARD");
+            else
+                dto.setRecentTrendCode("UNCHANGED");
         } else {
             dto.setRecentTrendCode("UNAVAILABLE");
         }
@@ -194,8 +303,10 @@ public class StatisticalForecastService {
         DailyPoint highPt = recent365.get(0);
         DailyPoint lowPt = recent365.get(0);
         for (DailyPoint pt : recent365) {
-            if (pt.modalPrice > highPt.modalPrice) highPt = pt;
-            if (pt.modalPrice < lowPt.modalPrice) lowPt = pt;
+            if (pt.modalPrice > highPt.modalPrice)
+                highPt = pt;
+            if (pt.modalPrice < lowPt.modalPrice)
+                lowPt = pt;
         }
         dto.setHighestRecordedPrice(round2(highPt.modalPrice));
         dto.setHighestRecordedDate(highPt.date);
@@ -203,7 +314,8 @@ public class StatisticalForecastService {
         dto.setLowestRecordedDate(lowPt.date);
 
         // 6. Seasonal Multi-Year Analysis (D) — Strictly guarded against < 2 years
-        Map<Integer, Double> seasonalIndices = computeMultiYearSeasonalIndices(fullDailySeries, dto, latestDate.getMonthValue());
+        Map<Integer, Double> seasonalIndices = computeMultiYearSeasonalIndices(fullDailySeries, dto,
+                latestDate.getMonthValue());
 
         // 7. Non-ML Statistical Price Estimation for Next 1..6 Months (Part 4)
         computeStatisticalForecast(dto, recent365, latestDate, horizon, ma7, ma30, ma60, ma90, seasonalIndices);
@@ -220,27 +332,52 @@ public class StatisticalForecastService {
             Integer horizonOverride,
             List<MarketPrice> allForCrop,
             MarketSyncStatus latestSync) {
+        return analyzeForHarvestWindow(requestedCropName, null, requestedDistrict, null, requestedVariety,
+                expectedSowingDate, cropDurationDays, horizonOverride, null, null, allForCrop, latestSync);
+    }
+
+    public MarketAnalysisDto analyzeForHarvestWindow(
+            String requestedCropName,
+            String requestedState,
+            String requestedDistrict,
+            String requestedMandi,
+            String requestedVariety,
+            LocalDate expectedSowingDate,
+            int cropDurationDays,
+            Integer horizonOverride,
+            LocalDate fromDate,
+            LocalDate toDate,
+            List<MarketPrice> allForCrop,
+            MarketSyncStatus latestSync) {
 
         LocalDate sow = expectedSowingDate != null ? expectedSowingDate : LocalDate.now();
         int duration = cropDurationDays > 0 ? cropDurationDays : 120;
         LocalDate estHarvestDate = sow.plusDays(duration);
-        int monthsUntilHarvest = (int) Math.max(1, Math.min(6, Math.round(ChronoUnit.DAYS.between(LocalDate.now(), estHarvestDate) / 30.0)));
-        int horizon = (horizonOverride != null && horizonOverride >= 1 && horizonOverride <= 6) ? horizonOverride : monthsUntilHarvest;
+        int monthsUntilHarvest = (int) Math.max(1,
+                Math.min(6, Math.round(ChronoUnit.DAYS.between(LocalDate.now(), estHarvestDate) / 30.0)));
+        int horizon = (horizonOverride != null && horizonOverride >= 1 && horizonOverride <= 6) ? horizonOverride
+                : monthsUntilHarvest;
 
-        MarketAnalysisDto dto = analyzeAndForecast(requestedCropName, requestedDistrict, requestedVariety, horizon, allForCrop, latestSync);
+        MarketAnalysisDto dto = analyzeAndForecast(
+                requestedCropName, requestedState, requestedDistrict, requestedMandi, requestedVariety,
+                fromDate, toDate, horizon, allForCrop, latestSync);
         dto.setHarvestDateEstimated(estHarvestDate);
         int targetMonth = estHarvestDate.getMonthValue();
         dto.setHarvestMonth(targetMonth);
 
         if (dto.isDataAvailable() && allForCrop != null && !allForCrop.isEmpty()) {
-            // Compute actual historical prices & arrivals specifically for the target harvest month
+            // Compute actual historical prices & arrivals specifically for the target
+            // harvest month
             List<MarketPrice> sameMonthRows = allForCrop.stream()
-                    .filter(mp -> mp.getMarket() != null && (dto.getMarketName() == null || dto.getMarketName().equalsIgnoreCase(mp.getMarket().getName())))
-                    .filter(mp -> mp.getPriceDate() != null && mp.getPriceDate().getMonthValue() == targetMonth && mp.getModalPrice() != null && mp.getModalPrice() > 0)
+                    .filter(mp -> mp.getMarket() != null && (dto.getMarketName() == null
+                            || dto.getMarketName().equalsIgnoreCase(mp.getMarket().getName())))
+                    .filter(mp -> mp.getPriceDate() != null && mp.getPriceDate().getMonthValue() == targetMonth
+                            && mp.getModalPrice() != null && mp.getModalPrice() > 0)
                     .collect(Collectors.toList());
 
             if (!sameMonthRows.isEmpty()) {
-                double histMonthAvg = sameMonthRows.stream().mapToDouble(MarketPrice::getModalPrice).average().orElse(0.0);
+                double histMonthAvg = sameMonthRows.stream().mapToDouble(MarketPrice::getModalPrice).average()
+                        .orElse(0.0);
                 dto.setHarvestMonthHistoricalAvgPrice(roundOrNull(histMonthAvg > 0 ? histMonthAvg : null));
                 List<Double> arrList = sameMonthRows.stream()
                         .map(MarketPrice::getArrivalQuintals)
@@ -249,11 +386,15 @@ public class StatisticalForecastService {
                 if (!arrList.isEmpty()) {
                     double histMonthArr = arrList.stream().mapToDouble(Double::doubleValue).average().orElse(0.0);
                     dto.setHarvestMonthHistoricalArrivals(roundOrNull(histMonthArr));
-                    Double overallArr = dto.getAvgArrival30d() != null ? dto.getAvgArrival30d() : dto.getArrivalQuintals();
+                    Double overallArr = dto.getAvgArrival30d() != null ? dto.getAvgArrival30d()
+                            : dto.getArrivalQuintals();
                     if (overallArr != null && overallArr > 0) {
-                        if (histMonthArr >= overallArr * 1.15) dto.setExpectedHarvestSupplyCode("HIGH_ARRIVALS");
-                        else if (histMonthArr <= overallArr * 0.85) dto.setExpectedHarvestSupplyCode("LOW_ARRIVALS");
-                        else dto.setExpectedHarvestSupplyCode("MODERATE_ARRIVALS");
+                        if (histMonthArr >= overallArr * 1.15)
+                            dto.setExpectedHarvestSupplyCode("HIGH_ARRIVALS");
+                        else if (histMonthArr <= overallArr * 0.85)
+                            dto.setExpectedHarvestSupplyCode("LOW_ARRIVALS");
+                        else
+                            dto.setExpectedHarvestSupplyCode("MODERATE_ARRIVALS");
                     } else {
                         dto.setExpectedHarvestSupplyCode("MODERATE_ARRIVALS");
                     }
@@ -279,7 +420,8 @@ public class StatisticalForecastService {
         return dto;
     }
 
-    private void computeRealSupplyAndDemand(MarketAnalysisDto dto, List<DailyPoint> recent365, LocalDate latestDate, DailyPoint latest) {
+    private void computeRealSupplyAndDemand(MarketAnalysisDto dto, List<DailyPoint> recent365, LocalDate latestDate,
+            DailyPoint latest) {
         dto.setSupplyLevel(latest.supplyLevel);
         dto.setArrivalQuintals(latest.arrivalQuintals);
 
@@ -293,14 +435,18 @@ public class StatisticalForecastService {
         dto.setPrevMonthAvgArrival(roundOrNull(prevMonthArr));
 
         Double curArrRef = arr7 != null ? arr7 : (latest.arrivalQuintals != null ? latest.arrivalQuintals : arr30);
-        Double prevArrRef = prevMonthArr != null ? prevMonthArr : windowArrivalAverage(recent365, latestDate.minusDays(59), latestDate.minusDays(30), 2);
+        Double prevArrRef = prevMonthArr != null ? prevMonthArr
+                : windowArrivalAverage(recent365, latestDate.minusDays(59), latestDate.minusDays(30), 2);
         Double supplyChg = computePctChange(curArrRef, prevArrRef);
         dto.setSupplyChangePct(round1OrNull(supplyChg));
 
         if (supplyChg != null) {
-            if (supplyChg >= 8.0) dto.setSupplyStatusCode("INCREASING");
-            else if (supplyChg <= -8.0) dto.setSupplyStatusCode("DECREASING");
-            else dto.setSupplyStatusCode("STABLE");
+            if (supplyChg >= 8.0)
+                dto.setSupplyStatusCode("INCREASING");
+            else if (supplyChg <= -8.0)
+                dto.setSupplyStatusCode("DECREASING");
+            else
+                dto.setSupplyStatusCode("STABLE");
         } else if (curArrRef != null) {
             dto.setSupplyStatusCode("STABLE");
         } else {
@@ -328,7 +474,8 @@ public class StatisticalForecastService {
             return;
         }
 
-        // Compare latest modal / 7d price against historical baselines (30d / prev month / prior 7d)
+        // Compare latest modal / 7d price against historical baselines (30d / prev
+        // month / prior 7d)
         Double baseline = null;
         String basis = "INSUFFICIENT_DATA";
         Double currentRef = (ma7 != null && ma7 > 0) ? ((latest.modalPrice + ma7) / 2.0) : latest.modalPrice;
@@ -373,7 +520,8 @@ public class StatisticalForecastService {
         double sum = 0.0;
         int cnt = 0;
         for (DailyPoint pt : series) {
-            if (!pt.date.isBefore(startIncl) && !pt.date.isAfter(endIncl) && pt.arrivalQuintals != null && pt.arrivalQuintals > 0) {
+            if (!pt.date.isBefore(startIncl) && !pt.date.isAfter(endIncl) && pt.arrivalQuintals != null
+                    && pt.arrivalQuintals > 0) {
                 sum += pt.arrivalQuintals;
                 cnt++;
             }
@@ -413,7 +561,8 @@ public class StatisticalForecastService {
     }
 
     private List<MarketPrice> pickSingleBestMarket(List<MarketPrice> pool, LocalDate cutoff) {
-        if (pool == null || pool.isEmpty()) return Collections.emptyList();
+        if (pool == null || pool.isEmpty())
+            return Collections.emptyList();
         Map<Long, List<MarketPrice>> byMarket = new LinkedHashMap<>();
         for (MarketPrice mp : pool) {
             Long id = mp.getMarket() != null ? mp.getMarket().getId() : -1L;
@@ -421,9 +570,11 @@ public class StatisticalForecastService {
         }
 
         List<MarketPrice> winner = Collections.emptyList();
+        boolean bestIsLiveRecent = false;
         long bestRecentDays = -1;
         LocalDate bestLatestDate = LocalDate.MIN;
         int bestTotalSize = -1;
+        LocalDate liveRecencyCutoff = LocalDate.now().minusDays(14);
 
         for (List<MarketPrice> group : byMarket.values()) {
             long recentDays = countDistinctDates(group, cutoff);
@@ -432,12 +583,16 @@ public class StatisticalForecastService {
                     .filter(Objects::nonNull)
                     .max(LocalDate::compareTo)
                     .orElse(LocalDate.MIN);
+            boolean groupIsLiveRecent = !groupLatest.isBefore(liveRecencyCutoff) && recentDays >= 3;
 
-            boolean isBetter = recentDays > bestRecentDays
-                    || (recentDays == bestRecentDays && groupLatest.isAfter(bestLatestDate))
-                    || (recentDays == bestRecentDays && groupLatest.equals(bestLatestDate) && group.size() > bestTotalSize);
+            boolean isBetter = (groupIsLiveRecent && !bestIsLiveRecent)
+                    || (groupIsLiveRecent == bestIsLiveRecent && (recentDays > bestRecentDays
+                            || (recentDays == bestRecentDays && groupLatest.isAfter(bestLatestDate))
+                            || (recentDays == bestRecentDays && groupLatest.equals(bestLatestDate)
+                                    && group.size() > bestTotalSize)));
 
             if (isBetter) {
+                bestIsLiveRecent = groupIsLiveRecent;
                 bestRecentDays = recentDays;
                 bestLatestDate = groupLatest;
                 bestTotalSize = group.size();
@@ -450,7 +605,8 @@ public class StatisticalForecastService {
     private List<DailyPoint> consolidateDailySeriesWithinSingleMarket(List<MarketPrice> singleMarketEntries) {
         TreeMap<LocalDate, List<MarketPrice>> byDate = new TreeMap<>();
         for (MarketPrice mp : singleMarketEntries) {
-            if (mp.getPriceDate() == null || mp.getModalPrice() == null || mp.getModalPrice() <= 0) continue;
+            if (mp.getPriceDate() == null || mp.getModalPrice() == null || mp.getModalPrice() <= 0)
+                continue;
             byDate.computeIfAbsent(mp.getPriceDate(), k -> new ArrayList<>()).add(mp);
         }
 
@@ -462,13 +618,18 @@ public class StatisticalForecastService {
             int arrivalsCnt = 0;
             Set<String> varieties = new LinkedHashSet<>();
             String demand = null, supply = null, source = null;
+            LocalDateTime fetchedAt = null;
 
             for (MarketPrice mp : dayRows) {
                 sumModal += mp.getModalPrice();
-                double rowMin = (mp.getMinPrice() != null && mp.getMinPrice() > 0) ? mp.getMinPrice() : mp.getModalPrice();
-                double rowMax = (mp.getMaxPrice() != null && mp.getMaxPrice() > 0) ? mp.getMaxPrice() : mp.getModalPrice();
-                if (rowMin < minP) minP = rowMin;
-                if (rowMax > maxP) maxP = rowMax;
+                double rowMin = (mp.getMinPrice() != null && mp.getMinPrice() > 0) ? mp.getMinPrice()
+                        : mp.getModalPrice();
+                double rowMax = (mp.getMaxPrice() != null && mp.getMaxPrice() > 0) ? mp.getMaxPrice()
+                        : mp.getModalPrice();
+                if (rowMin < minP)
+                    minP = rowMin;
+                if (rowMax > maxP)
+                    maxP = rowMax;
                 if (mp.getArrivalQuintals() != null && mp.getArrivalQuintals() > 0) {
                     sumArrivals += mp.getArrivalQuintals();
                     arrivalsCnt++;
@@ -476,9 +637,15 @@ public class StatisticalForecastService {
                 if (mp.getVariety() != null && !mp.getVariety().trim().isEmpty()) {
                     varieties.add(mp.getVariety().trim());
                 }
-                if (demand == null && mp.getDemandLevel() != null) demand = mp.getDemandLevel();
-                if (supply == null && mp.getSupplyLevel() != null) supply = mp.getSupplyLevel();
-                if (source == null && mp.getDataSource() != null) source = mp.getDataSource();
+                if (demand == null && mp.getDemandLevel() != null)
+                    demand = mp.getDemandLevel();
+                if (supply == null && mp.getSupplyLevel() != null)
+                    supply = mp.getSupplyLevel();
+                if (source == null && mp.getDataSource() != null)
+                    source = mp.getDataSource();
+                if (mp.getFetchedAt() != null && (fetchedAt == null || mp.getFetchedAt().isAfter(fetchedAt))) {
+                    fetchedAt = mp.getFetchedAt();
+                }
             }
 
             DailyPoint pt = new DailyPoint();
@@ -491,9 +658,61 @@ public class StatisticalForecastService {
             pt.demandLevel = demand;
             pt.supplyLevel = supply;
             pt.dataSource = source;
+            pt.fetchedAt = fetchedAt;
             series.add(pt);
         }
         return series;
+    }
+
+    private List<MarketAnalysisDto.MarketComparisonRowDto> buildMarketComparisonRows(List<MarketPrice> pool,
+            String cleanDistrict) {
+        if (pool == null || pool.isEmpty())
+            return Collections.emptyList();
+        List<MarketPrice> target = pool;
+        if (cleanDistrict != null && !cleanDistrict.isEmpty()) {
+            List<MarketPrice> inDist = pool.stream()
+                    .filter(mp -> mp.getMarket() != null && mp.getMarket().getDistrict() != null
+                            && cleanDistrict.equalsIgnoreCase(mp.getMarket().getDistrict().trim()))
+                    .collect(Collectors.toList());
+            if (!inDist.isEmpty())
+                target = inDist;
+        }
+        Map<String, MarketPrice> latestByMandi = new LinkedHashMap<>();
+        for (MarketPrice mp : target) {
+            if (mp.getMarket() == null || mp.getPriceDate() == null || mp.getModalPrice() == null
+                    || mp.getModalPrice() <= 0)
+                continue;
+            String key = (mp.getMarket().getDistrict() + "|" + mp.getMarket().getName()).toLowerCase();
+            MarketPrice existing = latestByMandi.get(key);
+            if (existing == null || mp.getPriceDate().isAfter(existing.getPriceDate())) {
+                latestByMandi.put(key, mp);
+            }
+        }
+        LocalDate today = LocalDate.now();
+        return latestByMandi.values().stream()
+                .sorted(Comparator.comparing(MarketPrice::getPriceDate, Comparator.nullsLast(Comparator.reverseOrder()))
+                        .thenComparing(MarketPrice::getModalPrice, Comparator.nullsLast(Comparator.reverseOrder())))
+                .limit(20)
+                .map(mp -> {
+                    MarketAnalysisDto.MarketComparisonRowDto r = new MarketAnalysisDto.MarketComparisonRowDto();
+                    r.setState(mp.getMarket().getState());
+                    r.setDistrict(mp.getMarket().getDistrict());
+                    r.setMandiName(mp.getMarket().getName());
+                    r.setVariety(mp.getVariety());
+                    r.setGrade(mp.getGrade());
+                    r.setArrivalDate(mp.getPriceDate());
+                    r.setLiveToday(today.equals(mp.getPriceDate()));
+                    r.setMinPrice(round2(mp.getMinPrice() != null ? mp.getMinPrice() : mp.getModalPrice()));
+                    r.setMaxPrice(round2(mp.getMaxPrice() != null ? mp.getMaxPrice() : mp.getModalPrice()));
+                    r.setModalPrice(round2(mp.getModalPrice()));
+                    r.setPriceUnit("INR/Quintal");
+                    r.setArrivalQuantity(mp.getArrivalQuintals());
+                    r.setArrivalUnit(mp.getArrivalQuintals() != null ? "Quintal" : null);
+                    r.setDataSource(mp.getDataSource());
+                    r.setLastFetchedAt(mp.getFetchedAt());
+                    return r;
+                })
+                .collect(Collectors.toList());
     }
 
     private Double windowAverage(List<DailyPoint> series, LocalDate startIncl, LocalDate endIncl, int minObs) {
@@ -520,7 +739,8 @@ public class StatisticalForecastService {
         return cnt >= 1 ? sum / cnt : null;
     }
 
-    private Map<Integer, Double> computeMultiYearSeasonalIndices(List<DailyPoint> fullSeries, MarketAnalysisDto dto, int currentCalMonth) {
+    private Map<Integer, Double> computeMultiYearSeasonalIndices(List<DailyPoint> fullSeries, MarketAnalysisDto dto,
+            int currentCalMonth) {
         Map<Integer, List<DailyPoint>> byYear = fullSeries.stream()
                 .collect(Collectors.groupingBy(pt -> pt.date.getYear()));
         Set<YearMonth> yearMonths = fullSeries.stream()
@@ -533,20 +753,24 @@ public class StatisticalForecastService {
             return Collections.emptyMap();
         }
 
-        // Normalize each year-month against its own calendar year's mean to isolate pure recurring seasonality
+        // Normalize each year-month against its own calendar year's mean to isolate
+        // pure recurring seasonality
         Map<Integer, Double> yearMeans = new HashMap<>();
         for (Map.Entry<Integer, List<DailyPoint>> ye : byYear.entrySet()) {
             double ym = ye.getValue().stream().mapToDouble(p -> p.modalPrice).average().orElse(0.0);
-            if (ym > 0) yearMeans.put(ye.getKey(), ym);
+            if (ym > 0)
+                yearMeans.put(ye.getKey(), ym);
         }
 
         Map<Integer, List<Double>> monthRatios = new HashMap<>();
         Map<Integer, List<Double>> monthRawAverages = new HashMap<>();
         for (YearMonth ym : yearMonths) {
             Double yearMean = yearMeans.get(ym.getYear());
-            if (yearMean == null || yearMean <= 0) continue;
+            if (yearMean == null || yearMean <= 0)
+                continue;
             Double mAvg = calendarMonthAverage(fullSeries, ym);
-            if (mAvg == null) continue;
+            if (mAvg == null)
+                continue;
             monthRatios.computeIfAbsent(ym.getMonthValue(), k -> new ArrayList<>()).add(mAvg / yearMean);
             monthRawAverages.computeIfAbsent(ym.getMonthValue(), k -> new ArrayList<>()).add(mAvg);
         }
@@ -562,8 +786,14 @@ public class StatisticalForecastService {
                 multiYearMonthCount++;
                 double avgIdx = ratios.stream().mapToDouble(Double::doubleValue).average().orElse(1.0);
                 seasonalIndices.put(m, avgIdx);
-                if (avgIdx > maxIdx) { maxIdx = avgIdx; peakMonth = m; }
-                if (avgIdx < minIdx) { minIdx = avgIdx; lowMonth = m; }
+                if (avgIdx > maxIdx) {
+                    maxIdx = avgIdx;
+                    peakMonth = m;
+                }
+                if (avgIdx < minIdx) {
+                    minIdx = avgIdx;
+                    lowMonth = m;
+                }
             }
         }
 
@@ -579,7 +809,8 @@ public class StatisticalForecastService {
 
         List<Double> curMonthHistorical = monthRawAverages.get(currentCalMonth);
         if (curMonthHistorical != null && !curMonthHistorical.isEmpty()) {
-            dto.setSameMonthMultiYearAvg(round2(curMonthHistorical.stream().mapToDouble(Double::doubleValue).average().orElse(0.0)));
+            dto.setSameMonthMultiYearAvg(
+                    round2(curMonthHistorical.stream().mapToDouble(Double::doubleValue).average().orElse(0.0)));
         }
         return seasonalIndices;
     }
@@ -613,12 +844,22 @@ public class StatisticalForecastService {
 
         // 1. Weighted Moving Average Baseline L0
         double weightedSum = 0.0, weightTotal = 0.0;
-        if (ma7 != null) { weightedSum += 0.50 * ma7; weightTotal += 0.50; }
-        if (ma30 != null) { weightedSum += 0.35 * ma30; weightTotal += 0.35; }
-        if (ma60 != null) { weightedSum += 0.15 * ma60; weightTotal += 0.15; }
+        if (ma7 != null) {
+            weightedSum += 0.50 * ma7;
+            weightTotal += 0.50;
+        }
+        if (ma30 != null) {
+            weightedSum += 0.35 * ma30;
+            weightTotal += 0.35;
+        }
+        if (ma60 != null) {
+            weightedSum += 0.15 * ma60;
+            weightTotal += 0.15;
+        }
         double anchorPrice = weightTotal > 0 ? (weightedSum / weightTotal) : dto.getCurrentPrice();
 
-        // 2. Damped Statistical Trend Component (Zero Straight-Line Indefinite Extension)
+        // 2. Damped Statistical Trend Component (Zero Straight-Line Indefinite
+        // Extension)
         double drift = 0.0, driftWeight = 0.0;
         if (ma7 != null && ma30 != null && ma30 > 0) {
             drift += 0.60 * ((ma7 - ma30) / ma30);
@@ -663,12 +904,21 @@ public class StatisticalForecastService {
             double lowEst = round2(Math.max(50.0, expected * (1.0 - band)));
             double highEst = round2(expected * (1.0 + band));
 
-            forecastSeries.add(new MarketAnalysisDto.ForecastPointDto(h, targetMonth, targetDate, expected, lowEst, highEst));
+            forecastSeries
+                    .add(new MarketAnalysisDto.ForecastPointDto(h, targetMonth, targetDate, expected, lowEst, highEst));
 
-            if (expected > maxExp) { maxExp = expected; maxIdx = targetMonth; }
-            if (expected < minExp) { minExp = expected; minIdx = targetMonth; }
-            if (lowEst < minLow) minLow = lowEst;
-            if (highEst > maxHigh) maxHigh = highEst;
+            if (expected > maxExp) {
+                maxExp = expected;
+                maxIdx = targetMonth;
+            }
+            if (expected < minExp) {
+                minExp = expected;
+                minIdx = targetMonth;
+            }
+            if (lowEst < minLow)
+                minLow = lowEst;
+            if (highEst > maxHigh)
+                maxHigh = highEst;
             sumExp += expected;
         }
 
@@ -683,12 +933,18 @@ public class StatisticalForecastService {
         dto.setForecastHighBound(round2(maxHigh));
 
         int score = 60;
-        if ("INCREASING".equals(dto.getPriceStatusCode())) score += 12;
-        else if ("DECREASING".equals(dto.getPriceStatusCode())) score -= 10;
-        if ("UPWARD".equals(dto.getRecentTrendCode())) score += 8;
-        else if ("DOWNWARD".equals(dto.getRecentTrendCode())) score -= 6;
-        if ("HIGH".equals(dto.getDemandStatusCode())) score += 12;
-        else if ("LOW".equals(dto.getDemandStatusCode())) score -= 8;
+        if ("INCREASING".equals(dto.getPriceStatusCode()))
+            score += 12;
+        else if ("DECREASING".equals(dto.getPriceStatusCode()))
+            score -= 10;
+        if ("UPWARD".equals(dto.getRecentTrendCode()))
+            score += 8;
+        else if ("DOWNWARD".equals(dto.getRecentTrendCode()))
+            score -= 6;
+        if ("HIGH".equals(dto.getDemandStatusCode()))
+            score += 12;
+        else if ("LOW".equals(dto.getDemandStatusCode()))
+            score -= 8;
         dto.setOpportunityScore(Math.max(25, Math.min(95, score)));
     }
 
@@ -715,7 +971,8 @@ public class StatisticalForecastService {
     }
 
     private long countDistinctDates(List<MarketPrice> entries, LocalDate cutoff) {
-        if (entries == null || entries.isEmpty()) return 0;
+        if (entries == null || entries.isEmpty())
+            return 0;
         return entries.stream()
                 .map(MarketPrice::getPriceDate)
                 .filter(d -> d != null && !d.isBefore(cutoff))
@@ -724,11 +981,15 @@ public class StatisticalForecastService {
     }
 
     private String mapRealDemand(String raw) {
-        if (raw == null || raw.trim().isEmpty()) return "UNAVAILABLE";
+        if (raw == null || raw.trim().isEmpty())
+            return "UNAVAILABLE";
         String u = raw.trim().toUpperCase();
-        if (u.contains("HIGH")) return "HIGH";
-        if (u.contains("MED")) return "MODERATE";
-        if (u.contains("LOW")) return "LOW";
+        if (u.contains("HIGH"))
+            return "HIGH";
+        if (u.contains("MED"))
+            return "MODERATE";
+        if (u.contains("LOW"))
+            return "LOW";
         return "UNAVAILABLE";
     }
 
@@ -749,16 +1010,29 @@ public class StatisticalForecastService {
         dto.setDemandComparisonBasis("INSUFFICIENT_DATA");
         dto.setHistoricalSeries(Collections.emptyList());
         dto.setForecastSeries(Collections.emptyList());
+        dto.setArrivalsAvailable(false);
+        dto.setArrivalUnit(null);
+        dto.setArrivalLimitationCode("NOT_EXPOSED_BY_OGD_9EF84268");
+        if (dto.getMarketComparisons() == null)
+            dto.setMarketComparisons(Collections.emptyList());
         return dto;
     }
 
     private Double computePctChange(Double cur, Double prev) {
-        if (cur == null || prev == null || prev <= 0) return null;
+        if (cur == null || prev == null || prev <= 0)
+            return null;
         return ((cur - prev) / prev) * 100.0;
     }
 
-    private Double roundOrNull(Double val) { return val != null ? round2(val) : null; }
-    private Double round1OrNull(Double val) { return val != null ? Math.round(val * 10.0) / 10.0 : null; }
-    private double round2(double val) { return Math.round(val * 100.0) / 100.0; }
-}
+    private Double roundOrNull(Double val) {
+        return val != null ? round2(val) : null;
+    }
 
+    private Double round1OrNull(Double val) {
+        return val != null ? Math.round(val * 10.0) / 10.0 : null;
+    }
+
+    private double round2(double val) {
+        return Math.round(val * 100.0) / 100.0;
+    }
+}

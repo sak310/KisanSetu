@@ -28,6 +28,9 @@ public class FarmService {
     @Autowired
     private UserRepository userRepository;
 
+    @Autowired(required = false)
+    private com.kisansetu.repository.FarmerCurrentCropRepository currentCropRepository;
+
     @Transactional
     public FarmDto getFarmByUserId(Long userId) {
         Farmer farmer = farmerRepository.findByUserId(userId)
@@ -76,10 +79,15 @@ public class FarmService {
             user.setFullName(dto.getFarmerName().trim());
             changed.add("farmerName");
         }
-        if (dto.getMobile() != null && !dto.getMobile().trim().isEmpty()
-                && !Objects.equals(dto.getMobile().trim(), user.getMobile())) {
-            user.setMobile(dto.getMobile().trim());
-            changed.add("mobile");
+        if (dto.getMobile() != null && !dto.getMobile().trim().isEmpty()) {
+            String cleanMob = dto.getMobile().trim();
+            if (!Objects.equals(cleanMob, user.getMobile())) {
+                if (userRepository.existsByMobileAndIdNot(cleanMob, user.getId())) {
+                    throw new BadRequestException("Mobile number '" + cleanMob + "' is already registered to another account.");
+                }
+                user.setMobile(cleanMob);
+                changed.add("mobile");
+            }
         }
         if (dto.getState() != null && !dto.getState().trim().isEmpty()
                 && !Objects.equals(dto.getState().trim(), farmer.getState())) {
@@ -201,6 +209,12 @@ public class FarmService {
             affected.add("MARKET_PREDICTION");
             affected.add("PRODUCTION_YIELD");
         }
+        if (dto.getCropPlanConfirmed() != null && !Objects.equals(dto.getCropPlanConfirmed(), farm.getCropPlanConfirmed())) {
+            farm.setCropPlanConfirmed(dto.getCropPlanConfirmed());
+            changed.add("cropPlanConfirmed");
+            affected.add("MARKET_PREDICTION");
+            affected.add("SUPPLY_AGGREGATION");
+        }
         if (dto.getPreviousCrops() != null && !Objects.equals(dto.getPreviousCrops().trim(), farm.getPreviousCrops())) {
             farm.setPreviousCrops(dto.getPreviousCrops().trim());
             changed.add("previousCrops");
@@ -248,8 +262,51 @@ public class FarmService {
         userRepository.save(user);
         farmerRepository.save(farmer);
         Farm savedFarm = farmRepository.save(farm);
+        syncPrimaryCurrentCropIfChanged(farmer, savedFarm, changed);
+        if (affected.contains("MARKET_PREDICTION") || affected.contains("SUPPLY_AGGREGATION")) {
+            MarketService.invalidateAnalysisCache();
+        }
 
         return mapToDto(savedFarm, changed, new ArrayList<>(affected));
+    }
+
+    private void syncPrimaryCurrentCropIfChanged(Farmer farmer, Farm farm, List<String> changed) {
+        if (currentCropRepository == null || changed == null || !changed.contains("currentCrops")) return;
+        String raw = farm.getCurrentCrops();
+        if (raw == null || raw.trim().isEmpty()) return;
+        String primaryRaw = raw.split(",")[0].trim();
+        if (primaryRaw.isEmpty()) return;
+        String stdCrop = CropTaxonomyCatalog.standardizeCropName(primaryRaw);
+
+        List<com.kisansetu.entity.FarmerCurrentCrop> existing =
+                currentCropRepository.findByFarmerIdAndArchivedToPreviousFalseOrderByCreatedAtDesc(farmer.getId());
+        for (com.kisansetu.entity.FarmerCurrentCrop cc : existing) {
+            String st = cc.getCropStatus() != null ? cc.getCropStatus().toUpperCase() : "";
+            if (!"HARVESTED".equals(st) && !"CANCELLED".equals(st) && stdCrop.equalsIgnoreCase(cc.getCropName())) {
+                return;
+            }
+        }
+
+        com.kisansetu.entity.FarmerCurrentCrop cc = new com.kisansetu.entity.FarmerCurrentCrop();
+        cc.setFarmer(farmer);
+        cc.setCropName(stdCrop);
+        cc.setVariety("Local");
+        cc.setCultivatedArea(farm.getCultivatedArea() != null ? farm.getCultivatedArea() : 1.0);
+        cc.setAreaUnit(farm.getLandUnit() != null ? farm.getLandUnit() : "ACRE");
+        cc.setDistrict(MarketRecordIngestionService.normalizeDistrict(farmer.getDistrict()));
+        cc.setFarmLocation((farmer.getVillage() != null ? farmer.getVillage() + ", " : "") + farmer.getDistrict());
+        LocalDate sow = farm.getExpectedSowingDate() != null ? farm.getExpectedSowingDate() : LocalDate.now();
+        cc.setSowingDate(sow);
+        int dur = AgronomicCatalog.getProfile(stdCrop).durationDays;
+        cc.setExpectedHarvestDate(sow.plusDays(dur));
+        cc.setSeason(farm.getSowingSeason() != null ? farm.getSowingSeason() : "Rabi");
+        cc.setIrrigationMethod(farm.getIrrigationType() != null ? farm.getIrrigationType() : "Drip");
+        String initStage = sow.isAfter(LocalDate.now()) ? "PLANNED" : "SOWN";
+        cc.setGrowthStage(initStage);
+        cc.setCropStatus(initStage);
+        cc.setArchivedToPrevious(false);
+        cc.setIsDemo(Boolean.TRUE.equals(farmer.getIsDemo()));
+        currentCropRepository.save(cc);
     }
 
     private void validateFarmInput(FarmDto dto, Farm existing) {
@@ -339,6 +396,7 @@ public class FarmService {
         dto.setWaterSource(farm.getWaterSource());
         dto.setIrrigationCycles(farm.getIrrigationCycles());
         dto.setCurrentCrops(farm.getCurrentCrops());
+        dto.setCropPlanConfirmed(Boolean.TRUE.equals(farm.getCropPlanConfirmed()));
         dto.setPreviousCrops(farm.getPreviousCrops());
         dto.setCropRotationHistory(farm.getCropRotationHistory());
         dto.setPreferredCrops(farm.getPreferredCrops());
@@ -360,6 +418,7 @@ public class FarmService {
         dto.setUpdatedAt(farm.getUpdatedAt());
         dto.setChangedParameters(changed);
         dto.setAffectedModules(affected);
+        dto.setIsDemo(Boolean.TRUE.equals(farm.getIsDemo()) || (farmer != null && Boolean.TRUE.equals(farmer.getIsDemo())));
         return dto;
     }
 }

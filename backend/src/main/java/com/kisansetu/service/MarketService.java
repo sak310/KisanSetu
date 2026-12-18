@@ -9,7 +9,9 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.sql.Timestamp;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Collectors;
@@ -17,10 +19,21 @@ import java.util.stream.Collectors;
 @Service
 public class MarketService {
 
-    private static final ConcurrentHashMap<String, MarketAnalysisDto> ANALYSIS_CACHE = new ConcurrentHashMap<>();
+    private static final int MAX_ANALYSIS_CACHE_ENTRIES = 48;
+    private static final Map<String, MarketAnalysisDto> ANALYSIS_CACHE = Collections.synchronizedMap(
+            new LinkedHashMap<String, MarketAnalysisDto>(64, 0.75f, true) {
+                @Override
+                protected boolean removeEldestEntry(Map.Entry<String, MarketAnalysisDto> eldest) {
+                    return size() > MAX_ANALYSIS_CACHE_ENTRIES;
+                }
+            });
 
     public static void invalidateAnalysisCache() {
         ANALYSIS_CACHE.clear();
+    }
+
+    public static int getAnalysisCacheSize() {
+        return ANALYSIS_CACHE.size();
     }
 
     @Autowired
@@ -52,6 +65,15 @@ public class MarketService {
 
     @Autowired(required = false)
     private JdbcTemplate jdbcTemplate;
+
+    @Autowired(required = false)
+    private PythonMlClientService pythonMlClientService;
+
+    @Autowired(required = false)
+    private FarmPlanAggregationService farmPlanAggregationService;
+
+    @Autowired(required = false)
+    private WeatherService weatherService;
 
     @Transactional(readOnly = true)
     public List<Market> getAllMarkets() {
@@ -94,27 +116,48 @@ public class MarketService {
         return historicalCropProductionRepository.findByDistrictNameOrderByYearDesc(cleanDist);
     }
 
-    @Transactional(readOnly = true)
     public MarketAnalysisDto analyzeCropMarket(String cropName, String district, int monthsAhead) {
-        return analyzeCropMarket(cropName, district, null, monthsAhead);
+        return analyzeCropMarket(cropName, null, district, null, null, null, null, monthsAhead);
     }
 
-    @Transactional(readOnly = true)
     public MarketAnalysisDto analyzeCropMarket(String cropName, String district, String variety, int monthsAhead) {
+        return analyzeCropMarket(cropName, null, district, null, variety, null, null, monthsAhead);
+    }
+
+    // No outer @Transactional here: cache hits take 0 DB connections, and CPU/Weather/ML HTTP calls
+    // never hold a Hikari JDBC connection open while running.
+    public MarketAnalysisDto analyzeCropMarket(
+            String cropName,
+            String state,
+            String district,
+            String mandi,
+            String variety,
+            LocalDate fromDate,
+            LocalDate toDate,
+            int monthsAhead) {
         String rawName = cropName != null ? cropName.trim() : "Onion";
         String stdCrop = CropTaxonomyCatalog.standardizeCropName(rawName);
-        String normDist = district != null ? MarketRecordIngestionService.normalizeDistrict(district.split(",")[0].trim()) : "Pune";
-        String cacheKey = stdCrop.toLowerCase() + "|" + normDist.toLowerCase() + "|" + (variety != null ? variety.toLowerCase() : "") + "||" + monthsAhead;
+        String cleanState = (state != null && !state.trim().isEmpty() && !"ALL".equalsIgnoreCase(state.trim())) ? state.trim() : "";
+        String normDist = (district != null && !"ALL".equalsIgnoreCase(district.trim()))
+                ? MarketRecordIngestionService.normalizeDistrict(district.split(",")[0].trim()) : "ALL";
+        String cleanMandi = (mandi != null && !mandi.trim().isEmpty() && !"ALL".equalsIgnoreCase(mandi.trim())) ? mandi.trim() : "";
+        String cacheKey = stdCrop.toLowerCase() + "|" + cleanState.toLowerCase() + "|" + normDist.toLowerCase() + "|"
+                + cleanMandi.toLowerCase() + "|" + (variety != null ? variety.toLowerCase() : "") + "|"
+                + (fromDate != null ? fromDate.toString() : "") + "|" + (toDate != null ? toDate.toString() : "") + "|" + monthsAhead;
         MarketAnalysisDto cached = ANALYSIS_CACHE.get(cacheKey);
         if (cached != null) return cached;
 
-        MarketSyncStatus latestSync = dataGovMarketSyncService.getLatestSyncStatus();
+        MarketSyncStatus latestAttempt = dataGovMarketSyncService.getLatestSyncStatus();
+        MarketSyncStatus lastSuccessful = dataGovMarketSyncService.getLastSuccessfulSyncStatus();
+        MarketSyncStatus latestSync = (latestAttempt != null && latestAttempt.getLastSuccessfulSyncAt() != null)
+                ? latestAttempt
+                : (lastSuccessful != null ? lastSuccessful : latestAttempt);
         List<HistoricalMarketPrice> warehousePrices = loadWarehousePricesFast(stdCrop);
         List<HistoricalMarketArrival> warehouseArrivals = loadWarehouseArrivalsFast(stdCrop);
         List<MarketPrice> unifiedEntries = loadUnifiedEntries(stdCrop, rawName, warehousePrices, warehouseArrivals);
 
         MarketAnalysisDto dto = statisticalForecastService.analyzeAndForecast(
-                rawName, district, variety, monthsAhead, unifiedEntries, latestSync);
+                rawName, state, district, mandi, variety, fromDate, toDate, monthsAhead, unifiedEntries, latestSync);
         enrichWithWarehouseAnalytics(dto, stdCrop, district, monthsAhead, warehousePrices, warehouseArrivals);
         if (dto != null && dto.isDataAvailable()) {
             ANALYSIS_CACHE.put(cacheKey, dto);
@@ -122,7 +165,6 @@ public class MarketService {
         return dto;
     }
 
-    @Transactional(readOnly = true)
     public MarketAnalysisDto analyzeCropMarketForHarvest(
             String cropName,
             String district,
@@ -130,29 +172,198 @@ public class MarketService {
             LocalDate expectedSowingDate,
             int durationDays,
             Integer horizonOverride) {
+        return analyzeCropMarketForHarvest(cropName, null, district, null, variety,
+                expectedSowingDate, durationDays, horizonOverride, null, null);
+    }
+
+    public MarketAnalysisDto analyzeCropMarketForHarvest(
+            String cropName,
+            String state,
+            String district,
+            String mandi,
+            String variety,
+            LocalDate expectedSowingDate,
+            int durationDays,
+            Integer horizonOverride,
+            LocalDate fromDate,
+            LocalDate toDate) {
         String rawName = cropName != null ? cropName.trim() : "Onion";
         String stdCrop = CropTaxonomyCatalog.standardizeCropName(rawName);
-        String normDist = district != null ? MarketRecordIngestionService.normalizeDistrict(district.split(",")[0].trim()) : "Pune";
-        String cacheKey = "H|" + stdCrop.toLowerCase() + "|" + normDist.toLowerCase() + "|"
-                + (variety != null ? variety.toLowerCase() : "") + "|"
+        String cleanState = (state != null && !state.trim().isEmpty() && !"ALL".equalsIgnoreCase(state.trim())) ? state.trim() : "";
+        String normDist = (district != null && !"ALL".equalsIgnoreCase(district.trim()))
+                ? MarketRecordIngestionService.normalizeDistrict(district.split(",")[0].trim()) : "ALL";
+        String cleanMandi = (mandi != null && !mandi.trim().isEmpty() && !"ALL".equalsIgnoreCase(mandi.trim())) ? mandi.trim() : "";
+        String cacheKey = "H|" + stdCrop.toLowerCase() + "|" + cleanState.toLowerCase() + "|" + normDist.toLowerCase() + "|"
+                + cleanMandi.toLowerCase() + "|" + (variety != null ? variety.toLowerCase() : "") + "|"
                 + (expectedSowingDate != null ? expectedSowingDate.toString() : "") + "|" + durationDays + "|"
+                + (fromDate != null ? fromDate.toString() : "") + "|" + (toDate != null ? toDate.toString() : "") + "|"
                 + (horizonOverride != null ? horizonOverride : 5);
         MarketAnalysisDto cached = ANALYSIS_CACHE.get(cacheKey);
         if (cached != null) return cached;
 
-        MarketSyncStatus latestSync = dataGovMarketSyncService.getLatestSyncStatus();
+        MarketSyncStatus latestAttempt = dataGovMarketSyncService.getLatestSyncStatus();
+        MarketSyncStatus lastSuccessful = dataGovMarketSyncService.getLastSuccessfulSyncStatus();
+        MarketSyncStatus latestSync = (latestAttempt != null && latestAttempt.getLastSuccessfulSyncAt() != null)
+                ? latestAttempt
+                : (lastSuccessful != null ? lastSuccessful : latestAttempt);
         List<HistoricalMarketPrice> warehousePrices = loadWarehousePricesFast(stdCrop);
         List<HistoricalMarketArrival> warehouseArrivals = loadWarehouseArrivalsFast(stdCrop);
         List<MarketPrice> unifiedEntries = loadUnifiedEntries(stdCrop, rawName, warehousePrices, warehouseArrivals);
 
         MarketAnalysisDto dto = statisticalForecastService.analyzeForHarvestWindow(
-                rawName, district, variety, expectedSowingDate, durationDays, horizonOverride, unifiedEntries, latestSync);
+                rawName, state, district, mandi, variety, expectedSowingDate, durationDays, horizonOverride, fromDate, toDate, unifiedEntries, latestSync);
         int effMonths = horizonOverride != null ? horizonOverride : 5;
         enrichWithWarehouseAnalytics(dto, stdCrop, district, effMonths, warehousePrices, warehouseArrivals);
         if (dto != null && dto.isDataAvailable()) {
             ANALYSIS_CACHE.put(cacheKey, dto);
         }
         return dto;
+    }
+
+    @Transactional(readOnly = true)
+    public Map<String, Object> getFilterMetadata(String state, String district, String crop) {
+        Map<String, Object> out = new LinkedHashMap<>();
+        if (jdbcTemplate == null) {
+            out.put("states", Collections.singletonList("Maharashtra"));
+            out.put("districts", Collections.emptyList());
+            out.put("mandis", Collections.emptyList());
+            out.put("varieties", Collections.emptyList());
+            return out;
+        }
+        List<String> states = jdbcTemplate.queryForList(
+                "SELECT DISTINCT state_name FROM district_master ORDER BY state_name ASC", String.class);
+        out.put("states", states);
+
+        String effState = (state != null && !state.trim().isEmpty() && !"ALL".equalsIgnoreCase(state.trim())) ? state.trim() : null;
+        List<String> districts = effState != null
+                ? jdbcTemplate.queryForList("SELECT DISTINCT district_name FROM district_master WHERE LOWER(state_name) = LOWER(?) ORDER BY district_name ASC", String.class, effState)
+                : jdbcTemplate.queryForList("SELECT DISTINCT district_name FROM district_master ORDER BY district_name ASC", String.class);
+        out.put("districts", districts);
+
+        String effDist = (district != null && !district.trim().isEmpty() && !"ALL".equalsIgnoreCase(district.trim()))
+                ? MarketRecordIngestionService.normalizeDistrict(district.trim()) : null;
+        List<String> mandis;
+        if (effDist != null && effState != null) {
+            mandis = jdbcTemplate.queryForList(
+                    "SELECT DISTINCT m.mandi_name FROM mandi_master m INNER JOIN district_master d ON m.district_id = d.district_id " +
+                    "WHERE LOWER(m.state_name) = LOWER(?) AND LOWER(d.district_name) = LOWER(?) ORDER BY m.mandi_name ASC",
+                    String.class, effState, effDist);
+        } else if (effDist != null) {
+            mandis = jdbcTemplate.queryForList(
+                    "SELECT DISTINCT m.mandi_name FROM mandi_master m INNER JOIN district_master d ON m.district_id = d.district_id " +
+                    "WHERE LOWER(d.district_name) = LOWER(?) ORDER BY m.mandi_name ASC",
+                    String.class, effDist);
+        } else if (effState != null) {
+            mandis = jdbcTemplate.queryForList(
+                    "SELECT DISTINCT mandi_name FROM mandi_master WHERE LOWER(state_name) = LOWER(?) ORDER BY mandi_name ASC",
+                    String.class, effState);
+        } else {
+            mandis = jdbcTemplate.queryForList("SELECT DISTINCT mandi_name FROM mandi_master ORDER BY mandi_name ASC", String.class);
+        }
+        out.put("mandis", mandis);
+
+        if (crop != null && !crop.trim().isEmpty() && !"ALL".equalsIgnoreCase(crop.trim())) {
+            String stdCrop = CropTaxonomyCatalog.standardizeCropName(crop.trim());
+            List<String> varieties = jdbcTemplate.queryForList(
+                    "SELECT DISTINCT h.variety FROM historical_market_prices h INNER JOIN crop_master c ON h.crop_id = c.crop_id " +
+                    "WHERE LOWER(c.standardized_name) = LOWER(?) ORDER BY h.variety ASC",
+                    String.class, stdCrop);
+            out.put("varieties", varieties);
+        } else {
+            out.put("varieties", Collections.emptyList());
+        }
+
+        List<Map<String, Object>> rangeRows = jdbcTemplate.queryForList(
+                "SELECT MIN(arrival_date) AS min_date, MAX(arrival_date) AS max_date FROM historical_market_prices");
+        if (!rangeRows.isEmpty()) {
+            out.put("minDate", rangeRows.get(0).get("min_date"));
+            out.put("maxDate", rangeRows.get(0).get("max_date"));
+        }
+        out.put("lastSync", dataGovMarketSyncService.getLatestSyncStatus());
+        return out;
+    }
+
+    @Transactional(readOnly = true)
+    public List<Map<String, Object>> getFilteredMarketRecords(
+            String crop,
+            String state,
+            String district,
+            String mandi,
+            String variety,
+            LocalDate fromDate,
+            LocalDate toDate,
+            int limit) {
+        if (jdbcTemplate == null) return Collections.emptyList();
+        int safeLimit = Math.max(1, Math.min(500, limit));
+        StringBuilder sql = new StringBuilder(
+                "SELECT h.record_id, c.standardized_name AS crop, m.state_name AS state, d.district_name AS district, " +
+                "m.mandi_name AS mandi, h.variety, h.grade, h.arrival_date, h.min_price, h.max_price, h.modal_price, " +
+                "h.price_unit, h.source AS data_source, h.source_record_id, h.imported_at AS last_fetched_at, " +
+                "a.arrival_quantity, a.arrival_unit " +
+                "FROM historical_market_prices h " +
+                "INNER JOIN crop_master c ON h.crop_id = c.crop_id " +
+                "INNER JOIN mandi_master m ON h.mandi_id = m.mandi_id " +
+                "INNER JOIN district_master d ON m.district_id = d.district_id " +
+                "LEFT JOIN historical_market_arrivals a ON a.crop_id = h.crop_id AND a.mandi_id = h.mandi_id AND a.arrival_date = h.arrival_date " +
+                "WHERE 1=1 ");
+        List<Object> params = new ArrayList<>();
+        if (crop != null && !crop.trim().isEmpty() && !"ALL".equalsIgnoreCase(crop.trim())) {
+            sql.append(" AND LOWER(c.standardized_name) = LOWER(?) ");
+            params.add(CropTaxonomyCatalog.standardizeCropName(crop.trim()));
+        }
+        if (state != null && !state.trim().isEmpty() && !"ALL".equalsIgnoreCase(state.trim())) {
+            sql.append(" AND LOWER(m.state_name) = LOWER(?) ");
+            params.add(state.trim());
+        }
+        if (district != null && !district.trim().isEmpty() && !"ALL".equalsIgnoreCase(district.trim())) {
+            sql.append(" AND LOWER(d.district_name) = LOWER(?) ");
+            params.add(MarketRecordIngestionService.normalizeDistrict(district.trim()));
+        }
+        if (mandi != null && !mandi.trim().isEmpty() && !"ALL".equalsIgnoreCase(mandi.trim())) {
+            sql.append(" AND LOWER(m.mandi_name) = LOWER(?) ");
+            params.add(mandi.trim());
+        }
+        if (variety != null && !variety.trim().isEmpty() && !"ALL".equalsIgnoreCase(variety.trim())) {
+            sql.append(" AND LOWER(h.variety) = LOWER(?) ");
+            params.add(variety.trim());
+        }
+        if (fromDate != null) {
+            sql.append(" AND h.arrival_date >= ? ");
+            params.add(java.sql.Date.valueOf(fromDate));
+        }
+        if (toDate != null) {
+            sql.append(" AND h.arrival_date <= ? ");
+            params.add(java.sql.Date.valueOf(toDate));
+        }
+        sql.append(" ORDER BY h.arrival_date DESC, h.record_id DESC LIMIT ? ");
+        params.add(safeLimit);
+
+        LocalDate today = LocalDate.now();
+        return jdbcTemplate.query(sql.toString(), params.toArray(), (rs, idx) -> {
+            Map<String, Object> row = new LinkedHashMap<>();
+            LocalDate arrDt = rs.getDate("arrival_date").toLocalDate();
+            row.put("recordId", rs.getLong("record_id"));
+            row.put("crop", rs.getString("crop"));
+            row.put("state", rs.getString("state"));
+            row.put("district", rs.getString("district"));
+            row.put("mandi", rs.getString("mandi"));
+            row.put("variety", rs.getString("variety"));
+            row.put("grade", rs.getString("grade"));
+            row.put("arrivalDate", arrDt);
+            row.put("liveToday", today.equals(arrDt));
+            row.put("minPrice", round2(rs.getDouble("min_price")));
+            row.put("maxPrice", round2(rs.getDouble("max_price")));
+            row.put("modalPrice", round2(rs.getDouble("modal_price")));
+            row.put("priceUnit", rs.getString("price_unit"));
+            Object aq = rs.getObject("arrival_quantity");
+            row.put("arrivalQuantity", aq instanceof Number ? round2(((Number) aq).doubleValue()) : null);
+            row.put("arrivalUnit", aq != null ? rs.getString("arrival_unit") : null);
+            row.put("dataSource", rs.getString("data_source"));
+            row.put("sourceRecordId", rs.getString("source_record_id"));
+            Timestamp ts = rs.getTimestamp("last_fetched_at");
+            row.put("lastFetchedAt", ts != null ? ts.toLocalDateTime() : null);
+            return row;
+        });
     }
 
     private List<HistoricalMarketPrice> loadWarehousePricesFast(String stdCrop) {
@@ -168,7 +379,7 @@ public class MarketService {
         Map<String, DistrictMaster> distCache = new HashMap<>();
         return jdbcTemplate.query(
                 "SELECT h.record_id, h.arrival_date, h.data_year, h.is_current_year, h.variety, h.grade, " +
-                "h.min_price, h.max_price, h.modal_price, h.source, m.mandi_id, m.mandi_name, m.state_name, d.district_id, d.district_name " +
+                "h.min_price, h.max_price, h.modal_price, h.source, h.imported_at, m.mandi_id, m.mandi_name, m.state_name, d.district_id, d.district_name " +
                 "FROM historical_market_prices h " +
                 "INNER JOIN mandi_master m ON h.mandi_id = m.mandi_id " +
                 "INNER JOIN district_master d ON m.district_id = d.district_id " +
@@ -206,6 +417,8 @@ public class MarketService {
                     p.setMaxPrice(rs.getDouble("max_price"));
                     p.setModalPrice(rs.getDouble("modal_price"));
                     p.setSource(rs.getString("source"));
+                    Timestamp impTs = rs.getTimestamp("imported_at");
+                    if (impTs != null) p.setImportedAt(impTs.toLocalDateTime());
                     p.setMandi(mm);
                     return p;
                 });
@@ -280,6 +493,7 @@ public class MarketService {
                 mp.setGrade(hp.getGrade());
                 mp.setDataSource(hp.getSource());
                 mp.setIsEstimated(false);
+                mp.setFetchedAt(hp.getImportedAt());
                 mp.setArrivalQuintals(arrivalMap.get(mm.getMandiId() + "|" + hp.getArrivalDate()));
                 mapped.add(mp);
             }
@@ -338,6 +552,211 @@ public class MarketService {
 
         // 4. Genuine Historical Arrivals Supply Forecast (Phase 6 - NO fabricated arrivals!)
         computeSupplyForecast(dto, warehouseArrivals, Math.max(1, Math.min(6, horizonMonths)));
+
+        // 5. Privacy-Preserving Confirmed Farmer Crop-Plan Aggregation + Multi-Factor Python ML Forecast
+        integratePythonMlAndConfirmedPlans(dto, stdCrop, cleanDist, Math.max(1, Math.min(6, horizonMonths)), prodList);
+    }
+
+    @SuppressWarnings("unchecked")
+    private void integratePythonMlAndConfirmedPlans(
+            MarketAnalysisDto dto,
+            String stdCrop,
+            String cleanDist,
+            int horizonMonths,
+            List<HistoricalCropProduction> prodList) {
+        if (dto == null) return;
+
+        double confirmedAcres = 0.0;
+        int confirmedCount = 0;
+        if (farmPlanAggregationService != null) {
+            try {
+                FarmPlanAggregationService.ConfirmedPlanAggregate agg =
+                        farmPlanAggregationService.getConfirmedDistrictCropPlan(stdCrop, cleanDist, null);
+                confirmedCount = agg.getConfirmedFarmCount();
+                confirmedAcres = agg.getTotalConfirmedAcres();
+                dto.setConfirmedFarmerPlanCount(confirmedCount);
+                dto.setConfirmedFarmerPlanAcres(confirmedAcres);
+            } catch (Exception ignored) {
+                dto.setConfirmedFarmerPlanCount(0);
+                dto.setConfirmedFarmerPlanAcres(0.0);
+            }
+        }
+
+        if (pythonMlClientService == null || !pythonMlClientService.isMlEnabled()) {
+            dto.setMlUsed(false);
+            return;
+        }
+
+        Double desAreaHa = null;
+        Double prevYearYield = null;
+        Double prevYearArea = null;
+        Double prev3YrYield = null;
+        if (prodList != null && !prodList.isEmpty()) {
+            HistoricalCropProduction latest = prodList.get(0);
+            desAreaHa = latest.getCultivatedArea();
+            prevYearYield = latest.getYieldPerHectare();
+            prevYearArea = latest.getCultivatedArea();
+            double sum3 = 0.0;
+            int cnt3 = 0;
+            for (int i = 0; i < Math.min(3, prodList.size()); i++) {
+                Double yv = prodList.get(i).getYieldPerHectare();
+                if (yv != null && yv > 0) {
+                    sum3 += yv;
+                    cnt3++;
+                }
+            }
+            if (cnt3 > 0) prev3YrYield = round2(sum3 / cnt3);
+        }
+
+        Double liveTemp = null;
+        Integer liveHum = null;
+        Double livePrecip = null;
+        if (weatherService != null) {
+            try {
+                WeatherService.DistrictWeather w = weatherService.getWeatherForDistrict(cleanDist);
+                if (w != null && w.isLiveAvailable()) {
+                    liveTemp = w.getTemperatureC();
+                    liveHum = w.getHumidityPct();
+                    livePrecip = w.getPrecipitationMm();
+                }
+            } catch (Exception ignored) {}
+        }
+
+        // Price ML inference (Models A)
+        List<MarketAnalysisDto.PricePointDto> hist = dto.getHistoricalSeries();
+        if (hist != null && hist.size() >= 5) {
+            List<MarketAnalysisDto.PricePointDto> sortedHist = hist.stream()
+                    .filter(p -> p.getDate() != null && p.getModalPrice() != null && p.getModalPrice() > 0)
+                    .sorted(Comparator.comparing(MarketAnalysisDto.PricePointDto::getDate))
+                    .collect(Collectors.toList());
+            int start = Math.max(0, sortedHist.size() - 45);
+            List<Map<String, Object>> recentList = new ArrayList<>();
+            for (int i = start; i < sortedHist.size(); i++) {
+                MarketAnalysisDto.PricePointDto pt = sortedHist.get(i);
+                Map<String, Object> m = new LinkedHashMap<>();
+                m.put("date", pt.getDate().toString());
+                m.put("modalPrice", pt.getModalPrice());
+                m.put("minPrice", pt.getMinPrice() != null ? pt.getMinPrice() : pt.getModalPrice());
+                m.put("maxPrice", pt.getMaxPrice() != null ? pt.getMaxPrice() : pt.getModalPrice());
+                recentList.add(m);
+            }
+
+            Map<String, Object> mlPrice = pythonMlClientService.predictPrice(
+                    stdCrop, cleanDist, dto.getMarketName(), horizonMonths, recentList,
+                    liveTemp, liveHum, livePrecip,
+                    dto.getDistrictAvgYieldKgHa(), desAreaHa, confirmedAcres);
+
+            if (Boolean.TRUE.equals(mlPrice.get("available"))) {
+                dto.setMlUsed(true);
+                dto.setMlModelName(asString(mlPrice.get("modelName")));
+                dto.setMlModelScope(asString(mlPrice.get("modelScope")));
+                dto.setMlModelVersion(asString(mlPrice.get("modelVersion")));
+                dto.setMlDatasetVersion(asString(mlPrice.get("datasetVersion")));
+                dto.setMlR2(asDouble(mlPrice.get("testR2")));
+                dto.setMlTestMae(asDouble(mlPrice.get("testMae")));
+                dto.setMlTestRmse(asDouble(mlPrice.get("testRmse")));
+                dto.setMlConfidenceScore(asDouble(mlPrice.get("confidenceScore")));
+                dto.setMlExplanation(asString(mlPrice.get("explanation")));
+
+                Object seriesObj = mlPrice.get("predictedSeries");
+                if (seriesObj instanceof List) {
+                    List<Map<String, Object>> rawPts = (List<Map<String, Object>>) seriesObj;
+                    if (!rawPts.isEmpty()) {
+                        LocalDate baseDt = dto.getCurrentPriceDate() != null ? dto.getCurrentPriceDate() : LocalDate.now();
+                        List<MarketAnalysisDto.ForecastPointDto> mlForecast = new ArrayList<>();
+                        double sumExp = 0.0;
+                        double minLow = Double.MAX_VALUE;
+                        double maxHigh = 0.0;
+                        double bestExp = -1.0;
+                        int bestIdx = 1;
+                        double worstExp = Double.MAX_VALUE;
+                        int worstIdx = 1;
+
+                        for (Map<String, Object> rp : rawPts) {
+                            int idx = rp.get("monthIndex") instanceof Number ? ((Number) rp.get("monthIndex")).intValue() : (mlForecast.size() + 1);
+                            int mNum = rp.get("monthNumber") instanceof Number ? ((Number) rp.get("monthNumber")).intValue() : baseDt.plusMonths(idx).getMonthValue();
+                            Double expP = asDouble(rp.get("expectedPrice"));
+                            Double lowP = asDouble(rp.get("lowEstimate"));
+                            Double highP = asDouble(rp.get("highEstimate"));
+                            if (expP == null) continue;
+                            LocalDate fDt = baseDt.plusMonths(idx);
+                            MarketAnalysisDto.ForecastPointDto fp = new MarketAnalysisDto.ForecastPointDto(
+                                    idx, mNum, fDt, expP,
+                                    lowP != null ? lowP : round2(expP * 0.88),
+                                    highP != null ? highP : round2(expP * 1.12));
+                            mlForecast.add(fp);
+
+                            sumExp += expP;
+                            if (fp.getLowEstimate() < minLow) minLow = fp.getLowEstimate();
+                            if (fp.getHighEstimate() > maxHigh) maxHigh = fp.getHighEstimate();
+                            if (expP > bestExp) { bestExp = expP; bestIdx = idx; }
+                            if (expP < worstExp) { worstExp = expP; worstIdx = idx; }
+                        }
+
+                        if (!mlForecast.isEmpty()) {
+                            dto.setForecastSeries(mlForecast);
+                            dto.setForecastAvailable(true);
+                            dto.setForecastMethod("ML: " + dto.getMlModelName() + " (" + dto.getMlModelScope() + ")");
+                            dto.setNextMonthExpectedPrice(mlForecast.get(0).getExpectedPrice());
+                            dto.setAverageExpectedPrice(round2(sumExp / mlForecast.size()));
+                            dto.setHighestExpectedPrice(bestExp);
+                            dto.setHighestMonthIndex(bestIdx);
+                            dto.setLowestExpectedPrice(worstExp);
+                            dto.setLowestMonthIndex(worstIdx);
+                            if (minLow < Double.MAX_VALUE) dto.setForecastLowBound(round2(minLow));
+                            if (maxHigh > 0) dto.setForecastHighBound(round2(maxHigh));
+
+                            if (dto.getHarvestMonth() != null) {
+                                for (MarketAnalysisDto.ForecastPointDto fp : mlForecast) {
+                                    if (Objects.equals(fp.getMonthNumber(), dto.getHarvestMonth())) {
+                                        dto.setHarvestMonthExpectedPrice(fp.getExpectedPrice());
+                                        dto.setHarvestMonthExpectedLow(fp.getLowEstimate());
+                                        dto.setHarvestMonthExpectedHigh(fp.getHighEstimate());
+                                        break;
+                                    }
+                                }
+                                if (dto.getHarvestMonthExpectedPrice() == null) {
+                                    MarketAnalysisDto.ForecastPointDto lastFp = mlForecast.get(mlForecast.size() - 1);
+                                    dto.setHarvestMonthExpectedPrice(lastFp.getExpectedPrice());
+                                    dto.setHarvestMonthExpectedLow(lastFp.getLowEstimate());
+                                    dto.setHarvestMonthExpectedHigh(lastFp.getHighEstimate());
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                dto.setMlUsed(false);
+            }
+        }
+
+        // District Supply & Yield + Weather + Confirmed Farmer Plans ML inference (Models C & D)
+        String inferSeason = LocalDate.now().getMonthValue() >= 6 && LocalDate.now().getMonthValue() <= 10 ? "Kharif" : "Rabi";
+        Map<String, Object> mlSupply = pythonMlClientService.predictSupply(
+                stdCrop, cleanDist, inferSeason,
+                desAreaHa, prevYearYield, prev3YrYield, prevYearArea,
+                confirmedAcres,
+                livePrecip != null ? livePrecip * 10.0 : null,
+                liveTemp, liveTemp != null ? liveTemp + 5.0 : null, null);
+        if (Boolean.TRUE.equals(mlSupply.get("available"))) {
+            dto.setEstimatedDistrictYieldKgHa(asDouble(mlSupply.get("estimatedYieldKgHa")));
+            dto.setEstimatedDistrictSupplyTonnes(asDouble(mlSupply.get("estimatedDistrictProductionTonnes")));
+            dto.setExpectedSupplySignal(asString(mlSupply.get("expectedSupplySignal")));
+            dto.setWeatherRainfallDeviationPct(asDouble(mlSupply.get("weatherRainfallDeviationPct")));
+            dto.setConfirmedFarmerPlanTonnes(asDouble(mlSupply.get("confirmedFarmerPlanTonnes")));
+            // Keep arrival unavailability transparent and never fake actual arrivals
+            if (!Boolean.TRUE.equals(dto.getArrivalsAvailable())) {
+                dto.setExpectedHarvestSupplyCode(asString(mlSupply.get("expectedSupplySignal")));
+            }
+        }
+    }
+
+    private Double asDouble(Object o) {
+        return o instanceof Number ? round2(((Number) o).doubleValue()) : null;
+    }
+
+    private String asString(Object o) {
+        return o != null ? String.valueOf(o) : null;
     }
 
     private List<MarketAnalysisDto.YearlySummaryDto> buildYearSummaries(
@@ -514,6 +933,8 @@ public class MarketService {
         double apeSum = 0.0;
         int mapeCount = 0;
         int evalCount = 0;
+        double actualSum = 0.0;
+        List<Double> actualVals = new ArrayList<>(sorted.size() - splitIdx);
 
         // Walk-forward one-step prediction across strictly future validation partition [splitIdx .. N-1]
         for (int i = splitIdx; i < sorted.size(); i++) {
@@ -522,6 +943,8 @@ public class MarketService {
             double err = actual - pred;
             absErrSum += Math.abs(err);
             sqErrSum += err * err;
+            actualSum += actual;
+            actualVals.add(actual);
             if (actual >= 10.0) { // Prevent division-by-zero distortion on near-zero actuals
                 apeSum += (Math.abs(err) / actual) * 100.0;
                 mapeCount++;
@@ -542,6 +965,18 @@ public class MarketService {
             dto.setEvaluationRmse(round2(Math.sqrt(sqErrSum / evalCount)));
             if (mapeCount > 0) {
                 dto.setEvaluationMapePct(round2(apeSum / mapeCount));
+            }
+            if (evalCount >= 3) {
+                double actualMean = actualSum / evalCount;
+                double sst = 0.0;
+                for (double av : actualVals) {
+                    double d = av - actualMean;
+                    sst += d * d;
+                }
+                if (sst > 1e-6) {
+                    double r2 = 1.0 - (sqErrSum / sst);
+                    dto.setEvaluationR2(Math.round(Math.max(-1.0, Math.min(0.999, r2)) * 1000.0) / 1000.0);
+                }
             }
         }
     }

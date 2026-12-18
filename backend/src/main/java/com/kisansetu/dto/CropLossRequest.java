@@ -25,6 +25,19 @@ public class CropLossRequest {
     private String photoUrl;
     private String remarks;
 
+    // Optional farmer-friendly context & application details
+    private String farmerName;
+    private String mobile;
+    private String district;
+    private String taluka;
+    private String village;
+    private String cropVariety;
+    private Double totalCropArea;
+    private String landUnit;
+    private String cropStage;
+    private LocalDate sowingDate;
+    private String lossDescription;
+
     public CropLossRequest() {}
 
     public String getCropName() { return cropName; }
@@ -50,5 +63,37 @@ public class CropLossRequest {
 
     public String getRemarks() { return remarks; }
     public void setRemarks(String remarks) { this.remarks = remarks; }
-}
 
+    public String getFarmerName() { return farmerName; }
+    public void setFarmerName(String farmerName) { this.farmerName = farmerName; }
+
+    public String getMobile() { return mobile; }
+    public void setMobile(String mobile) { this.mobile = mobile; }
+
+    public String getDistrict() { return district; }
+    public void setDistrict(String district) { this.district = district; }
+
+    public String getTaluka() { return taluka; }
+    public void setTaluka(String taluka) { this.taluka = taluka; }
+
+    public String getVillage() { return village; }
+    public void setVillage(String village) { this.village = village; }
+
+    public String getCropVariety() { return cropVariety; }
+    public void setCropVariety(String cropVariety) { this.cropVariety = cropVariety; }
+
+    public Double getTotalCropArea() { return totalCropArea; }
+    public void setTotalCropArea(Double totalCropArea) { this.totalCropArea = totalCropArea; }
+
+    public String getLandUnit() { return landUnit; }
+    public void setLandUnit(String landUnit) { this.landUnit = landUnit; }
+
+    public String getCropStage() { return cropStage; }
+    public void setCropStage(String cropStage) { this.cropStage = cropStage; }
+
+    public LocalDate getSowingDate() { return sowingDate; }
+    public void setSowingDate(LocalDate sowingDate) { this.sowingDate = sowingDate; }
+
+    public String getLossDescription() { return lossDescription; }
+    public void setLossDescription(String lossDescription) { this.lossDescription = lossDescription; }
+}

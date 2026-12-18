@@ -1,5 +1,12 @@
-com\kisansetu\config\FlywayMigrationTest.class
-com\kisansetu\service\StatisticalForecastServiceTest.class
+com\kisansetu\service\SupplyChainCropLossAnd250DemoTest$1.class
 com\kisansetu\exception\GlobalExceptionHandlerTest.class
-com\kisansetu\service\HistoricalDataWarehouseServiceTest.class
 com\kisansetu\service\CropRecommendationEngineServiceTest.class
+com\kisansetu\service\DataGovMarketSyncServiceTest.class
+com\kisansetu\service\StatisticalForecastServiceTest.class
+com\kisansetu\config\FlywayMigrationTest.class
+com\kisansetu\controller\AdminRoleSecurityTest.class
+com\kisansetu\service\PythonMlAndFarmPlanIntegrationTest.class
+com\kisansetu\service\HistoricalDataWarehouseServiceTest.class
+com\kisansetu\service\FarmerFarmDashboardIntegrationTest.class
+com\kisansetu\service\FarmerServicesAndEndpointsIntegrationTest.class
+com\kisansetu\service\RuntimeStabilityAndDiagnosticsTest.class

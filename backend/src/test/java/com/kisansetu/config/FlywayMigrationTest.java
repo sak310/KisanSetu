@@ -17,7 +17,7 @@ class FlywayMigrationTest {
 
         MigrateResult result = flyway.migrate();
         assertTrue(result.success);
-        assertEquals(7, result.migrationsExecuted);
+        assertEquals(12, result.migrationsExecuted);
     }
 }
 

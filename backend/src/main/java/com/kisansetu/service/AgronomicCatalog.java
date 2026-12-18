@@ -85,23 +85,23 @@ public final class AgronomicCatalog {
                 setOf("black"), setOf("alluvial", "red"), 6.0, 8.2, "MEDIUM", true,
                 setOf("KHARIF"), 160, 20, 38, 500, 1100, 9, 14, 24000));
 
-        add(new CropAgronomicProfile("Gram", "हरभरा", "चना", "seeds.png", "LEGUME",
+        add(new CropAgronomicProfile("Gram", "हरभरा", "चना", "gram.jpg", "LEGUME",
                 setOf("black", "alluvial"), setOf("red", "clay"), 6.0, 8.0, "LOW", false,
                 setOf("RABI"), 110, 12, 30, 400, 850, 7, 11, 14000));
 
-        add(new CropAgronomicProfile("Groundnut", "भुईमूग", "मूंगफली", "seeds.png", "LEGUME",
+        add(new CropAgronomicProfile("Groundnut", "भुईमूग", "मूंगफली", "groundnut.jpg", "LEGUME",
                 setOf("sandy", "red", "alluvial"), setOf("black"), 6.0, 7.5, "LOW", true,
                 setOf("KHARIF", "ZAID"), 110, 20, 37, 450, 1000, 9, 14, 21000));
 
-        add(new CropAgronomicProfile("Maize", "मका", "मक्का", "seeds.png", "CEREAL",
+        add(new CropAgronomicProfile("Maize", "मका", "मक्का", "maize.jpg", "CEREAL",
                 setOf("alluvial", "black", "red"), setOf("sandy"), 5.8, 7.8, "MEDIUM", false,
                 setOf("KHARIF", "RABI"), 95, 16, 36, 500, 1300, 16, 24, 17500));
 
-        add(new CropAgronomicProfile("Potato", "बटाटा", "आलू", "seeds.png", "SOLANACEAE",
+        add(new CropAgronomicProfile("Potato", "बटाटा", "आलू", "potato.jpg", "SOLANACEAE",
                 setOf("alluvial", "sandy"), setOf("red", "black"), 5.5, 7.0, "MEDIUM", true,
                 setOf("RABI", "KHARIF"), 95, 12, 28, 450, 1100, 75, 110, 38000));
 
-        add(new CropAgronomicProfile("Garlic", "लसूण", "लहसुन", "onion.png", "ALLIUM",
+        add(new CropAgronomicProfile("Garlic", "लसूण", "लहसुन", "garlic.jpg", "ALLIUM",
                 setOf("alluvial", "black"), setOf("red"), 6.0, 7.5, "MEDIUM", true,
                 setOf("RABI"), 135, 12, 30, 450, 1000, 30, 45, 45000));
 
@@ -113,13 +113,29 @@ public final class AgronomicCatalog {
                 setOf("red", "alluvial", "black"), setOf("other"), 5.5, 7.5, "HIGH", true,
                 setOf("KHARIF"), 240, 20, 35, 750, 2000, 22, 32, 48000));
 
-        add(new CropAgronomicProfile("Rice", "तांदूळ", "चावल", "wheat.png", "CEREAL",
+        add(new CropAgronomicProfile("Rice", "तांदूळ", "चावल", "rice.jpg", "CEREAL",
                 setOf("clay", "alluvial"), setOf("black"), 5.5, 7.5, "HIGH", false,
                 setOf("KHARIF"), 125, 20, 37, 1000, 2500, 16, 25, 22000));
 
-        add(new CropAgronomicProfile("Sugarcane", "ऊस", "गन्ना", "tractor.png", "SUGARCANE",
+        add(new CropAgronomicProfile("Sugarcane", "ऊस", "गन्ना", "sugarcane.jpg", "SUGARCANE",
                 setOf("black", "alluvial", "clay"), setOf("red"), 6.0, 8.0, "HIGH", true,
                 setOf("KHARIF", "RABI"), 360, 18, 38, 850, 2200, 350, 500, 55000));
+
+        add(new CropAgronomicProfile("Jowar", "ज्वारी", "ज्वार", "jowar.jpg", "CEREAL",
+                setOf("black", "alluvial"), setOf("red", "sandy"), 6.0, 8.2, "LOW", false,
+                setOf("RABI", "KHARIF"), 110, 16, 36, 400, 900, 10, 16, 13000));
+
+        add(new CropAgronomicProfile("Bajra", "बाजरी", "बाजरा", "bajra.jpg", "CEREAL",
+                setOf("sandy", "red", "other"), setOf("black", "alluvial"), 5.8, 8.0, "LOW", false,
+                setOf("KHARIF"), 90, 20, 40, 350, 750, 9, 15, 11500));
+
+        add(new CropAgronomicProfile("Grapes", "द्राक्षे", "अंगूर", "grapes.jpg", "HORTICULTURE",
+                setOf("red", "alluvial", "black"), setOf("other"), 6.2, 7.8, "MEDIUM", true,
+                setOf("RABI", "KHARIF"), 150, 14, 34, 450, 900, 90, 130, 85000));
+
+        add(new CropAgronomicProfile("Banana", "केळी", "केला", "banana.jpg", "HORTICULTURE",
+                setOf("alluvial", "black"), setOf("red", "clay"), 6.0, 7.8, "HIGH", true,
+                setOf("KHARIF", "RABI"), 300, 18, 37, 800, 1900, 220, 310, 68000));
     }
 
     private static void add(CropAgronomicProfile p) {
@@ -128,6 +144,14 @@ public final class AgronomicCatalog {
 
     public static List<CropAgronomicProfile> getAllProfiles() {
         return new ArrayList<>(CATALOG.values());
+    }
+
+    public static boolean hasExactProfile(String cropName) {
+        if (cropName == null || cropName.trim().isEmpty()) return false;
+        String normalized = CropTaxonomyCatalog.standardizeCropName(cropName);
+        if (CATALOG.containsKey(normalized.toLowerCase())) return true;
+        String mNorm = MarketRecordIngestionService.normalizeCropName(cropName);
+        return CATALOG.containsKey(mNorm.toLowerCase());
     }
 
     public static CropAgronomicProfile getProfile(String cropName) {

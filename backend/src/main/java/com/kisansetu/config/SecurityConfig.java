@@ -19,6 +19,8 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+import javax.servlet.http.HttpServletResponse;
+
 @Configuration
 @EnableWebSecurity
 @EnableGlobalMethodSecurity(securedEnabled = true, jsr250Enabled = true, prePostEnabled = true)
@@ -61,20 +63,33 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .csrf().disable()
                 .exceptionHandling()
                 .authenticationEntryPoint(unauthorizedHandler)
+                .accessDeniedHandler((request, response, accessDeniedException) -> {
+                    response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+                    response.setContentType("application/json;charset=UTF-8");
+                    response.getWriter().write("{\"error\":\"Forbidden\",\"message\":\"Access denied: insufficient role privileges.\"}");
+                })
                 .and()
                 .sessionManagement()
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
                 .and()
                 .authorizeRequests()
                 .antMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                .antMatchers("/api/v1/auth/**").permitAll()
+                .antMatchers("/api/v1/auth/login", "/api/v1/auth/admin/login", "/api/v1/auth/register", "/api/v1/auth/logout").permitAll()
+                .antMatchers("/api/v1/auth/me").authenticated()
+                .antMatchers("/api/v1/notifications/**").authenticated()
                 .antMatchers("/api/v1/health/**").permitAll()
+                .antMatchers("/actuator/health/**").permitAll()
+                .antMatchers("/actuator/**").hasRole("ADMIN")
                 .antMatchers(HttpMethod.GET, "/api/v1/weather/**").permitAll()
+                .antMatchers(HttpMethod.GET, "/api/v1/locations/**").permitAll()
                 .antMatchers(HttpMethod.GET, "/api/v1/crops/**").permitAll()
                 .antMatchers(HttpMethod.GET, "/api/v1/markets/**").permitAll()
                 .antMatchers(HttpMethod.GET, "/api/v1/market/**").permitAll()
                 .antMatchers(HttpMethod.GET, "/api/v1/schemes/**").permitAll()
                 .antMatchers(HttpMethod.GET, "/api/v1/recommendation/**").permitAll()
+                .antMatchers("/api/v1/admin/**").hasRole("ADMIN")
+                .antMatchers("/api/v1/farmer/**", "/api/v1/farm/**", "/api/v1/crop-loss/**", "/api/v1/supply-chain/**", "/api/v1/chatbot/ask").hasRole("FARMER")
+                .antMatchers(HttpMethod.GET, "/api/v1/chatbot/health").permitAll()
                 .antMatchers("/h2-console/**").permitAll()
                 .anyRequest().authenticated();
 
@@ -85,4 +100,3 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
         http.addFilterBefore(jwtAuthenticationFilter(), UsernamePasswordAuthenticationFilter.class);
     }
 }
-

@@ -153,5 +153,45 @@ class StatisticalForecastServiceTest {
         assertEquals("APMC Pune", res.getMarketName());
         assertTrue(res.getCurrentPrice() < 3000.0, "Should not mix Nagpur Rs.9000 prices into Pune series");
     }
+
+    @Test
+    void supportsStateMandiDateRangeFiltersAndReportsUnavailableArrivalsHonestly() {
+        Crop onion = new Crop("Onion", "कांदा", "प्याज", "Vegetable", 120);
+        Market moshi = new Market("Pune(Moshi)", "Pune", "Maharashtra", "MH-MSH");
+        moshi.setId(31L);
+        Market pimpri = new Market("Pune(Pimpri)", "Pune", "Maharashtra", "MH-PMP");
+        pimpri.setId(32L);
+        Market hubli = new Market("Hubli APMC", "Dharwad", "Karnataka", "KA-HBL");
+        hubli.setId(33L);
+
+        List<MarketPrice> combined = new ArrayList<>();
+        combined.addAll(buildSeries(onion, moshi, LocalDate.now().minusDays(45), 46, 2000.0, 2.0, 0.0));
+        combined.addAll(buildSeries(onion, pimpri, LocalDate.now().minusDays(45), 46, 4100.0, 1.0, 0.0));
+        combined.addAll(buildSeries(onion, hubli, LocalDate.now().minusDays(45), 46, 2800.0, 1.0, 0.0));
+
+        LocalDate from = LocalDate.now().minusDays(15);
+        LocalDate to = LocalDate.now().minusDays(1);
+
+        MarketAnalysisDto res = service.analyzeAndForecast(
+                "Onion", "Maharashtra", "Pune", "Pune(Moshi)", null, from, to, 3, combined, null);
+
+        assertTrue(res.isDataAvailable());
+        assertEquals("Maharashtra", res.getStateName());
+        assertEquals("Pune(Moshi)", res.getMarketName());
+        assertEquals("HISTORICAL", res.getDataFreshnessStatus());
+        assertFalse(Boolean.TRUE.equals(res.getArrivalsAvailable()));
+        assertEquals("NOT_EXPOSED_BY_OGD_9EF84268", res.getArrivalLimitationCode());
+        assertTrue(res.getMarketComparisons() != null && res.getMarketComparisons().size() == 2);
+        assertFalse(res.getCurrentPriceDate().isBefore(from));
+        assertFalse(res.getCurrentPriceDate().isAfter(to));
+        assertTrue(res.getCurrentPrice() < 2500.0);
+
+        MarketAnalysisDto kaRes = service.analyzeAndForecast(
+                "Onion", "Karnataka", "Dharwad", null, null, null, null, 3, combined, null);
+        assertTrue(kaRes.isDataAvailable());
+        assertEquals("Karnataka", kaRes.getStateName());
+        assertEquals("Hubli APMC", kaRes.getMarketName());
+        assertEquals("LIVE_TODAY", kaRes.getDataFreshnessStatus());
+    }
 }
 

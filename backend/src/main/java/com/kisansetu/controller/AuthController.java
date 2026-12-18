@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletRequest;
 import javax.validation.Valid;
 import java.util.Collections;
 import java.util.Map;
@@ -31,6 +32,15 @@ public class AuthController {
         return ResponseEntity.ok(response);
     }
 
+    @PostMapping("/admin/login")
+    public ResponseEntity<AuthResponse> adminLogin(
+            @Valid @RequestBody LoginRequest request,
+            HttpServletRequest httpRequest) {
+        String ip = httpRequest != null ? httpRequest.getRemoteAddr() : null;
+        AuthResponse response = authService.adminLogin(request, ip);
+        return ResponseEntity.ok(response);
+    }
+
     @GetMapping("/me")
     public ResponseEntity<AuthResponse> getCurrentUser() {
         AuthResponse response = authService.getCurrentUser();
@@ -42,4 +52,3 @@ public class AuthController {
         return ResponseEntity.ok(Collections.singletonMap("message", "Logged out successfully"));
     }
 }
-

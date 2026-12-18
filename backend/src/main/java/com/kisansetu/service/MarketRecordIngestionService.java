@@ -78,10 +78,13 @@ public class MarketRecordIngestionService {
         public Double minPrice;
         public Double maxPrice;
         public Double modalPrice;
+        public String priceUnit;
         public Double arrivalQuintals;
+        public String arrivalUnit;
         public String demandLevel;
         public String supplyLevel;
         public String dataSource;
+        public String sourceRecordId;
     }
 
     public static class IngestionResult {
@@ -110,15 +113,28 @@ public class MarketRecordIngestionService {
             marketCache.put(buildMarketCacheKey(m.getName(), m.getDistrict()), m);
         }
 
+        LocalDate minBatchDate = null;
+        LocalDate maxBatchDate = null;
+        for (RawMarketRecord raw : records) {
+            if (raw == null) continue;
+            LocalDate d = parseDate(raw.arrivalDateStr);
+            if (d != null) {
+                if (minBatchDate == null || d.isBefore(minBatchDate)) minBatchDate = d;
+                if (maxBatchDate == null || d.isAfter(maxBatchDate)) maxBatchDate = d;
+            }
+        }
+
         Set<String> existingKeys = new HashSet<>();
-        for (MarketPrice existing : marketPriceRepository.findAll()) {
-            if (existing.getCrop() != null && existing.getMarket() != null && existing.getPriceDate() != null) {
-                existingKeys.add(buildPriceDedupKey(
-                        existing.getCrop().getId(),
-                        existing.getMarket().getId(),
-                        existing.getPriceDate(),
-                        existing.getVariety()
-                ));
+        if (minBatchDate != null && maxBatchDate != null) {
+            for (Object[] tuple : marketPriceRepository.findDedupTuplesBetween(minBatchDate.minusDays(1), maxBatchDate.plusDays(1))) {
+                if (tuple != null && tuple.length >= 4 && tuple[0] != null && tuple[1] != null && tuple[2] != null) {
+                    existingKeys.add(buildPriceDedupKey(
+                            ((Number) tuple[0]).longValue(),
+                            ((Number) tuple[1]).longValue(),
+                            (LocalDate) tuple[2],
+                            String.valueOf(tuple[3])
+                    ));
+                }
             }
         }
 
@@ -217,28 +233,24 @@ public class MarketRecordIngestionService {
     public static String normalizeCropName(String raw) {
         if (raw == null) return "";
         String trimmed = raw.trim();
+        if (trimmed.isEmpty()) return "";
+        String taxonomyMapped = CropTaxonomyCatalog.standardizeCropName(trimmed);
+        if (taxonomyMapped != null && !taxonomyMapped.equalsIgnoreCase(trimmed)) {
+            return taxonomyMapped;
+        }
         String mapped = COMMODITY_ALIASES.get(trimmed.toLowerCase());
         if (mapped != null) return mapped;
         String lower = trimmed.toLowerCase();
         if (lower.startsWith("paddy(") || lower.startsWith("rice(")) return "Rice";
         if (lower.contains("bengal gram")) return "Gram";
         if (lower.contains("chilli")) return "Chili";
-        return trimmed;
+        if (lower.startsWith("bajra(")) return "Bajra";
+        if (lower.startsWith("jowar(")) return "Jowar";
+        return taxonomyMapped != null ? taxonomyMapped : trimmed;
     }
 
     public static String normalizeDistrict(String raw) {
-        if (raw == null) return "";
-        String d = raw.trim();
-        if (d.equalsIgnoreCase("Ahilyanagar") || d.equalsIgnoreCase("Ahmadnagar")) {
-            return "Ahmednagar";
-        }
-        if (d.equalsIgnoreCase("Chattrapati Sambhajinagar")) {
-            return "Aurangabad";
-        }
-        if (d.equalsIgnoreCase("Amarawati")) {
-            return "Amravati";
-        }
-        return d;
+        return MaharashtraGeoCatalog.normalizeDistrict(raw);
     }
 
     public static String normalizeMarketName(String raw) {

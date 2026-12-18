@@ -28,5 +28,9 @@ public interface MarketPriceRepository extends JpaRepository<MarketPrice, Long> 
 
     @Query("SELECT COUNT(DISTINCT mp.crop.id) FROM MarketPrice mp")
     long countDistinctCrops();
+
+    @Query("SELECT mp.crop.id, mp.market.id, mp.priceDate, COALESCE(mp.variety, 'Other') " +
+           "FROM MarketPrice mp WHERE mp.priceDate BETWEEN :fromDate AND :toDate")
+    List<Object[]> findDedupTuplesBetween(@Param("fromDate") LocalDate fromDate, @Param("toDate") LocalDate toDate);
 }
 

@@ -1,5 +1,12 @@
 D:\KisanSetu\backend\src\test\java\com\kisansetu\exception\GlobalExceptionHandlerTest.java
+D:\KisanSetu\backend\src\test\java\com\kisansetu\service\SupplyChainCropLossAnd250DemoTest.java
 D:\KisanSetu\backend\src\test\java\com\kisansetu\service\HistoricalDataWarehouseServiceTest.java
 D:\KisanSetu\backend\src\test\java\com\kisansetu\config\FlywayMigrationTest.java
+D:\KisanSetu\backend\src\test\java\com\kisansetu\controller\AdminRoleSecurityTest.java
+D:\KisanSetu\backend\src\test\java\com\kisansetu\service\DataGovMarketSyncServiceTest.java
 D:\KisanSetu\backend\src\test\java\com\kisansetu\service\CropRecommendationEngineServiceTest.java
+D:\KisanSetu\backend\src\test\java\com\kisansetu\service\FarmerServicesAndEndpointsIntegrationTest.java
+D:\KisanSetu\backend\src\test\java\com\kisansetu\service\RuntimeStabilityAndDiagnosticsTest.java
+D:\KisanSetu\backend\src\test\java\com\kisansetu\service\FarmerFarmDashboardIntegrationTest.java
 D:\KisanSetu\backend\src\test\java\com\kisansetu\service\StatisticalForecastServiceTest.java
+D:\KisanSetu\backend\src\test\java\com\kisansetu\service\PythonMlAndFarmPlanIntegrationTest.java

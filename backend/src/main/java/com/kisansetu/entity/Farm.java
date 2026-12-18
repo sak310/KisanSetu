@@ -74,6 +74,9 @@ public class Farm {
     @Column(name = "current_crops", length = 255)
     private String currentCrops = "Onion";
 
+    @Column(name = "crop_plan_confirmed")
+    private Boolean cropPlanConfirmed = false;
+
     @Column(name = "previous_crops", length = 255)
     private String previousCrops = "Soybean, Wheat";
 
@@ -129,6 +132,9 @@ public class Farm {
 
     @Column(name = "storage_available")
     private Boolean storageAvailable = false;
+
+    @Column(name = "is_demo")
+    private Boolean isDemo = false;
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
@@ -229,6 +235,9 @@ public class Farm {
     public String getCurrentCrops() { return currentCrops; }
     public void setCurrentCrops(String currentCrops) { this.currentCrops = currentCrops; }
 
+    public Boolean getCropPlanConfirmed() { return cropPlanConfirmed; }
+    public void setCropPlanConfirmed(Boolean cropPlanConfirmed) { this.cropPlanConfirmed = cropPlanConfirmed; }
+
     public String getPreviousCrops() { return previousCrops; }
     public void setPreviousCrops(String previousCrops) { this.previousCrops = previousCrops; }
 
@@ -282,6 +291,9 @@ public class Farm {
 
     public Boolean getStorageAvailable() { return storageAvailable; }
     public void setStorageAvailable(Boolean storageAvailable) { this.storageAvailable = storageAvailable; }
+
+    public Boolean getIsDemo() { return isDemo; }
+    public void setIsDemo(Boolean isDemo) { this.isDemo = isDemo; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }

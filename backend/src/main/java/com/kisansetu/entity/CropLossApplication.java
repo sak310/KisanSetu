@@ -38,7 +38,58 @@ public class CropLossApplication {
     private Double expectedCompensation;
 
     @Column(nullable = false, length = 40)
-    private String status = "UNDER_REVIEW";
+    private String status = "SUBMITTED";
+
+    @Column(name = "farmer_name_snapshot", length = 120)
+    private String farmerNameSnapshot;
+
+    @Column(name = "mobile_snapshot", length = 20)
+    private String mobileSnapshot;
+
+    @Column(length = 80)
+    private String district;
+
+    @Column(length = 80)
+    private String taluka;
+
+    @Column(length = 120)
+    private String village;
+
+    @Column(name = "crop_variety", length = 100)
+    private String cropVariety;
+
+    @Column(name = "total_crop_area")
+    private Double totalCropArea;
+
+    @Column(name = "land_unit", length = 20)
+    private String landUnit = "ACRE";
+
+    @Column(name = "crop_stage", length = 60)
+    private String cropStage;
+
+    @Column(name = "sowing_date")
+    private LocalDate sowingDate;
+
+    @Column(name = "loss_description", columnDefinition = "TEXT")
+    private String lossDescription;
+
+    @Column(name = "farmer_additional_info", columnDefinition = "TEXT")
+    private String farmerAdditionalInfo;
+
+    @Column(name = "admin_remarks", columnDefinition = "TEXT")
+    private String adminRemarks;
+
+    @Column(name = "additional_info_requested", columnDefinition = "TEXT")
+    private String additionalInfoRequested;
+
+    @Column(name = "reviewed_by_admin_id")
+    private Long reviewedByAdminId;
+
+    @Column(name = "reviewed_by_admin_username", length = 80)
+    private String reviewedByAdminUsername;
+
+    @Column(name = "reviewed_at")
+    private LocalDateTime reviewedAt;
 
     @Column(name = "photo_url", length = 255)
     private String photoUrl;
@@ -107,5 +158,56 @@ public class CropLossApplication {
 
     public LocalDateTime getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
+
+    public String getFarmerNameSnapshot() { return farmerNameSnapshot; }
+    public void setFarmerNameSnapshot(String farmerNameSnapshot) { this.farmerNameSnapshot = farmerNameSnapshot; }
+
+    public String getMobileSnapshot() { return mobileSnapshot; }
+    public void setMobileSnapshot(String mobileSnapshot) { this.mobileSnapshot = mobileSnapshot; }
+
+    public String getDistrict() { return district; }
+    public void setDistrict(String district) { this.district = district; }
+
+    public String getTaluka() { return taluka; }
+    public void setTaluka(String taluka) { this.taluka = taluka; }
+
+    public String getVillage() { return village; }
+    public void setVillage(String village) { this.village = village; }
+
+    public String getCropVariety() { return cropVariety; }
+    public void setCropVariety(String cropVariety) { this.cropVariety = cropVariety; }
+
+    public Double getTotalCropArea() { return totalCropArea; }
+    public void setTotalCropArea(Double totalCropArea) { this.totalCropArea = totalCropArea; }
+
+    public String getLandUnit() { return landUnit; }
+    public void setLandUnit(String landUnit) { this.landUnit = landUnit; }
+
+    public String getCropStage() { return cropStage; }
+    public void setCropStage(String cropStage) { this.cropStage = cropStage; }
+
+    public LocalDate getSowingDate() { return sowingDate; }
+    public void setSowingDate(LocalDate sowingDate) { this.sowingDate = sowingDate; }
+
+    public String getLossDescription() { return lossDescription; }
+    public void setLossDescription(String lossDescription) { this.lossDescription = lossDescription; }
+
+    public String getFarmerAdditionalInfo() { return farmerAdditionalInfo; }
+    public void setFarmerAdditionalInfo(String farmerAdditionalInfo) { this.farmerAdditionalInfo = farmerAdditionalInfo; }
+
+    public String getAdminRemarks() { return adminRemarks; }
+    public void setAdminRemarks(String adminRemarks) { this.adminRemarks = adminRemarks; }
+
+    public String getAdditionalInfoRequested() { return additionalInfoRequested; }
+    public void setAdditionalInfoRequested(String additionalInfoRequested) { this.additionalInfoRequested = additionalInfoRequested; }
+
+    public Long getReviewedByAdminId() { return reviewedByAdminId; }
+    public void setReviewedByAdminId(Long reviewedByAdminId) { this.reviewedByAdminId = reviewedByAdminId; }
+
+    public String getReviewedByAdminUsername() { return reviewedByAdminUsername; }
+    public void setReviewedByAdminUsername(String reviewedByAdminUsername) { this.reviewedByAdminUsername = reviewedByAdminUsername; }
+
+    public LocalDateTime getReviewedAt() { return reviewedAt; }
+    public void setReviewedAt(LocalDateTime reviewedAt) { this.reviewedAt = reviewedAt; }
 }
 

@@ -24,18 +24,41 @@ public class WeatherService {
 
     private static final Map<String, double[]> DISTRICT_COORDS = new LinkedHashMap<>();
     static {
-        DISTRICT_COORDS.put("pune", new double[]{18.5204, 73.8567, 720.0});
-        DISTRICT_COORDS.put("nashik", new double[]{19.9975, 73.7898, 700.0});
         DISTRICT_COORDS.put("ahmednagar", new double[]{19.0948, 74.7480, 560.0});
-        DISTRICT_COORDS.put("solapur", new double[]{17.6599, 75.9064, 540.0});
-        DISTRICT_COORDS.put("satara", new double[]{17.6805, 74.0183, 980.0});
-        DISTRICT_COORDS.put("sangli", new double[]{16.8524, 74.5815, 620.0});
+        DISTRICT_COORDS.put("akola", new double[]{20.7002, 77.0082, 810.0});
+        DISTRICT_COORDS.put("amravati", new double[]{20.9320, 77.7523, 870.0});
+        DISTRICT_COORDS.put("aurangabad", new double[]{19.8762, 75.3433, 730.0});
+        DISTRICT_COORDS.put("beed", new double[]{18.9891, 75.7601, 680.0});
+        DISTRICT_COORDS.put("bhandara", new double[]{21.1777, 79.6570, 1320.0});
+        DISTRICT_COORDS.put("buldhana", new double[]{20.5292, 76.1842, 760.0});
+        DISTRICT_COORDS.put("chandrapur", new double[]{19.9615, 79.2961, 1250.0});
+        DISTRICT_COORDS.put("dhule", new double[]{20.9042, 74.7749, 610.0});
+        DISTRICT_COORDS.put("gadchiroli", new double[]{20.1849, 80.0030, 1480.0});
+        DISTRICT_COORDS.put("gondia", new double[]{21.4624, 80.2210, 1400.0});
+        DISTRICT_COORDS.put("hingoli", new double[]{19.7174, 77.1494, 890.0});
+        DISTRICT_COORDS.put("jalgaon", new double[]{21.0077, 75.5626, 750.0});
+        DISTRICT_COORDS.put("jalna", new double[]{19.8347, 75.8816, 710.0});
         DISTRICT_COORDS.put("kolhapur", new double[]{16.7050, 74.2433, 1900.0});
         DISTRICT_COORDS.put("latur", new double[]{18.4088, 76.5604, 780.0});
+        DISTRICT_COORDS.put("mumbai", new double[]{19.0760, 72.8777, 2200.0});
         DISTRICT_COORDS.put("nagpur", new double[]{21.1458, 79.0882, 1100.0});
-        DISTRICT_COORDS.put("aurangabad", new double[]{19.8762, 75.3433, 730.0});
-        DISTRICT_COORDS.put("amravati", new double[]{20.9320, 77.7523, 870.0});
-        DISTRICT_COORDS.put("jalgaon", new double[]{21.0077, 75.5626, 750.0});
+        DISTRICT_COORDS.put("nanded", new double[]{19.1383, 77.3210, 910.0});
+        DISTRICT_COORDS.put("nandurbar", new double[]{21.3700, 74.2400, 840.0});
+        DISTRICT_COORDS.put("nashik", new double[]{19.9975, 73.7898, 700.0});
+        DISTRICT_COORDS.put("osmanabad", new double[]{18.1861, 76.0419, 710.0});
+        DISTRICT_COORDS.put("palghar", new double[]{19.6967, 72.7699, 2350.0});
+        DISTRICT_COORDS.put("parbhani", new double[]{19.2608, 76.7748, 860.0});
+        DISTRICT_COORDS.put("pune", new double[]{18.5204, 73.8567, 720.0});
+        DISTRICT_COORDS.put("raigad", new double[]{18.5158, 73.1822, 3100.0});
+        DISTRICT_COORDS.put("ratnagiri", new double[]{16.9902, 73.3120, 3200.0});
+        DISTRICT_COORDS.put("sangli", new double[]{16.8524, 74.5815, 620.0});
+        DISTRICT_COORDS.put("satara", new double[]{17.6805, 74.0183, 980.0});
+        DISTRICT_COORDS.put("sindhudurg", new double[]{16.3492, 73.5594, 3250.0});
+        DISTRICT_COORDS.put("solapur", new double[]{17.6599, 75.9064, 540.0});
+        DISTRICT_COORDS.put("thane", new double[]{19.2183, 72.9781, 2400.0});
+        DISTRICT_COORDS.put("wardha", new double[]{20.7453, 78.6022, 1060.0});
+        DISTRICT_COORDS.put("washim", new double[]{20.1119, 77.1313, 850.0});
+        DISTRICT_COORDS.put("yavatmal", new double[]{20.3899, 78.1307, 990.0});
     }
 
     public static class DailyForecast {
@@ -129,12 +152,14 @@ public class WeatherService {
         String key = cleanDist.toLowerCase();
 
         DistrictWeather cached = cache.get(key);
-        if (cached != null && cached.getFetchedAt() != null
-                && Duration.between(cached.getFetchedAt(), LocalDateTime.now()).toMinutes() < CACHE_TTL_MINUTES) {
-            return cached;
+        if (cached != null && cached.getFetchedAt() != null) {
+            long ttlMinutes = cached.isLiveAvailable() ? CACHE_TTL_MINUTES : 2L;
+            if (Duration.between(cached.getFetchedAt(), LocalDateTime.now()).toMinutes() < ttlMinutes) {
+                return cached;
+            }
         }
 
-        double[] coords = DISTRICT_COORDS.getOrDefault(key, DISTRICT_COORDS.get("pune"));
+        double[] coords = MaharashtraGeoCatalog.getCoordinatesOrDefault(cleanDist);
         DistrictWeather fresh = new DistrictWeather();
         fresh.setDistrict(cleanDist);
         fresh.setAnnualRainfallBaselineMm(coords[2]);
@@ -213,6 +238,7 @@ public class WeatherService {
         fresh.setLiveAvailable(false);
         fresh.setConditionCode("UNAVAILABLE");
         fresh.setFetchedAt(LocalDateTime.now());
+        cache.put(key, fresh);
         return fresh;
     }
 

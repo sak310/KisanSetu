@@ -102,6 +102,33 @@ public class FarmPredictionBundleDto {
         private String historicalProductionYear;
         private String historicalProductionSource;
 
+        private String mlModelName;
+        private Double mlR2;
+        private Double mlConfidenceScore;
+        private String expectedSupplySignal;
+        private Double estimatedDistrictSupplyTonnes;
+        private Integer confirmedFarmerPlanCount;
+        private Double confirmedFarmerPlanAcres;
+        private Double weatherRainfallDeviationPct;
+        private String waterRequirementLevel;
+        private String sowingPeriodLabel;
+        private String confidenceLabel;
+        private String dataFreshnessLabel;
+        private String explanationSummary;
+        private Double latestMandiPrice;
+        private LocalDate latestMandiDate;
+        private String recommendedSeason;
+        private String supplySource;
+        private Double evaluationMae;
+        private Double evaluationRmse;
+        private Double evaluationR2;
+        private Integer evaluationSampleCount;
+        private Boolean predictedPriceValidated;
+        private Boolean districtDataAvailable;
+        private String limitationNotice;
+        private List<String> advantages;
+        private List<String> risks;
+
         public String getCropName() { return cropName; }
         public void setCropName(String cropName) { this.cropName = cropName; }
         public String getLocalNameMr() { return localNameMr; }
@@ -197,6 +224,59 @@ public class FarmPredictionBundleDto {
         public void setHistoricalProductionYear(String historicalProductionYear) { this.historicalProductionYear = historicalProductionYear; }
         public String getHistoricalProductionSource() { return historicalProductionSource; }
         public void setHistoricalProductionSource(String historicalProductionSource) { this.historicalProductionSource = historicalProductionSource; }
+
+        public String getMlModelName() { return mlModelName; }
+        public void setMlModelName(String mlModelName) { this.mlModelName = mlModelName; }
+        public Double getMlR2() { return mlR2; }
+        public void setMlR2(Double mlR2) { this.mlR2 = mlR2; }
+        public Double getMlConfidenceScore() { return mlConfidenceScore; }
+        public void setMlConfidenceScore(Double mlConfidenceScore) { this.mlConfidenceScore = mlConfidenceScore; }
+        public String getExpectedSupplySignal() { return expectedSupplySignal; }
+        public void setExpectedSupplySignal(String expectedSupplySignal) { this.expectedSupplySignal = expectedSupplySignal; }
+        public Double getEstimatedDistrictSupplyTonnes() { return estimatedDistrictSupplyTonnes; }
+        public void setEstimatedDistrictSupplyTonnes(Double estimatedDistrictSupplyTonnes) { this.estimatedDistrictSupplyTonnes = estimatedDistrictSupplyTonnes; }
+        public Integer getConfirmedFarmerPlanCount() { return confirmedFarmerPlanCount; }
+        public void setConfirmedFarmerPlanCount(Integer confirmedFarmerPlanCount) { this.confirmedFarmerPlanCount = confirmedFarmerPlanCount; }
+        public Double getConfirmedFarmerPlanAcres() { return confirmedFarmerPlanAcres; }
+        public void setConfirmedFarmerPlanAcres(Double confirmedFarmerPlanAcres) { this.confirmedFarmerPlanAcres = confirmedFarmerPlanAcres; }
+        public Double getWeatherRainfallDeviationPct() { return weatherRainfallDeviationPct; }
+        public void setWeatherRainfallDeviationPct(Double weatherRainfallDeviationPct) { this.weatherRainfallDeviationPct = weatherRainfallDeviationPct; }
+        public String getWaterRequirementLevel() { return waterRequirementLevel; }
+        public void setWaterRequirementLevel(String waterRequirementLevel) { this.waterRequirementLevel = waterRequirementLevel; }
+        public String getSowingPeriodLabel() { return sowingPeriodLabel; }
+        public void setSowingPeriodLabel(String sowingPeriodLabel) { this.sowingPeriodLabel = sowingPeriodLabel; }
+        public String getConfidenceLabel() { return confidenceLabel; }
+        public void setConfidenceLabel(String confidenceLabel) { this.confidenceLabel = confidenceLabel; }
+        public String getDataFreshnessLabel() { return dataFreshnessLabel; }
+        public void setDataFreshnessLabel(String dataFreshnessLabel) { this.dataFreshnessLabel = dataFreshnessLabel; }
+        public String getExplanationSummary() { return explanationSummary; }
+        public void setExplanationSummary(String explanationSummary) { this.explanationSummary = explanationSummary; }
+        public Double getLatestMandiPrice() { return latestMandiPrice; }
+        public void setLatestMandiPrice(Double latestMandiPrice) { this.latestMandiPrice = latestMandiPrice; }
+        public LocalDate getLatestMandiDate() { return latestMandiDate; }
+        public void setLatestMandiDate(LocalDate latestMandiDate) { this.latestMandiDate = latestMandiDate; }
+        public String getRecommendedSeason() { return recommendedSeason; }
+        public void setRecommendedSeason(String recommendedSeason) { this.recommendedSeason = recommendedSeason; }
+        public String getSupplySource() { return supplySource; }
+        public void setSupplySource(String supplySource) { this.supplySource = supplySource; }
+        public Double getEvaluationMae() { return evaluationMae; }
+        public void setEvaluationMae(Double evaluationMae) { this.evaluationMae = evaluationMae; }
+        public Double getEvaluationRmse() { return evaluationRmse; }
+        public void setEvaluationRmse(Double evaluationRmse) { this.evaluationRmse = evaluationRmse; }
+        public Double getEvaluationR2() { return evaluationR2; }
+        public void setEvaluationR2(Double evaluationR2) { this.evaluationR2 = evaluationR2; }
+        public Integer getEvaluationSampleCount() { return evaluationSampleCount; }
+        public void setEvaluationSampleCount(Integer evaluationSampleCount) { this.evaluationSampleCount = evaluationSampleCount; }
+        public Boolean getPredictedPriceValidated() { return predictedPriceValidated; }
+        public void setPredictedPriceValidated(Boolean predictedPriceValidated) { this.predictedPriceValidated = predictedPriceValidated; }
+        public Boolean getDistrictDataAvailable() { return districtDataAvailable; }
+        public void setDistrictDataAvailable(Boolean districtDataAvailable) { this.districtDataAvailable = districtDataAvailable; }
+        public String getLimitationNotice() { return limitationNotice; }
+        public void setLimitationNotice(String limitationNotice) { this.limitationNotice = limitationNotice; }
+        public List<String> getAdvantages() { return advantages; }
+        public void setAdvantages(List<String> advantages) { this.advantages = advantages; }
+        public List<String> getRisks() { return risks; }
+        public void setRisks(List<String> risks) { this.risks = risks; }
     }
 
     public FarmDto getFarmProfile() { return farmProfile; }

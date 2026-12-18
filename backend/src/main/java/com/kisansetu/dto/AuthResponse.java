@@ -9,12 +9,15 @@ public class AuthResponse {
     private String fullName;
     private String role;
     private String mobile;
+    private String email;
     private Integer age;
     private String district;
     private String taluka;
     private String village;
     private String profilePhotoUrl;
+    private String createdAt;
     private String message;
+    private Boolean isDemo;
 
     public AuthResponse() {}
 
@@ -50,6 +53,9 @@ public class AuthResponse {
     public String getMobile() { return mobile; }
     public void setMobile(String mobile) { this.mobile = mobile; }
 
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
     public Integer getAge() { return age; }
     public void setAge(Integer age) { this.age = age; }
 
@@ -65,7 +71,13 @@ public class AuthResponse {
     public String getProfilePhotoUrl() { return profilePhotoUrl; }
     public void setProfilePhotoUrl(String profilePhotoUrl) { this.profilePhotoUrl = profilePhotoUrl; }
 
+    public String getCreatedAt() { return createdAt; }
+    public void setCreatedAt(String createdAt) { this.createdAt = createdAt; }
+
     public String getMessage() { return message; }
     public void setMessage(String message) { this.message = message; }
+
+    public Boolean getIsDemo() { return isDemo; }
+    public void setIsDemo(Boolean isDemo) { this.isDemo = isDemo; }
 }
 

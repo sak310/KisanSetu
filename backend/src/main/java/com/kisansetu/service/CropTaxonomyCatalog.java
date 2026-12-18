@@ -63,7 +63,8 @@ public final class CropTaxonomyCatalog {
         register("Sugarcane", "Cash and Fibre Crops", "Saccharum officinarum", 330, "sugarcane", "sugar cane");
 
         // 5. Vegetables
-        register("Onion", "Vegetables", "Allium cepa", 120, "onion", "onion green", "small onion");
+        register("Onion", "Vegetables", "Allium cepa", 120, "onion", "small onion");
+        register("Onion Green", "Vegetables", "Allium fistulosum", 60, "onion green", "spring onion");
         register("Tomato", "Vegetables", "Solanum lycopersicum", 90, "tomato");
         register("Potato", "Vegetables", "Solanum tuberosum", 95, "potato");
         register("Brinjal", "Vegetables", "Solanum melongena", 110, "brinjal", "eggplant");
